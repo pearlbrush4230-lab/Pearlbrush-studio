@@ -3,514 +3,1323 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEARLBRUSH STUDIO — High-Converting Stores &amp; Landing Pages</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>PEARLBRUSH STUDIO — E-Commerce Design &amp; Engineering</title>
+  <meta name="description" content="PEARLBRUSH STUDIO crafts high-converting storefronts on Shopify, Salla, and Zid — bold ideas, shipped with quiet precision." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #100d1d;
-      --surface: #171329;
-      --surface-2: #201a38;
-      --text: #f5f7ff;
-      --muted: #a6a3c2;
-      --border: rgba(205, 224, 255, 0.16);
-      --holo: linear-gradient(125deg, #c6d8ff 0%, #f7b8e6 28%, #9ff5e8 58%, #ffe7a3 84%, #c6d8ff 100%);
-      --radius: 18px;
+      --background: #ffffff;
+      --foreground: #111111;
+      --ink: #0a0a0a;
+      --muted: #8d8d8d;
+      --subtle: #b6b6b6;
+      --line: #e6e5e2;
+      --surface: #f1f0ee;
+      --surface-2: #e3e2df;
+      --accent: #b15f2c;
+      --accent-from: #cf8047;
+      --accent-to: #97501f;
+      --hero-from: #ecebe9;
+      --hero-to: #c9c9c9;
+      --radius-pill: 9999px;
+      --radius-card: 2rem;
+      --radius-card-sm: 1.25rem;
+      --radius-control: 0.875rem;
+      --text-watermark: 13rem;
+      --container-shell: 88rem;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 50% 10%, rgba(159, 245, 232, 0.08), transparent 42%),
-        radial-gradient(circle at 80% 35%, rgba(247, 184, 230, 0.08), transparent 45%),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body { background: var(--background); color: var(--foreground); font-family: 'Onest', sans-serif; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    ul { list-style: none; }
+    img { display: block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
+    @media (max-width: 640px)  { html { font-size: 4.444444vw; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
 
-    .container {
-      width: 100%;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 18px;
-    }
+    .skip-link { position: fixed; left: -9999px; top: 1rem; z-index: 60; border-radius: 0.875rem; background: #0a0a0a; padding: 0.5rem 1rem; font-size: 0.875rem; color: #fff; }
+    .skip-link:focus { left: 1rem; }
 
-    .holo-text {
-      background: var(--holo);
-      background-size: 220% 220%;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: holoShift 9s ease infinite;
-    }
+    .shell { width: 100%; max-width: var(--container-shell); margin-inline: auto; padding-inline: 1.25rem; }
+    @media (min-width: 640px) { .shell { padding-inline: 2rem; } }
 
-    @keyframes holoShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
+    .icon { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(16, 13, 29, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* Loader */
+    .loader {
+      position: fixed; inset: 0; z-index: 120;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+      background: #0a0a0a; color: #fff; border-radius: 0 0 2rem 2rem;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      gap: 10px;
+    .loader.is-leaving { transform: translateY(-100%); }
+    .loader-center {
+      display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .brand {
-      font-weight: 800;
-      font-size: 0.96rem;
-      letter-spacing: 0.08em;
-      text-decoration: none;
-    }
-    .nav-cta {
-      background: var(--holo);
-      color: #100d1d;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 9px 15px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+    .loader.is-leaving .loader-center { opacity: 0; transform: translateY(-0.75rem); }
+    .loader-brand { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 1.5rem; font-weight: 600; }
+    @media (min-width: 640px) { .loader-brand { font-size: 1.875rem; } }
+    .loader-tagline { max-width: 24ch; font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+    .loader-progress { width: min(22rem, 72vw); display: flex; flex-direction: column; gap: 0.75rem; }
+    .loader-track { height: 1px; width: 100%; background: rgba(255,255,255,0.15); overflow: hidden; }
+    .loader-fill { height: 100%; width: 0%; background: #cf8047; transition: width 0.1s ease-out; }
+    .loader-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.45); }
+    .loader-count { font-variant-numeric: tabular-nums; color: rgba(255,255,255,0.8); }
 
-    .hero {
-      padding: 46px 0 30px;
-      text-align: center;
+    /* Header */
+    .site-header {
+      position: absolute; inset-inline: 0; top: 0; z-index: 50;
+      opacity: 0; transform: translateY(-14px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero h1 {
-      font-size: clamp(1.85rem, 6vw, 2.9rem);
-      font-weight: 800;
-      line-height: 1.18;
-      margin-bottom: 12px;
+    .site-header.is-ready { opacity: 1; transform: translateY(0); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem; }
+    @media (min-width: 640px) { .header-inner { padding: 2rem; } }
+    .brand-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+    .primary-nav { display: none; }
+    @media (min-width: 1024px) {
+      .primary-nav { display: flex; }
+      .primary-nav ul { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; }
+      .nav-item { position: relative; opacity: 0.8; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s; }
+      .nav-item[aria-current="page"] { opacity: 1; font-weight: 600; }
+      .nav-caret { font-size: 0.75rem; opacity: 0.6; margin-left: 0.15rem; }
     }
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 22px;
-      font-size: 0.96rem;
+    .header-actions { display: flex; align-items: center; gap: 0.625rem; }
+    .glass-chip {
+      border: 1px solid rgba(230,229,226,0.8); background: rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px); border-radius: 0.875rem;
+      transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-holo {
-      background: var(--holo);
-      color: #100d1d;
-      font-weight: 800;
-    }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
+    .glass-chip:hover { background: rgba(255,255,255,0.7); }
+    .clock-chip { display: none; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; color: rgba(17,17,17,0.7); }
+    @media (min-width: 768px) { .clock-chip { display: flex; } }
+    .clock-label { color: rgba(17,17,17,0.45); }
+    .clock-time { min-width: 3.5rem; font-variant-numeric: tabular-nums; font-weight: 500; color: #111; }
+    .clock-sep { color: rgba(17,17,17,0.3); }
+    .clock-date { font-weight: 500; }
+    .menu-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .menu-label { display: none; }
+    @media (min-width: 640px) { .menu-label { display: inline; } }
 
-    section { padding: 36px 0; }
-    .section-head { text-align: center; margin-bottom: 20px; }
-    .section-head h2 { font-size: clamp(1.35rem, 4.5vw, 1.95rem); font-weight: 800; margin-bottom: 6px; }
-    .section-head p { color: var(--muted); font-size: 0.9rem; }
+    /* Hero */
+    .hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 0 0 2rem 2rem; background: var(--hero-to); }
+    .liquid-wrap { position: absolute; inset: 0; z-index: 0; }
+    .liquid-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .liquid-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, rgba(255,255,255,0.38), transparent, rgba(255,255,255,0.42)); }
+    .hero-watermark {
+      pointer-events: none; position: absolute; inset-inline: 0; bottom: 7rem; z-index: 1;
+      text-align: center; user-select: none; font-weight: 700; line-height: 1;
+      font-size: clamp(4.5rem, 13rem, 13rem); color: rgba(255,255,255,0.4);
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-watermark.is-ready { opacity: 0.4; transform: translateY(0); }
+    .hero-grid { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 2rem; padding: 7rem 0 4rem; }
+    @media (min-width: 1024px) {
+      .hero-grid { display: grid; min-height: 100lvh; grid-template-columns: repeat(12, 1fr); gap: 2.5rem; padding: 9rem 0 5rem; align-items: start; }
+      .hero-left { grid-column: span 7; }
+      .hero-right { grid-column: span 5; align-items: flex-end !important; }
+    }
+    .hero-left { display: flex; flex-direction: column; gap: 1.75rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgba(17,17,17,0.7); width: fit-content; }
+    .eyebrow.is-light { color: rgba(255,255,255,0.7); }
+    .eyebrow.is-pill { border: 1px solid var(--line); border-radius: 9999px; padding: 0.375rem 1rem; }
+    .eyebrow-dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: rgba(17,17,17,0.5); }
+    .eyebrow.is-light .eyebrow-dot { background: rgba(255,255,255,0.6); }
 
-    .tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--holo);
-      color: #100d1d;
-      border-color: transparent;
-    }
+    .hero-h1 { max-width: 18ch; font-size: 2.25rem; font-weight: 600; line-height: 0.98; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .hero-h1 { font-size: 3rem; } }
+    @media (min-width: 768px) { .hero-h1 { font-size: 3.75rem; } }
 
-    .mockup-wrap { display: flex; justify-content: center; }
-    .phone {
-      width: 100%;
-      max-width: 390px;
-      border: 8px solid #2a2444;
-      border-radius: 34px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
-      background: #100d1d;
-    }
-    .phone-notch {
-      height: 22px;
-      background: #100d1d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .phone-notch span {
-      width: 74px;
-      height: 5px;
-      border-radius: 999px;
-      background: #3b335c;
-    }
-    .panel { display: none; }
-    .panel.active { display: block; }
+    .line-clip { display: block; overflow: hidden; }
+    .line-inner { display: block; transform: translateY(105%); opacity: 0; transition: transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.9s cubic-bezier(0.215, 0.61, 0.355, 1); }
+    .is-revealed .line-inner { transform: translateY(0); opacity: 1; }
 
-    .store-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      font-weight: 800;
-      font-size: 0.88rem;
-    }
-    .store-hero { padding: 24px 18px; text-align: center; }
-    .emblem-box {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 12px;
-      border-radius: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-    .store-hero h4 { font-size: 1.28rem; font-weight: 800; margin-bottom: 6px; }
-    .store-hero p { font-size: 0.82rem; opacity: 0.86; margin-bottom: 14px; }
-    .store-btn {
-      display: inline-block;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.78rem;
-      text-decoration: none;
-    }
-    .store-grid {
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .prod {
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-    }
-    .prod-art {
-      height: 78px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 8px;
-    }
-    .prod-title { font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; }
-    .prod-price { font-size: 0.8rem; font-weight: 800; }
+    .word-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; margin-right: 0.28em; }
+    .word-inner { display: inline-block; transform: translateY(24px); opacity: 0; transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.7s cubic-bezier(0.165, 0.84, 0.44, 1); }
+    .is-revealed .word-inner { transform: translateY(0); opacity: 1; }
 
-    /* Theme: Perfume (Holo Dark) */
-    .theme-perfume { background: #141024; color: #f5f7ff; }
-    .theme-perfume .store-top { border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .theme-perfume .emblem-box { background: #1e1836; border: 1px solid var(--border); }
-    .theme-perfume .store-btn { background: var(--holo); color: #100d1d; }
-    .theme-perfume .prod { background: #1d1733; border: 1px solid var(--border); }
-    .theme-perfume .prod-art { background: #130f24; }
-    .theme-perfume .prod-price { color: #f7b8e6; }
+    .reveal-fade { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal-fade.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Theme: Coffee (Espresso & Cream) */
-    .theme-coffee { background: #261614; color: #f3e4c8; }
-    .theme-coffee .store-top { border-bottom: 1px solid rgba(243,228,200,0.14); }
-    .theme-coffee .emblem-box { background: #36201d; border: 1px solid rgba(243,228,200,0.22); }
-    .theme-coffee .store-btn { background: #f3e4c8; color: #261614; }
-    .theme-coffee .prod { background: #321d1a; border: 1px solid rgba(243,228,200,0.14); }
-    .theme-coffee .prod-art { background: #211311; }
-    .theme-coffee .prod-price { color: #f3e4c8; }
+    .rating-row { display: flex; align-items: center; gap: 0.75rem; }
+    .stars { display: inline-flex; gap: 0.125rem; color: var(--accent); font-size: 1rem; }
+    .rating-copy { font-size: 0.875rem; font-weight: 500; color: rgba(17,17,17,0.75); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-    /* Theme: Sport (Royal Blue & Star Crest) */
-    .theme-sport { background: #0a46a8; color: #ffffff; }
-    .theme-sport .store-top { border-bottom: 1px solid rgba(255,255,255,0.2); }
-    .theme-sport .emblem-box { background: #083786; border: 2px solid rgba(255,255,255,0.35); }
-    .theme-sport .store-btn { background: #ffffff; color: #0a46a8; }
-    .theme-sport .prod { background: #093b91; border: 1px solid rgba(255,255,255,0.22); }
-    .theme-sport .prod-art { background: #072f75; }
-    .theme-sport .prod-price { color: #bfe0ff; }
+    /* PillButton */
+    .pill-btn { display: inline-block; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .pill-inner { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500; padding: 0.875rem 1.75rem; }
+    .pill-inner.has-arrow { padding: 0.375rem 0.375rem 0.375rem 1.5rem; }
+    .pill-dark { background: #0a0a0a; color: #fff; }
+    .pill-light { background: #f1f0ee; color: #111; }
+    .pill-outline { border: 1px solid var(--line); background: rgba(255,255,255,0.65); color: #111; }
+    .pill-badge { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; font-size: 1rem; background: #0a0a0a; color: #fff; }
+    .pill-dark .pill-badge { background: #fff; color: #0a0a0a; }
+    .pill-badge .icon { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-    }
-    .price { font-size: 1.75rem; font-weight: 800; margin: 6px 0 10px; }
-    .price span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    /* Hero right */
+    .hero-right { display: flex; flex-direction: column; align-items: flex-start; gap: 2rem; }
+    .hero-card { width: 100%; max-width: 24rem; border-radius: 1.25rem; background: rgba(255,255,255,0.72); padding: 0.5rem; border: 1px solid rgba(230,229,226,0.75); backdrop-filter: blur(12px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    @media (min-width: 1024px) { .hero-card { width: 19rem; } }
+    .hero-card-row { display: flex; gap: 0.5rem; width: 100%; text-align: left; }
+    .hero-tile { aspect-ratio: 1; width: 6rem; display: grid; place-items: center; border-radius: 0.875rem; background: #0a0a0a; font-size: 1.875rem; color: #cf8047; flex-shrink: 0; }
+    .hero-panel { flex: 1; border-radius: 0.875rem; background: rgba(241,240,238,0.78); padding: 0.75rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-slot { min-height: 3.25rem; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .hero-caption { font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(17,17,17,0.45); }
+    .hero-title { max-width: 10rem; font-size: 0.875rem; font-weight: 500; line-height: 1.35; color: #111; }
+    .hero-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 0.5rem; }
+    .hero-dots { display: flex; gap: 0.35rem; align-items: center; }
+    .hero-dot { height: 0.25rem; width: 0.375rem; border-radius: 9999px; background: rgba(17,17,17,0.2); transition: all 0.3s ease; }
+    .hero-dot.is-active { width: 1rem; background: rgba(17,17,17,0.75); }
+    .hero-arrows { display: flex; gap: 0.35rem; }
+    .hero-arrow-btn { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 9999px; background: #fff; color: rgba(17,17,17,0.7); border: 1px solid var(--line); }
+    .hero-arrow-btn:hover { color: #111; }
 
-    .contact-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px 20px;
-      text-align: center;
+    .partners { width: 100%; max-width: 24rem; }
+    @media (min-width: 1024px) { .partners { width: 19rem; } }
+    .partners-label { margin-bottom: 0.75rem; font-size: 0.75rem; font-weight: 500; color: rgba(17,17,17,0.5); text-align: left; }
+    @media (min-width: 1024px) { .partners-label { text-align: right; } }
+    .partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 1rem; row-gap: 0.75rem; }
+    .partner-item { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: rgba(17,17,17,0.72); opacity: 0.75; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s; }
+
+    .hero-footer { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-top: 1px solid rgba(17,17,17,0.12); padding: 1.25rem 0; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(17,17,17,0.65); }
+    .hero-remote { display: none; }
+    @media (min-width: 640px) { .hero-remote { display: inline; } }
+
+    /* About */
+    .about-section { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr; align-items: center; gap: 3rem; padding: 5rem 0; }
+    @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; padding-block: 7rem; } }
+    .globe-block { position: relative; min-height: 14rem; display: flex; flex-direction: column; justify-content: space-between; }
+    @media (min-width: 1024px) { .globe-block { min-height: 20rem; } }
+    .globe-bg { position: absolute; left: -1rem; top: 50%; transform: translateY(-50%); font-size: 12rem; color: rgba(17,17,17,0.09); pointer-events: none; }
+    @media (min-width: 640px) { .globe-bg { font-size: 16rem; } }
+    @media (min-width: 1024px) { .globe-bg { left: -1.5rem; font-size: 20rem; } }
+    .globe-foot { position: relative; display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; color: rgba(17,17,17,0.7); margin-top: 4rem; }
+    .globe-foot span { max-width: 15rem; }
+    .statement-col { display: flex; flex-direction: column; gap: 2.5rem; }
+    .statement-h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
+    @media (min-width: 640px) { .statement-h2 { font-size: 1.875rem; } }
+    .statement-muted { color: var(--muted); }
+    .statement-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    .socials-label { font-size: 0.875rem; color: rgba(17,17,17,0.45); margin-bottom: 0.5rem; }
+    .socials-row { display: flex; gap: 0.5rem; }
+    .social-chip { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; font-size: 0.875rem; background: var(--surface); color: rgba(17,17,17,0.7); }
+    .social-chip.is-accent { background: var(--accent); color: #fff; }
+    .social-chip .icon { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    /* Create Band */
+    .create-band { background: #fff; }
+    .create-list { display: flex; flex-direction: column; gap: 0.75rem; padding: 2.5rem 0; }
+    @media (min-width: 640px) { .create-list { flex-direction: row; gap: 1rem; } }
+    .create-item { flex: 1; }
+    .create-tile { display: grid; place-items: center; height: 6rem; border-radius: 9999px; font-size: 1.875rem; font-weight: 500; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @media (min-width: 640px) { .create-tile { height: 10rem; font-size: 2.25rem; } }
+    .tile-light { background: var(--surface); color: #111; }
+    .tile-accent { background: linear-gradient(to bottom right, var(--accent-from), var(--accent-to)); color: #fff; }
+    .tile-dark { background: #0a0a0a; color: #fff; font-size: 2.25rem; }
+    .tile-ghost { background: rgba(241,240,238,0.6); color: rgba(17,17,17,0.35); }
+
+    /* Portfolio */
+    .portfolio-section { background: #fff; }
+    .portfolio-shell { padding: 2.5rem 0 5rem; }
+    @media (min-width: 1024px) { .portfolio-shell { padding-bottom: 7rem; } }
+    .portfolio-head { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
+    .portfolio-h2 { width: fit-content; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .portfolio-h2 { font-size: 3rem; } }
+    .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+    .work-card {
+      position: relative; min-height: 22rem; overflow: hidden; border-radius: 2rem;
+      background: #0a0a0a; padding: 1.5rem; color: #fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.05) inset;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.8rem;
-      padding: 26px 0 36px;
-      border-top: 1px solid var(--border);
-      margin-top: 24px;
+    @media (min-width: 640px) { .work-card { min-height: 26rem; padding: 2rem; } }
+    .work-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(255,255,255,0.45); }
+    .work-badge { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 9999px; background: rgba(255,255,255,0.1); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,0.15) inset; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .work-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    .work-mark-wrap { position: relative; display: inline-flex; align-items: flex-start; font-size: 4.5rem; color: rgba(255,255,255,0.9); }
+    .work-reg { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-left: 0.2rem; }
+    .work-bottom { position: absolute; inset-inline: 1.5rem; bottom: 1.5rem; }
+    @media (min-width: 640px) { .work-bottom { inset-inline: 2rem; bottom: 2rem; } }
+    .work-title { font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+    @media (min-width: 640px) { .work-title { font-size: 1.875rem; } }
+    .work-desc { margin-top: 0.5rem; max-width: 28rem; font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+    .work-tags { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag-chip { display: inline-flex; border: 1px solid rgba(255,255,255,0.25); color: #fff; border-radius: 9999px; padding: 0.5rem 1rem; font-size: 0.875rem; }
+
+    /* Services */
+    .services-section { background: #fff; }
+    .services-shell { padding: 5rem 0; }
+    @media (min-width: 1024px) { .services-shell { padding-block: 7rem; } }
+    .services-h2 { margin: 1.25rem 0 3rem; max-width: 18ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .services-h2 { margin-bottom: 3.5rem; font-size: 3rem; } }
+    .service-row-li { border-top: 1px solid var(--line); }
+    .service-row-li:first-child { border-top: none; }
+    .service-row {
+      display: flex; align-items: center; gap: 1rem; border-radius: 1.25rem;
+      padding: 1.5rem 1.5rem; background: rgba(241,240,238,0);
+      transition: background-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
+    @media (min-width: 640px) { .service-row { gap: 1.5rem; padding-block: 2rem; } }
+    .service-index { width: 1.75rem; font-size: 0.875rem; font-weight: 500; color: rgba(17,17,17,0.4); }
+    @media (min-width: 640px) { .service-index { width: 2.5rem; } }
+    .service-title { flex: 1; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; }
+    @media (min-width: 640px) { .service-title { font-size: 1.875rem; } }
+    @media (min-width: 768px) { .service-title { font-size: 2.25rem; } }
+    .service-desc { display: none; max-width: 20rem; font-size: 0.875rem; color: rgba(17,17,17,0.55); }
+    @media (min-width: 1024px) { .service-desc { display: block; } }
+    .service-arrow { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 9999px; background: #0a0a0a; color: #fff; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @media (min-width: 640px) { .service-arrow { width: 3rem; height: 3rem; } }
+
+    /* Stats */
+    .stats-section { background: #fff; }
+    .stats-shell { padding: 0 0 5rem; }
+    @media (min-width: 1024px) { .stats-shell { padding-bottom: 7rem; } }
+    .stats-panel { border-radius: 2rem; background: #0a0a0a; padding: 3rem 1.5rem; color: #fff; }
+    @media (min-width: 640px) { .stats-panel { padding: 4rem 2rem; } }
+    @media (min-width: 768px) { .stats-panel { padding-inline: 4rem; } }
+    .stats-h2 { margin-top: 1rem; max-width: 22ch; font-size: 1.875rem; font-weight: 500; letter-spacing: -0.01em; }
+    @media (min-width: 768px) { .stats-h2 { font-size: 2.25rem; } }
+    .stats-grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2rem; row-gap: 3rem; }
+    @media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-num { font-size: 3rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    @media (min-width: 640px) { .stat-num { font-size: 3.75rem; } }
+    @media (min-width: 768px) { .stat-num { font-size: 4.5rem; } }
+    .stat-label { margin-top: 0.75rem; font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+
+    /* Footer */
+    .site-footer { position: relative; overflow: hidden; border-radius: 2rem 2rem 0 0; background: #0a0a0a; color: #fff; }
+    .footer-inner { position: relative; z-index: 10; padding: 5rem 0 2.5rem; }
+    @media (min-width: 1024px) { .footer-inner { padding-top: 6rem; } }
+    .footer-cta { display: flex; flex-direction: column; gap: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 4rem; }
+    @media (min-width: 1024px) { .footer-cta { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .footer-h2 { max-width: 18ch; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .footer-h2 { font-size: 3rem; } }
+    @media (min-width: 768px) { .footer-h2 { font-size: 3.75rem; } }
+    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem; }
+    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-cols { grid-template-columns: repeat(4, 1fr); } }
+    .footer-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; }
+    .footer-tagline { margin-top: 0.75rem; max-width: 20rem; font-size: 0.875rem; color: rgba(255,255,255,0.55); }
+    .footer-col-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
+    .anim-link { display: inline-flex; width: fit-content; }
+    .anim-link-inner { display: inline-block; opacity: 0.65; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s; }
+    .footer-legal { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+    @media (min-width: 640px) { .footer-legal { flex-direction: row; } }
+    .footer-legal-links { display: flex; gap: 1.5rem; }
+    .footer-watermark { position: absolute; inset-inline: 0; bottom: -1.5rem; z-index: 0; text-align: center; pointer-events: none; user-select: none; font-weight: 700; line-height: 1; font-size: clamp(4.5rem, 13rem, 13rem); color: rgba(255,255,255,0.05); }
+
+    /* NavMenu */
+    .nav-overlay {
+      position: fixed; inset: 0; z-index: 115; display: flex; flex-direction: column;
+      background: #0a0a0a; color: #fff; opacity: 0; pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
+    .nav-top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; }
+    @media (min-width: 640px) { .nav-top { padding: 1.5rem 0; } }
+    .nav-close { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid rgba(255,255,255,0.15); border-radius: 0.875rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.7); }
+    .nav-close:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .nav-list-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .nav-item-btn { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding-block: 0.5rem; text-align: left; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; transform: translateY(1rem); opacity: 0; transition: all 0.5s ease-out; }
+    @media (min-width: 640px) { .nav-item-btn { font-size: 3.75rem; } }
+    .nav-overlay.is-open .nav-item-btn { transform: translateY(0); opacity: 1; }
+    .nav-idx { font-size: 1rem; font-weight: 400; color: rgba(255,255,255,0.3); transition: color 0.3s; }
+    .nav-lbl { color: rgba(255,255,255,0.7); transition: color 0.3s; }
+    .nav-item-btn:hover .nav-idx { color: #cf8047; }
+    .nav-item-btn:hover .nav-lbl { color: #fff; }
+    .nav-bottom { display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); padding: 1.5rem 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(255,255,255,0.45); }
+    @media (min-width: 640px) { .nav-bottom { flex-direction: row; justify-content: space-between; } }
+    .nav-start-btn { color: rgba(255,255,255,0.7); }
+    .nav-start-btn:hover { text-decoration: underline; color: #fff; }
+
+    /* RequestModal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-end; justify-content: center;
+      padding: 1rem; background: rgba(17,17,17,0.3); backdrop-filter: blur(16px);
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+    .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .modal-panel {
+      position: relative; width: 100%; max-width: 32rem; overflow: hidden; border-radius: 2rem;
+      background: #fff; padding: 1.5rem; box-shadow: 0 24px 64px rgba(0,0,0,0.25); border: 1px solid var(--line);
+      transform: translateY(28px); opacity: 0; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+    @media (min-width: 640px) { .modal-panel { padding: 2rem; } }
+    .modal-backdrop.is-open .modal-panel { transform: translateY(0); opacity: 1; }
+    .modal-close { position: absolute; right: 1rem; top: 1rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; background: var(--surface); color: rgba(17,17,17,0.6); }
+    .modal-close:hover { background: var(--surface-2); color: #111; }
+    .modal-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: rgba(17,17,17,0.6); }
+    .modal-h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 0.375rem; }
+    @media (min-width: 640px) { .modal-h2 { font-size: 1.875rem; } }
+    .modal-form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .modal-label { display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: rgba(17,17,17,0.5); }
+    .modal-input, .modal-textarea { width: 100%; border: 1px solid var(--line); background: rgba(241,240,238,0.5); border-radius: 0.875rem; padding: 0.75rem 1rem; font-size: 0.875rem; outline: none; transition: border-color 0.2s, background-color 0.2s; }
+    .modal-input:focus, .modal-textarea:focus { border-color: rgba(17,17,17,0.3); background: #fff; }
+    .modal-textarea { resize: none; }
+    .modal-foot { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .modal-note { font-size: 0.75rem; color: rgba(17,17,17,0.45); }
+    .modal-success { display: none; flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-block: 2rem; }
+    .modal-success.is-visible { display: flex; }
+    .modal-badge { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: 9999px; background: #0a0a0a; color: #cf8047; font-size: 1.5rem; }
   </style>
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="holoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#c6d8ff" />
-        <stop offset="30%" stop-color="#f7b8e6" />
-        <stop offset="62%" stop-color="#9ff5e8" />
-        <stop offset="100%" stop-color="#ffe7a3" />
-      </linearGradient>
-    </defs>
-  </svg>
+  <!-- PageLoader -->
+  <div id="pageLoader" class="loader" aria-live="polite">
+    <div class="loader-center">
+      <div class="loader-brand">
+        <span class="icon" style="font-size:1.875rem;color:#cf8047" data-svg="logo"></span>
+        <span>PEARLBRUSH STUDIO</span>
+      </div>
+      <p class="loader-tagline">Bold ideas, shipped with quiet precision.</p>
+    </div>
+    <div class="loader-progress">
+      <div class="loader-track"><div id="loaderFill" class="loader-fill"></div></div>
+      <div class="loader-meta">
+        <span>Loading</span>
+        <span id="loaderCount" class="loader-count">000</span>
+      </div>
+    </div>
+  </div>
 
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand holo-text">PEARLBRUSH STUDIO</a>
-      <a class="nav-cta" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Email Brief</a>
+  <!-- Header -->
+  <header id="siteHeader" class="site-header">
+    <div class="shell header-inner">
+      <button type="button" class="brand-btn" data-scroll="home">
+        <span class="icon" style="font-size:1.25rem;color:#b15f2c" data-svg="logo"></span>
+        <span>PEARLBRUSH STUDIO</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><button type="button" class="nav-item" aria-current="page" data-scroll="home">Home</button></li>
+          <li><button type="button" class="nav-item" data-scroll="works">Work</button></li>
+          <li><button type="button" class="nav-item" data-scroll="services">Services <span class="nav-caret">▾</span></button></li>
+          <li><button type="button" class="nav-item" data-scroll="about">Studio</button></li>
+          <li><button type="button" class="nav-item" data-open-modal="true">Contact</button></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="glass-chip clock-chip">
+          <span class="clock-label">Local time</span>
+          <span id="clockTime" class="clock-time">9:41am</span>
+          <span class="clock-sep">•</span>
+          <span id="clockDate" class="clock-date">12 March, 2025</span>
+        </div>
+        <button type="button" id="openMenuBtn" class="glass-chip menu-btn" aria-label="Open menu">
+          <span class="icon" style="font-size:0.875rem" data-svg="menu"></span>
+          <span class="menu-label">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>Brand-Led Storefronts &amp; <span class="holo-text">Custom Emblems</span></h1>
-      <p>Switch between three mobile-first (390px) storefront identities with bespoke SVG emblems and USD pricing.</p>
-      <div class="hero-actions">
-        <a class="btn btn-holo" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Email Brief</a>
-        <a class="btn btn-ghost" href="#packages">USD Packages</a>
+  <main id="main">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div id="liquidWrap" class="liquid-wrap">
+        <img id="liquidBase" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="PEARLBRUSH STUDIO storefront showcase" />
+        <canvas id="liquidCanvas" aria-hidden="true"></canvas>
+      </div>
+      <div class="hero-vignette"></div>
+      <div id="heroWatermark" class="hero-watermark">PEARLBRUSH</div>
+
+      <div class="shell hero-grid">
+        <div class="hero-left">
+          <div id="heroEyebrow" class="eyebrow reveal-fade">
+            <span class="eyebrow-dot"></span>
+            <span>Independent E-Commerce Studio</span>
+          </div>
+
+          <h1 id="heroH1" class="hero-h1" data-reveal-lines="true" data-stagger="120">
+            <span class="line-clip"><span class="line-inner">Stores built</span></span>
+            <span class="line-clip"><span class="line-inner">to convert</span></span>
+            <span class="line-clip"><span class="line-inner">in USD</span></span>
+          </h1>
+
+          <div id="heroRating" class="rating-row reveal-fade">
+            <span class="stars" aria-hidden="true">
+              <span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span>
+            </span>
+            <span class="rating-copy">Shopify • Salla • Zid — 390px mobile-first</span>
+          </div>
+
+          <div id="heroCtas" class="cta-row reveal-fade">
+            <button type="button" class="pill-btn" data-open-modal="true">
+              <span class="pill-inner pill-dark has-arrow">
+                <span>Email Brief</span>
+                <span class="pill-badge"><span class="icon" data-svg="arrow-right"></span></span>
+              </span>
+            </button>
+            <button type="button" class="pill-btn" data-scroll="works">
+              <span class="pill-inner pill-outline">View Work</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div id="heroCard" class="hero-card reveal-fade">
+            <div class="hero-card-row" role="button" tabindex="0" id="heroCardAdvance">
+              <div class="hero-tile">
+                <span class="icon" data-svg="logo"></span>
+              </div>
+              <div class="hero-panel">
+                <div id="heroSlot" class="hero-slot">
+                  <div id="heroCaption" class="hero-caption">Full Store Launch</div>
+                  <div id="heroTitle" class="hero-title">$249 one-time build.</div>
+                </div>
+                <div class="hero-controls">
+                  <div class="hero-dots" id="heroDots">
+                    <span class="hero-dot is-active"></span>
+                    <span class="hero-dot"></span>
+                    <span class="hero-dot"></span>
+                  </div>
+                  <div class="hero-arrows">
+                    <button type="button" id="heroPrev" class="hero-arrow-btn" aria-label="Previous package">
+                      <span class="icon" style="transform:rotate(180deg)" data-svg="arrow-right"></span>
+                    </button>
+                    <button type="button" id="heroNext" class="hero-arrow-btn" aria-label="Next package">
+                      <span class="icon" data-svg="arrow-right"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="heroPartners" class="partners reveal-fade">
+            <div class="partners-label">Packages &amp; niches</div>
+            <div class="partners-grid">
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>$249 Store</span>
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>$129 UI</span>
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>$49/mo</span>
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>Oud</span>
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>Coffee</span>
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>Sport</span>
+              <span class="partner-item"><span class="icon" style="color:rgba(17,17,17,0.4)" data-svg="dot"></span>Shopify</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="shell hero-footer">
+        <span>PEARLBRUSH STUDIO</span>
+        <span class="hero-remote">pearlbrush4230@gmail.com</span>
+        <span>Scroll to explore ↓</span>
       </div>
     </section>
 
-    <section id="mockups">
-      <div class="section-head">
-        <h2>Interactive <span class="holo-text">390px Store Mockups</span></h2>
-        <p>Tap a niche to preview its emblem system and palette</p>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" onclick="showPanel('perfume', this)">Aura &amp; Oud</button>
-        <button class="tab-btn" onclick="showPanel('coffee', this)">Roast Lab</button>
-        <button class="tab-btn" onclick="showPanel('sport', this)">Star Court</button>
-      </div>
-
-      <div class="mockup-wrap">
-        <div class="phone">
-          <div class="phone-notch"><span></span></div>
-
-          <!-- Perfume -->
-          <div id="panel-perfume" class="panel active theme-perfume">
-            <div class="store-top">
-              <span class="holo-text">AURA &amp; OUD</span>
-              <span>Bag (2)</span>
-            </div>
-            <div class="store-hero">
-              <div class="emblem-box">
-                <svg viewBox="0 0 64 64" fill="none" stroke="url(#holoGrad)" stroke-width="3">
-                  <path d="M32 6 L37 25 L56 32 L37 39 L32 58 L27 39 L8 32 L27 25 Z" />
-                  <circle cx="32" cy="32" r="6" />
-                </svg>
-              </div>
-              <h4>Extracts &amp; Reserve Oud</h4>
-              <p>Holographic luxury bottles built for high-AOV gifting.</p>
-              <a href="#contact" class="store-btn">Shop Collection</a>
-            </div>
-            <div class="store-grid">
-              <div class="prod">
-                <div class="prod-art">
-                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="url(#holoGrad)" stroke-width="3">
-                    <rect x="18" y="20" width="28" height="34" rx="7" />
-                    <path d="M26 20 V12 H38 V20" />
-                  </svg>
-                </div>
-                <div class="prod-title">Royal Oud 100ml</div>
-                <div class="prod-price">$85</div>
-              </div>
-              <div class="prod">
-                <div class="prod-art">
-                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="url(#holoGrad)" stroke-width="3">
-                    <polygon points="32,8 54,32 32,56 10,32" />
-                    <circle cx="32" cy="32" r="6" />
-                  </svg>
-                </div>
-                <div class="prod-title">Velvet Musk</div>
-                <div class="prod-price">$64</div>
-              </div>
-            </div>
+    <!-- About -->
+    <section id="about" class="about-section">
+      <div class="shell about-grid">
+        <div class="globe-block">
+          <span class="icon globe-bg" data-svg="globe"></span>
+          <div class="eyebrow reveal-fade">
+            <span class="eyebrow-dot"></span>
+            <span>The Studio</span>
           </div>
-
-          <!-- Coffee -->
-          <div id="panel-coffee" class="panel theme-coffee">
-            <div class="store-top">
-              <span>ROAST LAB</span>
-              <span>Bag (1)</span>
-            </div>
-            <div class="store-hero">
-              <div class="emblem-box">
-                <svg viewBox="0 0 64 64" fill="#f3e4c8">
-                  <ellipse cx="32" cy="32" rx="15" ry="22" />
-                  <path d="M32 10 C28 24, 36 38, 30 54" stroke="#261614" stroke-width="3.5" fill="none" />
-                </svg>
-              </div>
-              <h4>Specialty Coffee Marks</h4>
-              <p>Minimalist espresso &amp; micro-lot packaging system.</p>
-              <a href="#contact" class="store-btn">Explore Roasts</a>
-            </div>
-            <div class="store-grid">
-              <div class="prod">
-                <div class="prod-art">
-                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f3e4c8" stroke-width="3.5">
-                    <path d="M14 24 H44 V38 A12 12 0 0 1 32 50 H26 A12 12 0 0 1 14 38 Z" />
-                    <path d="M44 28 H51 A6 6 0 0 1 51 40 H44" />
-                    <path d="M24 16 C22 12, 26 10, 24 6 M34 16 C32 12, 36 10, 34 6" />
-                  </svg>
-                </div>
-                <div class="prod-title">Ethiopia Yirgacheffe</div>
-                <div class="prod-price">$24</div>
-              </div>
-              <div class="prod">
-                <div class="prod-art">
-                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#f3e4c8" stroke-width="3.5">
-                    <path d="M18 16 H46 L42 50 H22 Z" />
-                    <circle cx="32" cy="33" r="6" />
-                  </svg>
-                </div>
-                <div class="prod-title">Drip Pouches (10x)</div>
-                <div class="prod-price">$19</div>
-              </div>
-            </div>
+          <div class="globe-foot reveal-fade">
+            <span class="icon" style="font-size:1.5rem;color:#111" data-svg="globe"></span>
+            <span>Mobile-first storefronts engineered for global &amp; GCC merchants.</span>
           </div>
+        </div>
 
-          <!-- Sport -->
-          <div id="panel-sport" class="panel theme-sport">
-            <div class="store-top">
-              <span>STAR COURT</span>
-              <span>Bag (3)</span>
-            </div>
-            <div class="store-hero">
-              <div class="emblem-box">
-                <svg viewBox="0 0 64 64">
-                  <polygon points="32,5 39,23 59,23 43,35 49,55 32,43 15,55 21,35 5,23 25,23" fill="#ffffff" stroke="#061633" stroke-width="2.5" />
-                  <circle cx="32" cy="31" r="11" fill="#0a46a8" stroke="#ffffff" stroke-width="2.5" />
-                  <path d="M22 31 H42 M32 21 V41" stroke="#ffffff" stroke-width="2" />
-                </svg>
-              </div>
-              <h4>Athletic Star Crests</h4>
-              <p>Bold jersey emblems and high-contrast mobile drops.</p>
-              <a href="#contact" class="store-btn">Shop Drop</a>
-            </div>
-            <div class="store-grid">
-              <div class="prod">
-                <div class="prod-art">
-                  <svg width="46" height="46" viewBox="0 0 64 64">
-                    <polygon points="32,8 38,24 55,24 41,34 46,52 32,41 18,52 23,34 9,24 26,24" fill="#ffffff" />
-                  </svg>
-                </div>
-                <div class="prod-title">Court Star Tee</div>
-                <div class="prod-price">$38</div>
-              </div>
-              <div class="prod">
-                <div class="prod-art">
-                  <svg width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="3">
-                    <circle cx="32" cy="32" r="21" />
-                    <path d="M14 24 C26 30, 38 30, 50 24 M32 11 V53" />
-                  </svg>
-                </div>
-                <div class="prod-title">Pro Training Ball</div>
-                <div class="prod-price">$46</div>
+        <div class="statement-col">
+          <h2 class="statement-h2" data-reveal-words="true">
+            We partner with ambitious brands to ship <span class="statement-muted">high-converting storefronts, custom UI systems, and recurring retainers.</span>
+          </h2>
+          <div class="statement-foot reveal-fade">
+            <div>
+              <div class="socials-label">Direct contact</div>
+              <div class="socials-row">
+                <a href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief" class="social-chip is-accent" aria-label="Email Brief">
+                  <span class="icon" data-svg="close"></span>
+                </a>
+                <button type="button" class="social-chip" data-open-modal="true" aria-label="Project Brief">
+                  <span class="icon" data-svg="dot"></span>
+                </button>
+                <a href="https://pearlbrush4230-lab.github.io/Pearlbrush-studio/" class="social-chip" aria-label="Live Site">
+                  <span class="icon" data-svg="dot"></span>
+                </a>
               </div>
             </div>
+            <button type="button" class="pill-btn" data-open-modal="true">
+              <span class="pill-inner pill-outline has-arrow">
+                <span>Start a project</span>
+                <span class="pill-badge"><span class="icon" data-svg="arrow-right"></span></span>
+              </span>
+            </button>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="packages">
-      <div class="section-head">
-        <h2>USD <span class="holo-text">Packages</span></h2>
-      </div>
-      <div class="grid">
-        <div class="card">
-          <h3>Full Store Launch</h3>
-          <div class="price holo-text">$249 <span>/ one-time</span></div>
-          <a class="btn btn-holo" href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)">Email Brief</a>
+    <!-- CreateBand -->
+    <section class="create-band">
+      <ul class="shell create-list">
+        <li class="create-item reveal-fade"><div class="create-tile tile-light">We</div></li>
+        <li class="create-item reveal-fade"><div class="create-tile tile-accent">Build</div></li>
+        <li class="create-item reveal-fade"><div class="create-tile tile-dark"><span class="icon" data-svg="arrow-right"></span></div></li>
+        <li class="create-item reveal-fade"><div class="create-tile tile-ghost">Better</div></li>
+      </ul>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="works" class="portfolio-section">
+      <div class="shell portfolio-shell">
+        <div class="portfolio-head">
+          <div class="eyebrow is-pill reveal-fade">
+            <span class="eyebrow-dot"></span>
+            <span>Portfolio &amp; Packages</span>
+          </div>
+          <h2 class="portfolio-h2" data-reveal-lines="true" data-stagger="120">
+            <span class="line-clip"><span class="line-inner">Selected Work</span></span>
+          </h2>
         </div>
-        <div class="card">
-          <h3>Existing Store Redesign</h3>
-          <div class="price holo-text">$129 <span>/ one-time</span></div>
-          <a class="btn btn-ghost" href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)">Email Brief</a>
-        </div>
-        <div class="card">
-          <h3>Monthly Care Retainer</h3>
-          <div class="price holo-text">$49 <span>/ month</span></div>
-          <a class="btn btn-ghost" href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Care%20(%2449%2Fmo)">Email Brief</a>
-        </div>
+
+        <ul class="portfolio-grid">
+          <li class="reveal-fade">
+            <a href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)" class="work-card" style="display:block">
+              <div class="work-top">
+                <span>FULL STORE LAUNCH — $249</span>
+                <span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
+              </div>
+              <div class="work-watermark">
+                <span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span>
+              </div>
+              <div class="work-bottom">
+                <h3 class="work-title">Aura &amp; Oud — Perfume Store</h3>
+                <p class="work-desc">Complete 390px luxury storefront with high-AOV gifting flow and custom SVG emblems.</p>
+                <div class="work-tags">
+                  <span class="tag-chip">$249 One-Time</span>
+                  <span class="tag-chip">Shopify / Salla</span>
+                  <span class="tag-chip">390px Mobile</span>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li class="reveal-fade">
+            <a href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)" class="work-card" style="display:block">
+              <div class="work-top">
+                <span>STORE REDESIGN — $129</span>
+                <span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
+              </div>
+              <div class="work-watermark">
+                <span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span>
+              </div>
+              <div class="work-bottom">
+                <h3 class="work-title">Roast Lab — Specialty Coffee</h3>
+                <p class="work-desc">Editorial typography, micro-lot cards, and frictionless checkout polish for existing stores.</p>
+                <div class="work-tags">
+                  <span class="tag-chip">$129 Redesign</span>
+                  <span class="tag-chip">UI Audit</span>
+                  <span class="tag-chip">Conversion</span>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li class="reveal-fade">
+            <a href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Care%20Retainer%20(%2449%2Fmo)" class="work-card" style="display:block">
+              <div class="work-top">
+                <span>MONTHLY RETAINER — $49/MO</span>
+                <span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
+              </div>
+              <div class="work-watermark">
+                <span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span>
+              </div>
+              <div class="work-bottom">
+                <h3 class="work-title">Star Court — Sportswear Drop</h3>
+                <p class="work-desc">Ongoing seasonal banners, collection launches, and mobile UX care on a predictable retainer.</p>
+                <div class="work-tags">
+                  <span class="tag-chip">$49 / Month</span>
+                  <span class="tag-chip">MRR Care</span>
+                  <span class="tag-chip">Drops</span>
+                </div>
+              </div>
+            </a>
+          </li>
+
+          <li class="reveal-fade">
+            <button type="button" data-open-modal="true" class="work-card" style="display:block;width:100%;text-align:left">
+              <div class="work-top">
+                <span>CUSTOM BRIEF — USD</span>
+                <span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
+              </div>
+              <div class="work-watermark">
+                <span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span>
+              </div>
+              <div class="work-bottom">
+                <h3 class="work-title">Custom Landing &amp; Storefront</h3>
+                <p class="work-desc">Tailored launch pages for product drops, hardware goals, and multi-region expansion.</p>
+                <div class="work-tags">
+                  <span class="tag-chip">Landing Page</span>
+                  <span class="tag-chip">Zid</span>
+                  <span class="tag-chip">Fast Delivery</span>
+                </div>
+              </div>
+            </button>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="contact-box">
-        <h2>Direct <span class="holo-text">Email Brief</span></h2>
-        <p style="color:var(--muted);margin:8px 0 16px;">pearlbrush4230@gmail.com</p>
-        <a class="btn btn-holo" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Send Email Brief</a>
+    <!-- Services -->
+    <section id="services" class="services-section">
+      <div class="shell services-shell">
+        <div class="eyebrow reveal-fade">
+          <span class="eyebrow-dot"></span>
+          <span>Services</span>
+        </div>
+        <h2 class="services-h2" data-reveal-lines="true" data-stagger="120">
+          <span class="line-clip"><span class="line-inner">What we do best</span></span>
+        </h2>
+
+        <ul>
+          <li class="service-row-li reveal-fade">
+            <a href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)" class="service-row">
+              <span class="service-index">01</span>
+              <h3 class="service-title">Full Store Launch ($249)</h3>
+              <p class="service-desc">End-to-end mobile-first store setup on Shopify, Salla, or Zid.</p>
+              <span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span>
+            </a>
+          </li>
+          <li class="service-row-li reveal-fade">
+            <a href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)" class="service-row">
+              <span class="service-index">02</span>
+              <h3 class="service-title">Store Redesign ($129)</h3>
+              <p class="service-desc">Interfaces that feel effortless and lift conversion rates.</p>
+              <span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span>
+            </a>
+          </li>
+          <li class="service-row-li reveal-fade">
+            <a href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Care%20Retainer%20(%2449%2Fmo)" class="service-row">
+              <span class="service-index">03</span>
+              <h3 class="service-title">Monthly Retainer ($49/mo)</h3>
+              <p class="service-desc">Ongoing banners, product updates, and 390px QA checks.</p>
+              <span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span>
+            </a>
+          </li>
+          <li class="service-row-li reveal-fade">
+            <button type="button" data-open-modal="true" class="service-row" style="width:100%;text-align:left">
+              <span class="service-index">04</span>
+              <h3 class="service-title">Conversion Consulting</h3>
+              <p class="service-desc">Merchandising structure and offer positioning for ambitious stores.</p>
+              <span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+      <div class="shell stats-shell">
+        <div class="stats-panel reveal-fade">
+          <div class="eyebrow is-light">
+            <span class="eyebrow-dot"></span>
+            <span>By the numbers</span>
+          </div>
+          <h2 class="stats-h2" data-reveal-lines="true" data-stagger="120">
+            <span class="line-clip"><span class="line-inner">Proof in the work, not the words.</span></span>
+          </h2>
+
+          <ul class="stats-grid">
+            <li class="reveal-fade">
+              <div class="stat-num"><span data-count="249">0</span>$</div>
+              <div class="stat-label">Full Store Launch</div>
+            </li>
+            <li class="reveal-fade">
+              <div class="stat-num"><span data-count="129">0</span>$</div>
+              <div class="stat-label">Store Redesign</div>
+            </li>
+            <li class="reveal-fade">
+              <div class="stat-num"><span data-count="49">0</span>$</div>
+              <div class="stat-label">Monthly Retainer</div>
+            </li>
+            <li class="reveal-fade">
+              <div class="stat-num"><span data-count="390">0</span>px</div>
+              <div class="stat-label">Mobile-first target</div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">© 2026 PEARLBRUSH STUDIO</div>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div class="footer-cta">
+        <h2 class="footer-h2" data-reveal-lines="true" data-stagger="100">
+          <span class="line-clip"><span class="line-inner">Have a store in mind?</span></span>
+          <span class="line-clip"><span class="line-inner">Let's ship it.</span></span>
+        </h2>
+        <button type="button" class="pill-btn" data-open-modal="true">
+          <span class="pill-inner pill-light has-arrow">
+            <span>Start a project</span>
+            <span class="pill-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
+          </span>
+        </button>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <div class="footer-brand">
+            <span class="icon" style="font-size:1.25rem;color:#cf8047" data-svg="logo"></span>
+            <span>PEARLBRUSH STUDIO</span>
+          </div>
+          <p class="footer-tagline">An independent studio crafting high-converting stores and landing pages.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Navigation</div>
+          <ul class="footer-links">
+            <li><button type="button" class="anim-link" data-scroll="about"><span class="anim-link-inner">About</span></button></li>
+            <li><button type="button" class="anim-link" data-scroll="works"><span class="anim-link-inner">Portfolio</span></button></li>
+            <li><button type="button" class="anim-link" data-scroll="services"><span class="anim-link-inner">Services</span></button></li>
+            <li><button type="button" class="anim-link" data-open-modal="true"><span class="anim-link-inner">Contact</span></button></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Packages</div>
+          <ul class="footer-links">
+            <li><a href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)" class="anim-link"><span class="anim-link-inner">Full Store Launch ($249)</span></a></li>
+            <li><a href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)" class="anim-link"><span class="anim-link-inner">Redesign ($129)</span></a></li>
+            <li><a href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Care%20Retainer%20(%2449%2Fmo)" class="anim-link"><span class="anim-link-inner">Retainer ($49/mo)</span></a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Direct</div>
+          <ul class="footer-links">
+            <li><a href="mailto:pearlbrush4230@gmail.com" class="anim-link"><span class="anim-link-inner">pearlbrush4230@gmail.com</span></a></li>
+            <li><a href="https://github.com/pearlbrush4230-lab/Pearlbrush-studio" class="anim-link"><span class="anim-link-inner">GitHub Repository</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <span>© 2026 PEARLBRUSH STUDIO. All rights reserved.</span>
+        <div class="footer-legal-links">
+          <button type="button" class="anim-link" data-open-modal="true"><span class="anim-link-inner">Brief</span></button>
+          <a href="mailto:pearlbrush4230@gmail.com" class="anim-link"><span class="anim-link-inner">Email</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-watermark">PEARLBRUSH</div>
   </footer>
 
-  <script>
-    function showPanel(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('panel-' + id).classList.add('active');
-      btn.classList.add('active');
+  <!-- NavMenu -->
+  <div id="navMenu" class="nav-overlay" aria-hidden="true">
+    <div class="shell nav-top">
+      <div class="footer-brand">
+        <span class="icon" style="font-size:1.25rem;color:#cf8047" data-svg="logo"></span>
+        <span>PEARLBRUSH STUDIO</span>
+      </div>
+      <button type="button" id="closeMenuBtn" class="nav-close">
+        <span class="icon" style="font-size:0.875rem" data-svg="close"></span>
+        <span>Close</span>
+      </button>
+    </div>
+
+    <div class="shell nav-list-wrap">
+      <ul>
+        <li><button type="button" class="nav-item-btn" style="transition-delay:80ms" data-menu-scroll="home"><span class="nav-idx">01</span><span class="nav-lbl">Home</span></button></li>
+        <li><button type="button" class="nav-item-btn" style="transition-delay:125ms" data-menu-scroll="works"><span class="nav-idx">02</span><span class="nav-lbl">Work</span></button></li>
+        <li><button type="button" class="nav-item-btn" style="transition-delay:170ms" data-menu-scroll="services"><span class="nav-idx">03</span><span class="nav-lbl">Services</span></button></li>
+        <li><button type="button" class="nav-item-btn" style="transition-delay:215ms" data-menu-scroll="about"><span class="nav-idx">04</span><span class="nav-lbl">Studio</span></button></li>
+        <li><button type="button" class="nav-item-btn" style="transition-delay:260ms" data-menu-modal="true"><span class="nav-idx">05</span><span class="nav-lbl">Contact</span></button></li>
+      </ul>
+    </div>
+
+    <div class="shell nav-bottom">
+      <span id="menuClock">Local time</span>
+      <button type="button" class="nav-start-btn" data-menu-modal="true">Start a project →</button>
+    </div>
+  </div>
+
+  <!-- RequestModal -->
+  <div id="requestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div id="modalPanel" class="modal-panel">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal">
+        <span class="icon" data-svg="close"></span>
+      </button>
+
+      <div id="modalFormWrap">
+        <div>
+          <div class="modal-eyebrow"><span class="eyebrow-dot" style="background:var(--accent)"></span><span>Start a project</span></div>
+          <h2 class="modal-h2">Tell us what you're building.</h2>
+        </div>
+
+        <form id="briefForm" class="modal-form">
+          <label class="modal-label">
+            Name
+            <input type="text" name="name" required placeholder="Your name" class="modal-input" />
+          </label>
+          <label class="modal-label">
+            Email
+            <input type="email" name="email" required placeholder="you@company.com" class="modal-input" />
+          </label>
+          <label class="modal-label">
+            Project
+            <textarea name="project" rows="4" required placeholder="A few words about your store, timeline, and budget ($249 / $129 / $49/mo)." class="modal-textarea"></textarea>
+          </label>
+          <div class="modal-foot">
+            <span class="modal-note">We reply within one business day.</span>
+            <button type="submit" id="submitBriefBtn" class="pill-btn">
+              <span class="pill-inner pill-dark has-arrow">
+                <span id="submitBriefLabel">Send request</span>
+                <span class="pill-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="modalSuccess" class="modal-success">
+        <div class="modal-badge"><span class="icon" data-svg="logo"></span></div>
+        <h2 class="modal-h2">Request received</h2>
+        <p class="modal-note" style="max-width:32ch;font-size:0.875rem;color:rgba(17,17,17,0.6)">Thanks for reaching out — we'll get back to you within one business day.</p>
+        <button type="button" id="doneModalBtn" class="pill-btn"><span class="pill-inner pill-dark">Close</span></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+  { "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
+  </script>
+  <script type="module">
+    import Lenis from 'lenis';
+
+    const SVGS = {
+      logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>',
+      'arrow-right': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+      'arrow-up-right': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
+      star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>',
+      globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg>',
+      close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>',
+      dot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',
+      menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
+    };
+
+    document.querySelectorAll('[data-svg]').forEach(el => {
+      const key = el.getAttribute('data-svg');
+      if (SVGS[key]) el.innerHTML = SVGS[key];
+    });
+
+    function applyAdaptiveGrid() {
+      const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
+      const w = window.innerWidth;
+      const widthReduction = ((baseWidth - w) / baseWidth) * 100;
+      const size = FONT_BASE - (FONT_BASE * (widthReduction * coef)) / 100;
+      if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
+      else document.documentElement.style.removeProperty('font-size');
     }
+    applyAdaptiveGrid();
+    addEventListener('resize', applyAdaptiveGrid);
+
+    window.scrollTo(0, 0);
+    const lenis = new Lenis({ smoothWheel: true });
+    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    let scrollEnabled = false;
+    function stopScroll() {
+      scrollEnabled = false;
+      lenis.stop();
+      const html = document.documentElement;
+      html.style.position = 'relative';
+      html.style.overflow = 'hidden';
+      html.style.height = '100%';
+    }
+    function startScroll() {
+      scrollEnabled = true;
+      lenis.start();
+      const html = document.documentElement;
+      html.style.removeProperty('position');
+      html.style.removeProperty('overflow');
+      html.style.removeProperty('height');
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = scrollEnabled;
+      scrollEnabled = false;
+      setTimeout(() => {
+        const top = el.getBoundingClientRect().top + window.pageYOffset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }, 50);
+      setTimeout(() => { scrollEnabled = prev || true; }, 100);
+    }
+
+    // Clock
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    function updateClock() {
+      const now = new Date();
+      const h24 = now.getHours();
+      const h12 = h24 % 12 || 12;
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const mer = h24 >= 12 ? 'pm' : 'am';
+      const timeStr = `${h12}:${mins}${mer}`;
+      const dateStr = `${now.getDate()} ${MONTHS[now.getMonth()]}, ${now.getFullYear()}`;
+      document.getElementById('clockTime').textContent = timeStr;
+      document.getElementById('clockDate').textContent = dateStr;
+      document.getElementById('menuClock').textContent = `Local time — ${timeStr}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Hero card carousel
+    const SLIDES = [
+      { caption: 'Full Store Launch', title: '$249 one-time build.' },
+      { caption: 'Store Redesign', title: '$129 conversion UI.' },
+      { caption: 'Monthly Retainer', title: '$49/mo recurring care.' }
+    ];
+    let slideIdx = 0;
+    function renderSlide(nextIdx) {
+      slideIdx = (nextIdx + SLIDES.length) % SLIDES.length;
+      const slot = document.getElementById('heroSlot');
+      slot.style.opacity = '0';
+      slot.style.transform = 'translateY(10px)';
+      setTimeout(() => {
+        document.getElementById('heroCaption').textContent = SLIDES[slideIdx].caption;
+        document.getElementById('heroTitle').textContent = SLIDES[slideIdx].title;
+        document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => d.classList.toggle('is-active', i === slideIdx));
+        slot.style.opacity = '1';
+        slot.style.transform = 'translateY(0)';
+      }, 140);
+    }
+    document.getElementById('heroNext').addEventListener('click', (e) => { e.stopPropagation(); renderSlide(slideIdx + 1); });
+    document.getElementById('heroPrev').addEventListener('click', (e) => { e.stopPropagation(); renderSlide(slideIdx - 1); });
+    document.getElementById('heroCardAdvance').addEventListener('click', () => renderSlide(slideIdx + 1));
+
+    // Words reveal prep
+    document.querySelectorAll('[data-reveal-words="true"]').forEach(el => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      let idx = 0;
+      nodes.forEach(node => {
+        const parts = node.nodeValue.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        const isMuted = node.parentElement && node.parentElement.classList.contains('statement-muted');
+        parts.forEach(p => {
+          if (!p.trim()) {
+            frag.appendChild(document.createTextNode(p));
+          } else {
+            const wrap = document.createElement('span');
+            wrap.className = 'word-wrap';
+            const inner = document.createElement('span');
+            inner.className = 'word-inner';
+            if (isMuted) inner.style.color = 'var(--muted)';
+            inner.style.transitionDelay = `${idx * 35}ms`;
+            inner.textContent = p;
+            wrap.appendChild(inner);
+            frag.appendChild(wrap);
+            idx++;
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+
+    // Line stagger prep
+    document.querySelectorAll('[data-reveal-lines="true"]').forEach(el => {
+      const stagger = Number(el.getAttribute('data-stagger') || 100);
+      el.querySelectorAll('.line-inner').forEach((inner, i) => {
+        inner.style.transitionDelay = `${i * stagger}ms`;
+      });
+    });
+
+    // IntersectionObserver reveals
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.id === 'heroH1' && !loaderDone) return;
+        el.classList.add('is-visible', 'is-revealed');
+        io.unobserve(el);
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal-fade, [data-reveal-lines="true"], [data-reveal-words="true"]').forEach(el => {
+      if (el.closest('.hero')) return;
+      io.observe(el);
+    });
+
+    // Stats count-up (scroll progress top-bottom -> center-center)
+    const statEls = [...document.querySelectorAll('[data-count]')];
+    let lastStatTick = 0;
+    function updateStats() {
+      const now = performance.now();
+      if (now - lastStatTick < 30) return;
+      lastStatTick = now;
+      const vh = window.innerHeight;
+      statEls.forEach(el => {
+        const target = Number(el.getAttribute('data-count'));
+        const rect = el.getBoundingClientRect();
+        const startY = vh;
+        const endY = vh * 0.5 - rect.height * 0.5;
+        const curY = rect.top;
+        const p = Math.min(1, Math.max(0, (startY - curY) / Math.max(1, startY - endY)));
+        el.textContent = String(Math.round(p * target));
+      });
+    }
+    addEventListener('scroll', updateStats, { passive: true });
+    updateStats();
+
+    // LiquidReveal (beforeSrc = after.jpg, afterSrc = before.jpg)
+    (function initLiquidReveal() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const wrap = document.getElementById('liquidWrap');
+      const canvas = document.getElementById('liquidCanvas');
+      const ctx = canvas.getContext('2d');
+      const brushRadius = 143;
+      const decay = 0.016;
+      const coverCanvas = document.createElement('canvas');
+      const coverCtx = coverCanvas.getContext('2d');
+      const brushCanvas = document.createElement('canvas');
+      const brushCtx = brushCanvas.getContext('2d');
+
+      const afterImg = new Image();
+      afterImg.crossOrigin = 'anonymous';
+      afterImg.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/before.jpg';
+
+      let dpr = 1, radius = brushRadius, diameter = 1, idle = 999, last = null;
+      const points = [];
+
+      function rebuildCover() {
+        const w = canvas.width, h = canvas.height;
+        coverCanvas.width = w; coverCanvas.height = h;
+        if (!afterImg.complete || !afterImg.naturalWidth) return;
+        const scale = Math.max(w / afterImg.naturalWidth, h / afterImg.naturalHeight);
+        const dw = afterImg.naturalWidth * scale;
+        const dh = afterImg.naturalHeight * scale;
+        coverCtx.clearRect(0, 0, w, h);
+        coverCtx.drawImage(afterImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      }
+
+      function measure() {
+        const rect = wrap.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(rect.width * dpr));
+        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        radius = brushRadius * dpr;
+        diameter = Math.ceil(radius * 2);
+        brushCanvas.width = diameter;
+        brushCanvas.height = diameter;
+        rebuildCover();
+      }
+      afterImg.onload = rebuildCover;
+      new ResizeObserver(measure).observe(wrap);
+      measure();
+
+      window.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * dpr;
+        const y = (e.clientY - rect.top) * dpr;
+        if (x < -radius || y < -radius || x > canvas.width + radius || y > canvas.height + radius) {
+          last = null;
+          return;
+        }
+        if (last) {
+          const dist = Math.hypot(x - last.x, y - last.y);
+          const step = Math.max(radius * 0.3, 1);
+          const n = Math.min(Math.ceil(dist / step), 60);
+          for (let i = 1; i <= n; i++) {
+            const t = i / n;
+            points.push({ x: last.x + (x - last.x) * t, y: last.y + (y - last.y) * t });
+          }
+        } else {
+          points.push({ x, y });
+        }
+        last = { x, y };
+      }, { passive: true });
+
+      function stamp(x, y) {
+        const c = radius;
+        brushCtx.globalCompositeOperation = 'source-over';
+        brushCtx.clearRect(0, 0, diameter, diameter);
+        const grad = brushCtx.createRadialGradient(c, c, 0, c, c, radius);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.55, 'rgba(255,255,255,0.82)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        brushCtx.fillStyle = grad;
+        brushCtx.fillRect(0, 0, diameter, diameter);
+        brushCtx.globalCompositeOperation = 'source-in';
+        brushCtx.drawImage(coverCanvas, x - c, y - c, diameter, diameter, 0, 0, diameter, diameter);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.drawImage(brushCanvas, x - c, y - c);
+      }
+
+      function tick() {
+        const drawing = points.length > 0;
+        if (drawing) idle = 0;
+        else idle++;
+        if (idle <= 120) {
+          const fade = drawing ? decay : Math.min(decay + idle * 0.004, 0.5);
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.fillStyle = `rgba(0,0,0,${fade})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (drawing) {
+            while (points.length) {
+              const pt = points.shift();
+              stamp(pt.x, pt.y);
+            }
+          }
+          if (idle === 120) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    // NavMenu & RequestModal
+    const navMenu = document.getElementById('navMenu');
+    const requestModal = document.getElementById('requestModal');
+    let menuOpen = false, modalOpen = false;
+
+    function openMenu() {
+      menuOpen = true;
+      stopScroll();
+      navMenu.classList.add('is-open');
+      navMenu.setAttribute('aria-hidden', 'false');
+    }
+    function closeMenu(restore = true) {
+      menuOpen = false;
+      navMenu.classList.remove('is-open');
+      navMenu.setAttribute('aria-hidden', 'true');
+      if (restore && !modalOpen) startScroll();
+    }
+    function openModal() {
+      modalOpen = true;
+      stopScroll();
+      requestModal.classList.add('is-open');
+      requestModal.setAttribute('aria-hidden', 'false');
+    }
+    function closeModal() {
+      modalOpen = false;
+      requestModal.classList.remove('is-open');
+      requestModal.setAttribute('aria-hidden', 'true');
+      if (!menuOpen) startScroll();
+      setTimeout(() => {
+        document.getElementById('briefForm').reset();
+        document.getElementById('modalFormWrap').style.display = 'block';
+        document.getElementById('modalSuccess').classList.remove('is-visible');
+      }, 300);
+    }
+
+    document.getElementById('openMenuBtn').addEventListener('click', openMenu);
+    document.getElementById('closeMenuBtn').addEventListener('click', () => closeMenu(true));
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('doneModalBtn').addEventListener('click', closeModal);
+    requestModal.addEventListener('click', (e) => { if (e.target === requestModal) closeModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modalOpen) closeModal();
+        else if (menuOpen) closeMenu(true);
+      }
+    });
+
+    document.querySelectorAll('[data-scroll]').forEach(el => {
+      el.addEventListener('click', () => scrollToSection(el.getAttribute('data-scroll')));
+    });
+    document.querySelectorAll('[data-open-modal="true"]').forEach(el => {
+      el.addEventListener('click', openModal);
+    });
+    document.querySelectorAll('[data-menu-scroll]').forEach(el => {
+      el.addEventListener('click', () => {
+        const target = el.getAttribute('data-menu-scroll');
+        closeMenu(false);
+        scrollToSection(target);
+      });
+    });
+    document.querySelectorAll('[data-menu-modal="true"]').forEach(el => {
+      el.addEventListener('click', () => {
+        closeMenu(false);
+        openModal();
+      });
+    });
+
+    document.getElementById('briefForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const label = document.getElementById('submitBriefLabel');
+      label.textContent = 'Sending…';
+      setTimeout(() => {
+        document.getElementById('modalFormWrap').style.display = 'none';
+        document.getElementById('modalSuccess').classList.add('is-visible');
+        label.textContent = 'Send request';
+      }, 450);
+    });
+
+    // PageLoader (1300ms easeInOutCubic)
+    let loaderDone = false;
+    stopScroll();
+    const loaderEl = document.getElementById('pageLoader');
+    const fillEl = document.getElementById('loaderFill');
+    const countEl = document.getElementById('loaderCount');
+    const FILL_MS = 1300;
+    const t0 = performance.now();
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function stepLoader(now) {
+      const raw = Math.min(1, (now - t0) / FILL_MS);
+      const pct = Math.round(easeInOutCubic(raw) * 100);
+      fillEl.style.width = pct + '%';
+      countEl.textContent = String(pct).padStart(3, '0');
+      if (raw < 1) {
+        requestAnimationFrame(stepLoader);
+      } else {
+        loaderEl.classList.add('is-leaving');
+        setTimeout(() => {
+          loaderDone = true;
+          startScroll();
+          loaderEl.remove();
+          setTimeout(() => document.getElementById('siteHeader').classList.add('is-ready'), 150);
+          setTimeout(() => document.getElementById('heroEyebrow').classList.add('is-visible'), 200);
+          setTimeout(() => document.getElementById('heroH1').classList.add('is-revealed'), 250);
+          setTimeout(() => document.getElementById('heroWatermark').classList.add('is-ready'), 300);
+          setTimeout(() => document.getElementById('heroCard').classList.add('is-visible'), 400);
+          setTimeout(() => document.getElementById('heroPartners').classList.add('is-visible'), 550);
+          setTimeout(() => document.getElementById('heroRating').classList.add('is-visible'), 650);
+          setTimeout(() => document.getElementById('heroCtas').classList.add('is-visible'), 750);
+        }, 700);
+      }
+    }
+    requestAnimationFrame(stepLoader);
   </script>
 </body>
 </html>
