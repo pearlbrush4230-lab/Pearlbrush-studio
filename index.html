@@ -1,527 +1,625 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" class="lenis lenis-smooth">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEARLBRUSH STUDIO — High-Converting Stores, Landing Pages &amp; MRR Plans</title>
-
+  <title>PEARLBRUSH STUDIO — High-Converting Stores & Landing Pages</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script type="importmap">
-  {
-    "imports": {
-      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"
-    }
-  }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
     :root {
-      --background: #08080a;
-      --foreground: #f3f1ea;
-      --surface: #111114;
-      --surface-2: #17171b;
-      --muted: #9a9890;
-      --line: rgba(243, 241, 234, 0.11);
-      --line-strong: rgba(243, 241, 234, 0.24);
-      --accent: #ff3b1d;
-      --accent-2: #ff6a3d;
-      --ok: #22c55e;
-      --pearl-lilac: #c7b8ff;
-      --pearl-sky: #9bd8ff;
-      --pearl-gradient: linear-gradient(125deg, #ff9ad5 0%, #c7b8ff 32%, #9bd8ff 64%, #7ef2d6 86%, #ffe3a3 100%);
-      --font-display: "Anton", sans-serif;
-      --font-sans: "Onest", system-ui, -apple-system, sans-serif;
-      --gutter: 2.5rem;
-      --section: 7.5rem;
+      --bg: #100d1d;
+      --surface: #171329;
+      --surface-2: #201a38;
+      --text: #f5f7ff;
+      --muted: #a6a3c2;
+      --border: rgba(205, 224, 255, 0.16);
+      --holo: linear-gradient(125deg, #c6d8ff 0%, #f7b8e6 28%, #9ff5e8 58%, #ffe7a3 84%, #c6d8ff 100%);
+      --radius: 18px;
     }
 
-    html {
-      font-size: 16px;
-      background: var(--background);
-      color: var(--foreground);
-      font-family: var(--font-sans);
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(159, 245, 232, 0.08), transparent 42%),
+        radial-gradient(circle at 80% 35%, rgba(247, 184, 230, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       overflow-x: hidden;
     }
-    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
-    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
-    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
-    @media (max-width: 640px) {
-      html { font-size: 4.444444vw; }
-      :root { --gutter: 16px; --section: 4.25rem; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
     }
 
-    body { background: var(--background); color: var(--foreground); overflow-x: hidden; line-height: 1.65; }
-    ::selection { background: var(--accent); color: var(--background); }
-    img, svg { display: block; max-width: 100%; }
-    ul { list-style: none; }
-    a { color: inherit; text-decoration: none; }
-    button, input { font-family: inherit; color: inherit; background: transparent; border: 0; }
-    button { cursor: pointer; }
-
-    .pearl-text {
-      background: var(--pearl-gradient);
+    .holo-text {
+      background: var(--holo);
+      background-size: 220% 220%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-    }
-    .t-h2 { font-size: clamp(1.7rem, 3.1vw, 3.2rem); line-height: 1.08; font-weight: 800; letter-spacing: -0.02em; }
-    .t-h3 { font-size: clamp(1.15rem, 1.5vw, 1.5rem); line-height: 1.25; font-weight: 700; }
-    .t-body { font-size: clamp(0.92rem, 1.04vw, 1.05rem); line-height: 1.65; }
-
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.65rem;
-      font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.2em; color: var(--muted);
-    }
-    .eyebrow__dot {
-      width: 0.5rem; height: 0.5rem; border-radius: 9999px;
-      background: var(--pearl-gradient); flex-shrink: 0;
+      animation: holoShift 9s ease infinite;
     }
 
-    .preloader {
-      position: fixed; inset: 0; z-index: 100;
-      display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
-      gap: 0.75rem; padding: var(--gutter);
-      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes holoShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
     }
-    @media (min-width: 640px) { .preloader { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
-    .preloader__bg { position: absolute; inset: 0; z-index: -10; background: #08080a; }
-    .preloader__brand { display: flex; align-items: center; gap: 0.75rem; font-family: var(--font-display); font-size: clamp(1.35rem, 1.8vw, 1.85rem); text-transform: uppercase; }
-    .preloader__counter { font-family: var(--font-display); font-size: clamp(3.5rem, 7.5vw, 7.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
-    .preloader.is-fading .preloader__brand, .preloader.is-fading .preloader__counter { opacity: 0; transition: opacity 300ms ease; }
-    .preloader.is-wiping { transform: translateY(-100%); }
-    .preloader.is-done { pointer-events: none; visibility: hidden; }
 
-    .site-header { position: fixed; inset-inline: 0; top: 0; z-index: 50; pointer-events: none; }
-    .site-nav {
-      pointer-events: auto; display: flex; align-items: center; justify-content: space-between;
-      padding: 1.2rem var(--gutter);
-      background: linear-gradient(to bottom, rgba(8, 8, 10, 0.92), rgba(8, 8, 10, 0));
-      backdrop-filter: blur(10px);
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(16, 13, 29, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-    .site-logo { display: inline-flex; align-items: center; gap: 0.7rem; }
-    .site-logo__badge {
-      display: grid; place-items: center; width: 2.5rem; height: 2.5rem;
-      border-radius: 9999px; border: 1px solid var(--line-strong); background: var(--surface-2); overflow: hidden;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 10px;
     }
-    .site-logo__badge img { width: 100%; height: 100%; object-fit: cover; }
-    .site-logo__text { display: none; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
-    @media (min-width: 640px) { .site-logo__text { display: inline-block; } }
+    .brand {
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--holo);
+      color: #100d1d;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-    .desktop-nav-list { display: none; align-items: center; gap: 2rem; }
-    @media (min-width: 768px) { .desktop-nav-list { display: flex; } }
-    .desktop-nav-link { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); }
-    .desktop-nav-link:hover { color: var(--foreground); }
+    /* Hero */
+    .hero {
+      padding: 52px 0 34px;
+      text-align: center;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .holo-icon-card {
+      width: 158px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 12px 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .holo-icon-card svg {
+      width: 100%;
+      height: 104px;
+      display: block;
+    }
+    .holo-icon-label {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
 
+    .hero h1 {
+      font-size: clamp(1.9rem, 6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      padding: 0.72rem 1.25rem; border-radius: 0.65rem; font-weight: 700; font-size: 0.9rem;
-      border: 1px solid transparent; transition: transform 200ms ease, background 200ms ease, border-color 200ms ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-2); transform: translateY(-1px); }
-    .btn-pearl { background: var(--pearl-gradient); color: #08080a; }
-    .btn-outline { background: rgba(17, 17, 20, 0.88); color: var(--foreground); border-color: var(--line-strong); }
-    .btn-outline:hover { border-color: var(--pearl-lilac); }
-
-    .burger-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.375rem; width: 2.5rem; height: 2.5rem; z-index: 60; }
-    @media (min-width: 768px) { .burger-btn { display: none; } }
-    .burger-line { width: 1.5rem; height: 2px; background: var(--foreground); transition: transform 300ms ease, opacity 200ms ease; }
-    .burger-btn.is-open .burger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-    .burger-btn.is-open .burger-line:nth-child(2) { opacity: 0; }
-    .burger-btn.is-open .burger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
-    .mobile-drawer {
-      position: fixed; inset: 0; z-index: 55; display: flex; flex-direction: column; justify-content: center;
-      gap: 1.35rem; padding-inline: var(--gutter); background: rgba(8, 8, 10, 0.97);
-      backdrop-filter: blur(18px); opacity: 0; pointer-events: none; transition: opacity 350ms ease;
+    .btn:active { transform: scale(0.98); }
+    .btn-holo {
+      background: var(--holo);
+      color: #100d1d;
+      font-weight: 800;
     }
-    .mobile-drawer.is-open { opacity: 1; pointer-events: auto; }
-    .mobile-drawer__link { font-family: var(--font-display); font-size: clamp(2rem, 8vw, 3.2rem); text-transform: uppercase; }
-
-    .main-shell { position: relative; width: 100%; overflow-x: hidden; }
-    .hero-section {
-      position: relative; display: flex; flex-direction: column; justify-content: space-between;
-      min-height: 94svh; padding-top: 7.5rem; padding-bottom: 2.5rem;
-      background:
-        radial-gradient(ellipse 65% 45% at 50% 60%, rgba(199, 184, 255, 0.16), transparent 70%),
-        radial-gradient(ellipse 50% 35% at 22% 35%, rgba(255, 154, 213, 0.1), transparent 70%),
-        #08080a;
-    }
-    .hero-top-row { display: flex; flex-direction: column; gap: 1.5rem; padding-inline: var(--gutter); }
-    @media (min-width: 640px) { .hero-top-row { flex-direction: row; align-items: flex-start; justify-content: space-between; } }
-    .hero-roles { font-family: var(--font-display); text-transform: uppercase; line-height: 1.05; font-size: clamp(1.35rem, 2.4vw, 2.8rem); }
-    .hero-desc { max-width: 34rem; color: var(--muted); }
-    .hero-center-stack { display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: var(--gutter); margin-block: 1.25rem; }
-    .hero-name-line--primary { font-family: var(--font-display); font-size: clamp(2.8rem, 12vw, 13.5rem); line-height: 0.85; text-transform: uppercase; white-space: nowrap; }
-    .hero-name-line--secondary { font-family: var(--font-display); font-size: clamp(1.8rem, 5.2vw, 5.2rem); line-height: 0.95; text-transform: uppercase; margin-top: 0.35rem; }
-    .hero-emblem-box {
-      width: clamp(8rem, 16vw, 13.5rem); aspect-ratio: 1 / 1; margin-top: 0.75rem;
-      border-radius: 1.25rem; overflow: hidden; border: 1px solid var(--line-strong);
-      box-shadow: 0 18px 42px rgba(199, 184, 255, 0.22);
-    }
-    .hero-emblem-box img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-bottom-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-inline: var(--gutter); }
-
-    .marquee-section { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: 1.4rem; background: rgba(17, 17, 20, 0.65); }
-    .marquee-track { display: flex; width: max-content; animation: pearlMarquee 24s linear infinite; }
-    .marquee-group { display: flex; align-items: center; flex-shrink: 0; }
-    .marquee-item { display: inline-flex; align-items: center; }
-    .marquee-word { font-family: var(--font-display); font-size: clamp(1.25rem, 2.3vw, 2.2rem); text-transform: uppercase; white-space: nowrap; }
-    .marquee-dot { width: 0.55rem; height: 0.55rem; margin-inline: 1.75rem; border-radius: 9999px; background: var(--pearl-gradient); }
-    @keyframes pearlMarquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-50%, 0, 0); } }
-
-    .section-block { padding-block: var(--section); padding-inline: var(--gutter); max-width: 1560px; margin-inline: auto; }
-    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
-    @media (max-width: 1080px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 860px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
-
-    .studio-card {
-      background: linear-gradient(180deg, rgba(23, 23, 27, 0.94), rgba(14, 14, 17, 0.98));
-      border: 1px solid var(--line); border-radius: 1.15rem; padding: 1.5rem;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem;
-      transition: border-color 260ms ease, transform 260ms ease;
-    }
-    .studio-card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-    .studio-card.featured {
-      border: 1.5px solid transparent;
-      background: linear-gradient(180deg, #16161b, #0e0e12) padding-box, var(--pearl-gradient) border-box;
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
 
-    .card-thumb { width: 100%; aspect-ratio: 16 / 10; border-radius: 0.85rem; overflow: hidden; border: 1px solid var(--line); background: #0b0b0e; }
-    .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    /* Sections */
+    section { padding: 40px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .section-head p { color: var(--muted); font-size: 0.92rem; }
 
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
-    .filter-pill { padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: 0.85rem; font-weight: 600; color: var(--muted); }
-    .filter-pill.is-active, .filter-pill:hover { background: var(--pearl-gradient); color: #08080a; border-color: transparent; }
-
+    /* Packages */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card.featured {
+      border-color: rgba(247, 184, 230, 0.55);
+      box-shadow: 0 0 0 1px rgba(159, 245, 232, 0.22) inset;
+    }
     .tag {
-      display: inline-flex; align-items: center; width: fit-content; padding: 0.28rem 0.72rem;
-      border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.08em; background: var(--surface-2); border: 1px solid var(--line); color: var(--pearl-sky);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
-    .studio-card.featured .tag { background: var(--pearl-gradient); color: #08080a; border: 0; }
-
-    .price { font-size: 2rem; font-weight: 800; display: flex; align-items: baseline; gap: 0.4rem; }
-    .price span { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
-
-    .feature-list { display: grid; gap: 0.55rem; color: var(--muted); font-size: 0.92rem; }
-    .feature-list li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
-
-    .config-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 1rem; padding: 1.15rem 1.4rem; border-radius: 1rem;
-      border: 1px solid var(--line-strong); background: var(--surface); margin-bottom: 1.5rem;
+    .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .price {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
     }
-    .config-inputs { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-    .config-inputs input { background: #08080a; border: 1px solid var(--line-strong); border-radius: 0.6rem; padding: 0.6rem 0.9rem; font-size: 0.9rem; min-width: 13rem; }
+    .price span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .desc { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+    .card ul {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: #dcd9f0;
+    }
+    .card ul li {
+      padding: 5px 0;
+      display: flex;
+      gap: 8px;
+    }
+    .card ul li::before {
+      content: "✦";
+      color: #9ff5e8;
+    }
 
-    .terms-box { margin-top: 1.5rem; padding: 1.35rem 1.6rem; border-radius: 1rem; border: 1px dashed var(--line-strong); background: rgba(17, 17, 20, 0.7); color: var(--muted); font-size: 0.93rem; }
-    .site-footer { border-top: 1px solid var(--line); padding: 2.25rem var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.92rem; }
+    /* Mockups */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--holo);
+      color: #100d1d;
+      border-color: transparent;
+    }
+
+    .mockup-wrap { display: flex; justify-content: center; }
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      background: #100d1d;
+      border: 8px solid #2a2444;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .phone-notch {
+      height: 22px;
+      background: #100d1d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .phone-notch span {
+      width: 74px;
+      height: 5px;
+      border-radius: 999px;
+      background: #3b335c;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .store-top {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 16px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .store-hero {
+      padding: 26px 18px;
+      text-align: center;
+    }
+    .store-badge {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+    }
+    .store-hero h4 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+    .store-hero p { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .store-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: var(--holo);
+      color: #100d1d;
+      font-weight: 800;
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+    .store-grid {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .prod {
+      background: #18132c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .prod-art {
+      height: 64px;
+      border-radius: 10px;
+      background: radial-gradient(circle at top, rgba(247, 184, 230, 0.16), rgba(159, 245, 232, 0.06));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+    .prod-title { font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; }
+    .prod-price { font-size: 0.78rem; font-weight: 800; }
+
+    /* Contact */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .contact-box h2 { font-size: 1.55rem; margin-bottom: 8px; }
+    .contact-box p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    #copyStatus {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: #9ff5e8;
+      min-height: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      padding: 26px 0 36px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
   </style>
 </head>
 <body>
-  <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="preloader__bg"></div>
-    <div class="preloader__brand"><span class="eyebrow__dot"></span><span>PEARLBRUSH STUDIO</span></div>
-    <div class="preloader__counter"><span id="preloader-count">0</span><span class="pearl-text">%</span></div>
-  </div>
 
-  <header class="site-header">
-    <nav class="site-nav" aria-label="Primary Navigation">
-      <a href="#top" class="site-logo">
-        <span class="site-logo__badge"><img src="1375.png" alt="PearlBrush Studio emblem" /></span>
-        <span class="site-logo__text">PEARLBRUSH STUDIO</span>
-      </a>
-      <ul class="desktop-nav-list">
-        <li><a href="#methods" class="desktop-nav-link">Build Methods</a></li>
-        <li><a href="#templates" class="desktop-nav-link">Templates</a></li>
-        <li><a href="#maintenance" class="desktop-nav-link">MRR Plans</a></li>
-        <li><a href="#terms" class="desktop-nav-link">Terms</a></li>
-      </ul>
-      <div style="display:flex; align-items:center; gap:0.75rem;">
-        <a id="nav-wa-btn" href="mailto:pearlbrush4230@gmail.com?subject=Website%20Brief" target="_blank" rel="noopener" class="btn btn-primary">Email Brief</a>
-        <button id="burger-btn" class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
-          <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
-        </button>
-      </div>
-    </nav>
+  <!-- Shared Holographic Gradient Defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="holoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#c6d8ff" />
+        <stop offset="30%" stop-color="#f7b8e6" />
+        <stop offset="62%" stop-color="#9ff5e8" />
+        <stop offset="100%" stop-color="#ffe7a3" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand holo-text">PEARLBRUSH STUDIO</a>
+      <a class="nav-cta" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief&body=Hi%20PEARLBRUSH%20STUDIO%2C%20I%20would%20like%20to%20discuss%20a%20store%20or%20landing%20page.">Email Brief</a>
+    </div>
   </header>
 
-  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <a href="#methods" class="mobile-drawer__link drawer-link">Build Methods</a>
-    <a href="#templates" class="mobile-drawer__link drawer-link">Templates</a>
-    <a href="#maintenance" class="mobile-drawer__link drawer-link">MRR Plans</a>
-    <a href="#terms" class="mobile-drawer__link drawer-link">Terms</a>
-  </div>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badges">
+        <div class="holo-icon-card">
+          <svg viewBox="0 0 120 100" fill="none" stroke="url(#holoStroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="20" y="16" width="80" height="68" rx="10" />
+            <line x1="20" y1="30" x2="100" y2="30" />
+            <circle cx="31" cy="23" r="2.2" />
+            <circle cx="40" cy="23" r="2.2" />
+            <rect x="30" y="40" width="60" height="18" rx="4" />
+            <rect x="30" y="64" width="16" height="12" rx="3" />
+            <rect x="52" y="64" width="16" height="12" rx="3" />
+            <rect x="74" y="64" width="16" height="12" rx="3" />
+            <path d="M64 49 L86 61 L75 64 L79 75 L73 77 L69 66 L61 72 Z" fill="#171329" />
+            <ellipse cx="60" cy="54" rx="52" ry="15" transform="rotate(-14 60 54)" stroke-width="2.2" />
+          </svg>
+          <div class="holo-icon-label holo-text">LANDING PAGE</div>
+        </div>
 
-  <main id="top" class="main-shell">
-    <section class="hero-section">
-      <div class="hero-top-row">
-        <div class="hero-roles">
-          <span>FIGMA &bull; FRAMER &bull; WEBFLOW &bull; SHOPIFY</span>
-          <span style="display:block; color:var(--pearl-lilac);">ALL-ENGLISH CONVERSION SYSTEMS</span>
+        <div class="holo-icon-card">
+          <svg viewBox="0 0 120 100" fill="none" stroke="url(#holoStroke)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 44 L33 24 H87 L96 44 Z" />
+            <rect x="28" y="44" width="64" height="40" rx="6" />
+            <rect x="38" y="56" width="18" height="28" rx="3" />
+            <rect x="64" y="56" width="18" height="14" rx="3" />
+            <path d="M74 44 L98 44 L103 86 H68 Z" fill="#171329" />
+            <path d="M79 44 C79 34, 92 34, 92 44" />
+            <ellipse cx="60" cy="55" rx="52" ry="14" transform="rotate(-14 60 55)" stroke-width="2.2" />
+          </svg>
+          <div class="holo-icon-label holo-text">SHOPIFY</div>
         </div>
-        <p class="hero-desc">
-          One shareable studio link built exclusively in English&mdash;combining Figma design systems, multi-stack website builds, and predictable monthly maintenance (MRR) starting with a 50% deposit.
-        </p>
       </div>
-      <div class="hero-center-stack">
-        <div class="hero-name-line--primary pearl-text">PEARLBRUSH</div>
-        <h1 class="hero-name-line--secondary">WEBSITES &amp; STORES THAT CONVERT</h1>
-        <div class="hero-emblem-box"><img src="1375.png" alt="PearlBrush Studio holographic emblem" /></div>
-      </div>
-      <div class="hero-bottom-bar">
-        <div class="eyebrow"><span class="eyebrow__dot"></span> 15-min custom previews &bull; 390px mobile &amp; 1440px desktop</div>
-        <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-          <a href="#methods" class="btn btn-pearl">Explore Build Methods</a>
-          <a href="#maintenance" class="btn btn-outline">View MRR Plans</a>
-        </div>
+
+      <h1>Holographic Stores &amp; <span class="holo-text">Landing Pages</span> Built to Convert</h1>
+      <p>Mobile-first (390px) storefronts, Shopify builds, and high-converting landing pages crafted for recurring revenue.</p>
+      <div class="hero-actions">
+        <a class="btn btn-holo" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief&body=Hi%20PEARLBRUSH%20STUDIO%2C%20I%20want%20to%20launch%20a%20storefront.">Email Brief</a>
+        <a class="btn btn-ghost" href="#mockups">View 390px Mockups</a>
       </div>
     </section>
 
-    <section class="marquee-section" aria-label="Capabilities marquee">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <div class="marquee-item"><span class="marquee-word">FIGMA COMPONENT KITS</span><span class="marquee-dot"></span></div>
-          <div class="marquee-item"><span class="marquee-word">FRAMER &amp; WEBFLOW</span><span class="marquee-dot"></span></div>
-          <div class="marquee-item"><span class="marquee-word">SHOPIFY STOREFRONTS</span><span class="marquee-dot"></span></div>
-          <div class="marquee-item"><span class="marquee-word">CUSTOM CODE &amp; MRR</span><span class="marquee-dot"></span></div>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <div class="marquee-item"><span class="marquee-word">FIGMA COMPONENT KITS</span><span class="marquee-dot"></span></div>
-          <div class="marquee-item"><span class="marquee-word">FRAMER &amp; WEBFLOW</span><span class="marquee-dot"></span></div>
-          <div class="marquee-item"><span class="marquee-word">SHOPIFY STOREFRONTS</span><span class="marquee-dot"></span></div>
-          <div class="marquee-item"><span class="marquee-word">CUSTOM CODE &amp; MRR</span><span class="marquee-dot"></span></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="methods" class="section-block">
+    <!-- Packages -->
+    <section id="packages">
       <div class="section-head">
-        <div>
-          <div class="eyebrow"><span class="eyebrow__dot"></span> 01 / Build Methods</div>
-          <h2 class="t-h2" style="margin-top:0.45rem;">Ways We Design &amp; Ship Websites</h2>
-        </div>
-        <p class="t-body" style="color:var(--muted); max-width:34rem;">
-          Pick the workflow that matches your speed, CMS needs, or commerce stack&mdash;every site is delivered in clean English.
-        </p>
+        <h2>Transparent <span class="holo-text">USD Packages</span></h2>
+        <p>Clear scopes for new stores, redesigns, and monthly growth retainers</p>
       </div>
-      <div class="grid-4">
-        <article class="studio-card">
-          <div class="card-thumb"><img src="1378.png" alt="Figma landing page design system" /></div>
+      <div class="grid">
+        <div class="card featured">
           <div>
-            <span class="tag">Figma Systems</span>
-            <h3 class="t-h3" style="margin-top:0.65rem;">Design &amp; Dev Handoff</h3>
-            <p class="t-body" style="color:var(--muted); margin-top:0.35rem;">Auto-layout components, 7-section conversion frameworks, and 15-minute client previews.</p>
-          </div>
-          <a data-wa-msg="Hi, I want a Figma landing page system in English" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Select Figma</a>
-        </article>
-        <article class="studio-card">
-          <div class="card-thumb"><img src="1375.png" alt="Framer and Webflow visual builds" /></div>
-          <div>
-            <span class="tag">Framer &amp; Webflow</span>
-            <h3 class="t-h3" style="margin-top:0.65rem;">No-Code Motion Sites</h3>
-            <p class="t-body" style="color:var(--muted); margin-top:0.35rem;">Fast visual publishing, smooth scroll interactions, and client-editable CMS collections.</p>
-          </div>
-          <a data-wa-msg="Hi, I want a Framer or Webflow website in English" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Select Framer / Webflow</a>
-        </article>
-        <article class="studio-card">
-          <div class="card-thumb"><img src="1377.png" alt="Shopify storefront build" /></div>
-          <div>
-            <span class="tag">Shopify</span>
-            <h3 class="t-h3" style="margin-top:0.65rem;">High-Converting Stores</h3>
-            <p class="t-body" style="color:var(--muted); margin-top:0.35rem;">Product-led storefronts, bundle sections, and mobile-first checkout optimization.</p>
-          </div>
-          <a data-wa-msg="Hi, I want a Shopify storefront in English" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Select Shopify</a>
-        </article>
-        <article class="studio-card">
-          <div class="card-thumb"><img src="1376.png" alt="Static HTML and React deployment" /></div>
-          <div>
-            <span class="tag">Code / Edge</span>
-            <h3 class="t-h3" style="margin-top:0.65rem;">HTML / React Pages</h3>
-            <p class="t-body" style="color:var(--muted); margin-top:0.35rem;">Ultra-light static builds deployed on Cloudflare Pages, Vercel, or GitHub Pages.</p>
-          </div>
-          <a data-wa-msg="Hi, I want a custom HTML/React landing page in English" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Select Code / Edge</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="templates" class="section-block" style="padding-top:0;">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow"><span class="eyebrow__dot"></span> 02 / Ready-to-Customize Packs</div>
-          <h2 class="t-h2" style="margin-top:0.45rem;">English Starter Templates</h2>
-        </div>
-      </div>
-      <div class="config-bar">
-        <div>
-          <strong style="display:block; font-size:0.95rem;">Set Your WhatsApp Number Before Sharing</strong>
-          <span style="color:var(--muted); font-size:0.84rem;">Enter international digits (e.g., 919876543210) to update every CTA link on the page.</span>
-        </div>
-        <div class="config-inputs">
-          <input id="wa-phone-input" type="text" dir="ltr" placeholder="919876543210" aria-label="WhatsApp international number" />
-          <button id="apply-wa-btn" type="button" class="btn btn-outline">Update Links</button>
-        </div>
-      </div>
-      <div class="filter-pills" role="tablist" aria-label="Filter templates">
-        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
-        <button type="button" class="filter-pill" data-filter="figma">Figma</button>
-        <button type="button" class="filter-pill" data-filter="commerce">Shopify / Store</button>
-        <button type="button" class="filter-pill" data-filter="nocode">Framer / Webflow</button>
-      </div>
-      <div class="grid-2" id="templates-grid">
-        <article class="studio-card" data-category="figma nocode">
-          <div>
-            <span class="tag">Template A &bull; Figma &amp; Framer</span>
-            <h3 class="t-h3" style="margin-top:0.65rem;">Clinics, Studios &amp; Local Services</h3>
-            <p class="t-body" style="color:var(--muted); margin-top:0.35rem;">Booking-first hero, proof strip, 3-tier service cards, objection-handling FAQ, and direct WhatsApp CTA.</p>
-          </div>
-          <a data-wa-msg="Hi, send me a preview of Template A (Clinics & Services)" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Request Custom Preview</a>
-        </article>
-        <article class="studio-card" data-category="commerce">
-          <div>
-            <span class="tag">Template B &bull; Shopify &amp; Webflow</span>
-            <h3 class="t-h3" style="margin-top:0.65rem;">D2C Brands, Cafes &amp; Retail</h3>
-            <p class="t-body" style="color:var(--muted); margin-top:0.35rem;">Visual merchandising cards, fast menu/catalog blocks, store locator, and mobile-first checkout flow.</p>
-          </div>
-          <a data-wa-msg="Hi, send me a preview of Template B (D2C & Retail)" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Request Custom Preview</a>
-        </article>
-      </div>
-    </section>
-
-    <section id="maintenance" class="section-block" style="padding-top:0;">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow"><span class="eyebrow__dot"></span> 03 / Recurring Revenue</div>
-          <h2 class="t-h2" style="margin-top:0.45rem;">Monthly Maintenance Plans (MRR)</h2>
-        </div>
-        <p class="t-body" style="color:var(--muted); max-width:34rem;">
-          Activated after launch to keep Figma files, copy, pricing, and uptime steady without long-term lock-in.
-        </p>
-      </div>
-      <div class="grid-3">
-        <article class="studio-card">
-          <div>
-            <span class="tag">Starter</span>
-            <div class="price">$15&ndash;$20 <span>/ month</span></div>
-            <ul class="feature-list" style="margin-top:0.9rem;">
-              <li>Weekly backups &amp; uptime checks</li>
-              <li>1 pricing, link, or asset update/month</li>
-              <li>Core hosting health monitoring</li>
+            <div class="tag holo-text">Most Popular</div>
+            <h3>Full Store Launch</h3>
+            <div class="price holo-text">$249 <span>/ one-time</span></div>
+            <p class="desc">Complete mobile-first storefront setup with high-impact sections and checkout flow.</p>
+            <ul>
+              <li>Custom hero &amp; collection sections</li>
+              <li>390px mobile-first layout polish</li>
+              <li>Product page conversion structure</li>
+              <li>Core policies &amp; launch checklist</li>
             </ul>
           </div>
-          <a data-wa-msg="Hi, I want the Starter MRR Maintenance Plan ($15-$20/mo)" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Start Starter Plan</a>
-        </article>
-        <article class="studio-card featured">
+          <a class="btn btn-holo" href="mailto:pearlbrush4230@gmail.com?subject=Package:%20Full%20Store%20Launch%20(%24249)">Start Launch</a>
+        </div>
+
+        <div class="card">
           <div>
-            <span class="tag">Growth &bull; Most Popular</span>
-            <div class="price">$25&ndash;$30 <span>/ month</span></div>
-            <ul class="feature-list" style="margin-top:0.9rem;">
-              <li>Copy, image &amp; CTA edits within 24&ndash;48h</li>
-              <li>Synced Figma component updates</li>
-              <li>Priority backups &amp; link QA</li>
+            <div class="tag holo-text">Store Upgrade</div>
+            <h3>Existing Store Redesign</h3>
+            <div class="price holo-text">$129 <span>/ one-time</span></div>
+            <p class="desc">Refresh an active storefront to reduce bounce rates and elevate visual trust.</p>
+            <ul>
+              <li>Hero, CTA &amp; typography overhaul</li>
+              <li>Mobile spacing &amp; hierarchy fix</li>
+              <li>Promo banners &amp; trust blocks</li>
+              <li>Fast delivery via email brief</li>
             </ul>
           </div>
-          <a data-wa-msg="Hi, I want the Growth MRR Maintenance Plan ($25-$30/mo)" href="#" target="_blank" rel="noopener" class="btn btn-primary wa-action">Start Growth Plan</a>
-        </article>
-        <article class="studio-card">
+          <a class="btn btn-ghost" href="mailto:pearlbrush4230@gmail.com?subject=Package:%20Store%20Redesign%20(%24129)">Request Audit</a>
+        </div>
+
+        <div class="card">
           <div>
-            <span class="tag">Scale</span>
-            <div class="price">$40&ndash;$50 <span>/ month</span></div>
-            <ul class="feature-list" style="margin-top:0.9rem;">
-              <li>Headline &amp; conversion section experiments</li>
-              <li>Seasonal campaign blocks or new SKU drops</li>
-              <li>Weekly conversion summary notes</li>
+            <div class="tag holo-text">Recurring MRR</div>
+            <h3>Monthly Care Retainer</h3>
+            <div class="price holo-text">$49 <span>/ month</span></div>
+            <p class="desc">Ongoing merchandising, campaign banners, and mobile UX refinements.</p>
+            <ul>
+              <li>Monthly seasonal &amp; drop banners</li>
+              <li>New product &amp; collection updates</li>
+              <li>Continuous 390px UX tuning</li>
+              <li>Priority email turnaround</li>
             </ul>
           </div>
-          <a data-wa-msg="Hi, I want the Scale MRR Maintenance Plan ($40-$50/mo)" href="#" target="_blank" rel="noopener" class="btn btn-outline wa-action">Start Scale Plan</a>
-        </article>
+          <a class="btn btn-ghost" href="mailto:pearlbrush4230@gmail.com?subject=Package:%20Monthly%20Care%20(%2449%2Fmo)">Subscribe</a>
+        </div>
       </div>
-      <div id="terms" class="terms-box">
-        <strong>Scope &amp; Terms:</strong> Plans cover edits within the monthly cap during evening support hours (6:30&ndash;9:30 PM). Full redesigns, custom apps, or separate multi-page builds are scoped independently. Invoices past 5 days pause active maintenance automatically.
+    </section>
+
+    <!-- Mockups -->
+    <section id="mockups">
+      <div class="section-head">
+        <h2>Interactive <span class="holo-text">390px Store Mockups</span></h2>
+        <p>Sample mobile storefronts ready for niche adaptation</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showPanel('perfume', this)">Perfume Store</button>
+        <button class="tab-btn" onclick="showPanel('coffee', this)">Specialty Coffee</button>
+        <button class="tab-btn" onclick="showPanel('sport', this)">Sportswear</button>
+      </div>
+
+      <div class="mockup-wrap">
+        <div class="phone">
+          <div class="phone-notch"><span></span></div>
+
+          <div id="panel-perfume" class="panel active">
+            <div class="store-top">
+              <span class="holo-text">AURA &amp; OUD</span>
+              <span>Bag (2)</span>
+            </div>
+            <div class="store-hero">
+              <div class="store-badge">✦</div>
+              <h4>Extracts &amp; Reserve Oud</h4>
+              <p>Long-lasting botanical scents packaged for gifting.</p>
+              <a href="#contact" class="store-btn">Shop Collection</a>
+            </div>
+            <div class="store-grid">
+              <div class="prod">
+                <div class="prod-art">◈</div>
+                <div class="prod-title">Royal Oud 100ml</div>
+                <div class="prod-price holo-text">$85</div>
+              </div>
+              <div class="prod">
+                <div class="prod-art">◇</div>
+                <div class="prod-title">Velvet Musk</div>
+                <div class="prod-price holo-text">$64</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-coffee" class="panel">
+            <div class="store-top">
+              <span class="holo-text">ROAST LAB</span>
+              <span>Bag (1)</span>
+            </div>
+            <div class="store-hero">
+              <div class="store-badge">☕</div>
+              <h4>Small-Batch Micro Lots</h4>
+              <p>Single-origin beans roasted weekly for pour-over.</p>
+              <a href="#contact" class="store-btn">Explore Roasts</a>
+            </div>
+            <div class="store-grid">
+              <div class="prod">
+                <div class="prod-art">❖</div>
+                <div class="prod-title">Ethiopia Yirgacheffe</div>
+                <div class="prod-price holo-text">$24</div>
+              </div>
+              <div class="prod">
+                <div class="prod-art">✧</div>
+                <div class="prod-title">Drip Pouches (10x)</div>
+                <div class="prod-price holo-text">$19</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-sport" class="panel">
+            <div class="store-top">
+              <span class="holo-text">PULSE FIT</span>
+              <span>Bag (3)</span>
+            </div>
+            <div class="store-hero">
+              <div class="store-badge">⚡</div>
+              <h4>Engineered Training Gear</h4>
+              <p>Breathable silhouettes built for movement and recovery.</p>
+              <a href="#contact" class="store-btn">Shop Drop</a>
+            </div>
+            <div class="store-grid">
+              <div class="prod">
+                <div class="prod-art">▲</div>
+                <div class="prod-title">Aero Dry Tee</div>
+                <div class="prod-price holo-text">$38</div>
+              </div>
+              <div class="prod">
+                <div class="prod-art">■</div>
+                <div class="prod-title">Flex Training Shorts</div>
+                <div class="prod-price holo-text">$46</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2>Ready to Launch Your <span class="holo-text">Storefront</span>?</h2>
+        <p>Send your niche, platform (Shopify or custom), and target launch date via email.</p>
+        <div class="hero-actions">
+          <a class="btn btn-holo" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief&body=Hi%20PEARLBRUSH%20STUDIO%2C%20here%20is%20my%20store%20brief%3A">Email Brief</a>
+          <button class="btn btn-ghost" onclick="copyEmail()">Copy pearlbrush4230@gmail.com</button>
+        </div>
+        <div id="copyStatus"></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div style="font-weight:700; color:var(--foreground);">PEARLBRUSH STUDIO</div>
-    <div>Single-link English portfolio for Figma systems, multi-stack builds &amp; MRR plans</div>
+  <footer>
+    <div class="container">© 2026 PEARLBRUSH STUDIO — All Rights Reserved</div>
   </footer>
 
-  <script type="module">
-    try {
-      const { default: Lenis } = await import("lenis");
-      const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-      const raf = (time) => { lenis.raf(time); requestAnimationFrame(raf); };
-      requestAnimationFrame(raf);
-    } catch (_) {}
+  <script>
+    function showPanel(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
 
-    const preloader = document.getElementById("preloader");
-    const countEl = document.getElementById("preloader-count");
-    let current = 0;
-    const timer = setInterval(() => {
-      current += Math.floor(Math.random() * 20) + 14;
-      if (current >= 100) {
-        current = 100;
-        countEl.textContent = "100";
-        clearInterval(timer);
-        setTimeout(() => preloader.classList.add("is-fading"), 100);
-        setTimeout(() => preloader.classList.add("is-wiping"), 280);
-        setTimeout(() => preloader.classList.add("is-done"), 920);
-      } else {
-        countEl.textContent = String(current);
-      }
-    }, 50);
-
-    const burgerBtn = document.getElementById("burger-btn");
-    const drawer = document.getElementById("mobile-drawer");
-    const setDrawer = (open) => {
-      burgerBtn.classList.toggle("is-open", open);
-      drawer.classList.toggle("is-open", open);
-      burgerBtn.setAttribute("aria-expanded", String(open));
-      drawer.setAttribute("aria-hidden", String(!open));
-    };
-    burgerBtn?.addEventListener("click", () => setDrawer(!drawer.classList.contains("is-open")));
-    document.querySelectorAll(".drawer-link").forEach((el) => el.addEventListener("click", () => setDrawer(false)));
-
-    const phoneInput = document.getElementById("wa-phone-input");
-    const applyBtn = document.getElementById("apply-wa-btn");
-    const navWaBtn = document.getElementById("nav-wa-btn");
-
-    const syncWhatsApp = (raw) => {
-      const digits = (raw || "").replace(/\D/g, "") || "910000000000";
-      if (navWaBtn) {
-        navWaBtn.href = `https://wa.me/${digits}?text=${encodeURIComponent("Hi, I want a website preview")}`;
-      }
-      document.querySelectorAll(".wa-action").forEach((a) => {
-        const msg = a.getAttribute("data-wa-msg") || "Hi, let's discuss a website build";
-        a.href = `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
+    function copyEmail() {
+      const email = 'pearlbrush4230@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        document.getElementById('copyStatus').textContent = 'Email copied to clipboard.';
+      }).catch(() => {
+        document.getElementById('copyStatus').textContent = email;
       });
-    };
-    syncWhatsApp(phoneInput?.value);
-    applyBtn?.addEventListener("click", () => syncWhatsApp(phoneInput?.value));
-
-    const pills = document.querySelectorAll(".filter-pill");
-    const cards = document.querySelectorAll("#templates-grid .studio-card");
-    pills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const filter = pill.getAttribute("data-filter");
-        pills.forEach((p) => p.classList.toggle("is-active", p === pill));
-        cards.forEach((card) => {
-          const cats = (card.getAttribute("data-category") || "").split(" ");
-          card.style.display = filter === "all" || cats.includes(filter) ? "" : "none";
-        });
-      });
-    });
+    }
   </script>
 </body>
 </html>
