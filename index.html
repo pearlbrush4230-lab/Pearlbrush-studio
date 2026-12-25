@@ -129,6 +129,12 @@
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
     }
+        .site-logo__badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+        }
     .site-logo__text {
       font-size: 0.8125rem;
       font-weight: 600;
@@ -753,6 +759,24 @@
     });
 
     buildSummary();
-  </script>
+</script>
+ <script>
+  (() => {
+    const logoUrl = "https://i.postimg.cc/https://i.postimg.cc/PfRJ7Ydn/picsart-26-12-19-14-48-51-046.jpg/pearlbrush-logo.png";
+    const target = document.querySelector(".site-logo__badge, .site-logo, header nav, header, nav, main");
+    if (!target || document.getElementById("pearlAutoLogo")) return;
+    const img = document.createElement("img");
+    img.id = "pearlAutoLogo";
+    img.src = logoUrl;
+    img.alt = "PEARLBRUSH STUDIO";
+    img.className = "pearl-logo-img";
+    if (target.classList.contains("site-logo__badge")) {
+      target.replaceChildren(img);
+    } else {
+      target.prepend(img);
+    }
+  })();
+</script>
+
 </body>
 </html>
