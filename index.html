@@ -54,10 +54,6 @@
     @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
     @media (max-width: 640px)  { html { font-size: 4.444444vw; } }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-
     .holo-text {
       background: var(--holo);
       background-size: 220% 220%;
@@ -71,467 +67,149 @@
       50% { background-position: 100% 50%; }
     }
 
-    .skip-link { position: fixed; left: -9999px; top: 1rem; z-index: 60; border-radius: 0.875rem; background: #0a0a0a; padding: 0.5rem 1rem; font-size: 0.875rem; color: #fff; }
-    .skip-link:focus { left: 1rem; }
-
     .shell { width: 100%; max-width: var(--container-shell); margin-inline: auto; padding-inline: 1.25rem; }
     @media (min-width: 640px) { .shell { padding-inline: 2rem; } }
-
     .icon { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; }
 
     /* Loader */
-    .loader {
-      position: fixed; inset: 0; z-index: 120;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
-      background: #0a0a0a; color: #fff; border-radius: 0 0 2rem 2rem;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .loader { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; background: #0a0a0a; color: #fff; border-radius: 0 0 2rem 2rem; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
     .loader.is-leaving { transform: translateY(-100%); }
-    .loader-center {
-      display: flex; flex-direction: column; align-items: center; gap: 1.25rem; text-align: center;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .loader.is-leaving .loader-center { opacity: 0; transform: translateY(-0.75rem); }
     .loader-brand { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 1.5rem; font-weight: 600; }
-    @media (min-width: 640px) { .loader-brand { font-size: 1.875rem; } }
-    .loader-tagline { max-width: 24ch; font-size: 0.875rem; color: rgba(255,255,255,0.58); }
     .loader-progress { width: min(22rem, 72vw); display: flex; flex-direction: column; gap: 0.75rem; }
     .loader-track { height: 1px; width: 100%; background: rgba(255,255,255,0.15); overflow: hidden; }
     .loader-fill { height: 100%; width: 0%; background: var(--holo); transition: width 0.1s ease-out; }
-    .loader-meta { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.48); }
-    .loader-count { font-variant-numeric: tabular-nums; color: #9ff5e8; }
+    .loader-meta { display: flex; justify-content: space-between; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.48); }
 
     /* Header */
-    .site-header {
-      position: absolute; inset-inline: 0; top: 0; z-index: 50;
-      opacity: 0; transform: translateY(-14px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .site-header.is-ready { opacity: 1; transform: translateY(0); }
+    .site-header { position: absolute; inset-inline: 0; top: 0; z-index: 50; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem; }
     @media (min-width: 640px) { .header-inner { padding: 2rem; } }
-    .brand-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.01em; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .brand-btn:hover { transform: scale(1.04); }
-    .primary-nav { display: none; }
-    @media (min-width: 1024px) {
-      .primary-nav { display: flex; }
-      .primary-nav ul { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; font-weight: 500; }
-      .nav-item { opacity: 0.78; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s; }
-      .nav-item:hover { transform: translateY(-2px); opacity: 1; }
-      .nav-item[aria-current="page"] { opacity: 1; font-weight: 600; }
-      .nav-caret { font-size: 0.75rem; opacity: 0.6; margin-left: 0.15rem; }
-    }
+    .brand-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 700; }
     .header-actions { display: flex; align-items: center; gap: 0.625rem; }
-    .glass-chip {
-      border: 1px solid var(--line); background: rgba(23, 19, 41, 0.65);
-      backdrop-filter: blur(8px); border-radius: 0.875rem;
-      transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .glass-chip:hover { background: rgba(34, 27, 61, 0.9); }
-    .clock-chip { display: none; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; color: rgba(245,247,255,0.75); }
+    .glass-chip { border: 1px solid var(--line); background: rgba(23, 19, 41, 0.65); backdrop-filter: blur(8px); border-radius: 0.875rem; }
+    .clock-chip { display: none; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; }
     @media (min-width: 768px) { .clock-chip { display: flex; } }
-    .clock-label { color: var(--muted); }
-    .clock-time { min-width: 3.5rem; font-variant-numeric: tabular-nums; font-weight: 600; color: #9ff5e8; }
-    .clock-sep { color: rgba(255,255,255,0.28); }
-    .clock-date { font-weight: 500; }
-    .menu-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .menu-btn:hover { transform: scale(1.05); }
-    .menu-label { display: none; }
-    @media (min-width: 640px) { .menu-label { display: inline; } }
+    .menu-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
 
-    /* Hero */
-    .hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 0 0 2rem 2rem; background: #141026; border-bottom: 1px solid var(--line); }
-    .liquid-wrap { position: absolute; inset: 0; z-index: 0; opacity: 0.45; }
-    .liquid-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; }
-    .liquid-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .hero-vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle at 60% 25%, rgba(247,184,230,0.14), transparent 55%), linear-gradient(to bottom, rgba(16,13,29,0.55), rgba(16,13,29,0.88)); }
-    .hero-watermark {
-      pointer-events: none; position: absolute; inset-inline: 0; bottom: 5.5rem; z-index: 1;
-      text-align: center; user-select: none; font-weight: 700; line-height: 1;
-      font-size: clamp(3.5rem, 11rem, 11rem); color: rgba(255,255,255,0.06);
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Hero + Animated Aura Background */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 0 0 2rem 2rem;
+      background: #1b1333;
+      border-bottom: 1px solid var(--line);
     }
-    .hero-watermark.is-ready { opacity: 1; transform: translateY(0); }
+    .hero-aura {
+      position: absolute;
+      inset: -18%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(214, 179, 255, 0.92), transparent 46%),
+        radial-gradient(circle at 82% 28%, rgba(124, 92, 235, 0.78), transparent 50%),
+        radial-gradient(circle at 52% 68%, rgba(167, 129, 255, 0.85), transparent 52%),
+        radial-gradient(circle at 85% 84%, rgba(44, 24, 84, 0.92), transparent 48%),
+        linear-gradient(155deg, #2d1e5e 0%, #7d5df2 46%, #1c1238 100%);
+      filter: blur(42px) saturate(125%);
+      animation: auraDrift 14s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+    @keyframes auraDrift {
+      0% { transform: translate3d(-2%, -2%, 0) scale(1.04) rotate(-1.5deg); }
+      50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.1) rotate(1.5deg); }
+      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.06) rotate(-0.8deg); }
+    }
+    .liquid-wrap { position: absolute; inset: 0; z-index: 0; }
+    .liquid-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), transparent 60%),
+        linear-gradient(to bottom, rgba(16, 13, 29, 0.22), rgba(16, 13, 29, 0.65));
+    }
     .hero-grid { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 2rem; padding: 7rem 0 3.5rem; }
     @media (min-width: 1024px) {
-      .hero-grid { display: grid; min-height: 96lvh; grid-template-columns: repeat(12, 1fr); gap: 2.5rem; padding: 9rem 0 4.5rem; align-items: start; }
+      .hero-grid { display: grid; min-height: 92lvh; grid-template-columns: repeat(12, 1fr); gap: 2.5rem; padding: 9rem 0 4.5rem; }
       .hero-left { grid-column: span 7; }
       .hero-right { grid-column: span 5; align-items: flex-end !important; }
     }
-    .hero-left { display: flex; flex-direction: column; gap: 1.75rem; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); width: fit-content; }
-    .eyebrow.is-light { color: rgba(255,255,255,0.75); }
-    .eyebrow.is-pill { border: 1px solid var(--line); background: var(--surface); border-radius: 9999px; padding: 0.375rem 1rem; }
-    .eyebrow-dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: #9ff5e8; }
-    .eyebrow.is-light .eyebrow-dot { background: #f7b8e6; }
-
-    .hero-h1 { max-width: 18ch; font-size: 2.25rem; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { .hero-h1 { font-size: 3rem; } }
-    @media (min-width: 768px) { .hero-h1 { font-size: 3.75rem; } }
-
-    .line-clip { display: block; overflow: hidden; }
-    .line-inner { display: block; transform: translateY(105%); opacity: 0; transition: transform 0.9s cubic-bezier(0.215, 0.61, 0.355, 1), opacity 0.9s cubic-bezier(0.215, 0.61, 0.355, 1); }
-    .is-revealed .line-inner { transform: translateY(0); opacity: 1; }
-
-    .word-wrap { display: inline-block; overflow: hidden; vertical-align: bottom; margin-right: 0.28em; }
-    .word-inner { display: inline-block; transform: translateY(24px); opacity: 0; transition: transform 0.7s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.7s cubic-bezier(0.165, 0.84, 0.44, 1); }
-    .is-revealed .word-inner { transform: translateY(0); opacity: 1; }
-
-    .reveal-fade { opacity: 0; transform: translateY(14px); transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-    .reveal-fade.is-visible { opacity: 1; transform: translateY(0); }
-
-    .rating-row { display: flex; align-items: center; gap: 0.75rem; }
-    .stars { display: inline-flex; gap: 0.125rem; color: #ffe7a3; font-size: 1rem; }
-    .rating-copy { font-size: 0.875rem; font-weight: 500; color: rgba(245,247,255,0.75); }
+    .hero-left { display: flex; flex-direction: column; gap: 1.5rem; }
+    .hero-h1 { max-width: 18ch; font-size: 2.25rem; font-weight: 700; line-height: 1.04; text-shadow: 0 2px 18px rgba(10, 10, 10, 0.45); }
+    @media (min-width: 640px) { .hero-h1 { font-size: 3.5rem; } }
     .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-    /* PillButton */
     .pill-btn { display: inline-block; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .pill-btn:hover { transform: scale(1.04); }
-    .pill-inner { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; padding: 0.875rem 1.75rem; }
-    .pill-inner.has-arrow { padding: 0.375rem 0.375rem 0.375rem 1.5rem; }
-    .pill-holo { background: var(--holo); color: #100d1d; font-weight: 700; }
-    .pill-dark { background: #0a0a0a; color: #fff; border: 1px solid var(--line); }
+    .pill-inner { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 700; padding: 0.875rem 1.75rem; }
+    .pill-holo { background: var(--holo); color: #100d1d; }
     .pill-outline { border: 1px solid var(--line); background: rgba(23,19,41,0.75); color: #fff; }
-    .pill-badge { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; font-size: 1rem; background: #100d1d; color: #9ff5e8; }
-    .pill-dark .pill-badge { background: var(--holo); color: #100d1d; }
-    .pill-badge .icon { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .pill-btn:hover .pill-badge .icon { transform: translate(2px, -2px); }
 
-    /* Hero right: 390px Interactive Holographic Mockup Card */
-    .hero-right { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; width: 100%; }
+    /* 390px Interactive Mockups */
+    .hero-right { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; width: 100%; }
     .mockup-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .m-tab {
-      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-      border-radius: 9999px; padding: 0.45rem 0.9rem; font-size: 0.75rem; font-weight: 600;
-      transition: all 0.25s ease;
-    }
+    .m-tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9999px; padding: 0.45rem 0.9rem; font-size: 0.75rem; font-weight: 600; }
     .m-tab.is-active { background: var(--holo); color: #100d1d; border-color: transparent; }
-
-    .phone-frame {
-      width: 100%; max-width: 24.375rem; /* 390px at 16px root */
-      border-radius: 2rem; background: #0a0a0a; border: 0.45rem solid #2b2349;
-      overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-    .phone-notch { height: 1.25rem; background: #0a0a0a; display: flex; align-items: center; justify-content: center; }
-    .phone-notch span { width: 4.5rem; height: 0.28rem; border-radius: 9999px; background: #3b325e; }
-    .m-panel { display: none; }
+    .phone-frame { width: 100%; max-width: 24.375rem; border-radius: 2rem; background: #0a0a0a; border: 0.45rem solid #2b2349; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+    .m-panel { display: none; padding: 1.25rem; }
     .m-panel.is-active { display: block; }
-    .m-top { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; font-size: 0.82rem; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .m-hero { padding: 1.4rem 1.1rem; text-align: center; }
-    .m-emblem { width: 4.75rem; height: 4.75rem; margin: 0 auto 0.75rem; border-radius: 1.25rem; display: grid; place-items: center; padding: 0.6rem; }
-    .m-hero h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
-    .m-hero p { font-size: 0.78rem; opacity: 0.82; margin-bottom: 0.85rem; }
-    .m-cta { display: inline-block; padding: 0.5rem 1.1rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; }
-    .m-grid { padding: 0.85rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
-    .m-prod { border-radius: 1rem; padding: 0.75rem; text-align: center; }
-    .m-thumb { height: 4.2rem; border-radius: 0.75rem; display: grid; place-items: center; margin-bottom: 0.5rem; }
-    .m-name { font-size: 0.74rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .m-price { font-size: 0.76rem; font-weight: 700; }
-
-    .theme-oud { background: #141024; color: #f5f7ff; }
-    .theme-oud .m-emblem { background: #1e1836; border: 1px solid var(--line); }
-    .theme-oud .m-cta { background: var(--holo); color: #100d1d; }
-    .theme-oud .m-prod { background: #1d1733; border: 1px solid var(--line); }
-    .theme-oud .m-thumb { background: #120e22; }
-    .theme-oud .m-price { color: #f7b8e6; }
-
+    .theme-oud { background: #141024; }
     .theme-coffee { background: #261614; color: #f3e4c8; }
-    .theme-coffee .m-emblem { background: #36201d; border: 1px solid rgba(243,228,200,0.22); }
-    .theme-coffee .m-cta { background: #f3e4c8; color: #261614; }
-    .theme-coffee .m-prod { background: #321d1a; border: 1px solid rgba(243,228,200,0.14); }
-    .theme-coffee .m-thumb { background: #211311; }
-    .theme-coffee .m-price { color: #f3e4c8; }
+    .theme-sport { background: #0a46a8; color: #fff; }
+    .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 1rem; }
+    .m-prod { border-radius: 1rem; padding: 0.75rem; background: rgba(255,255,255,0.06); text-align: center; }
 
-    .theme-sport { background: #0a46a8; color: #ffffff; }
-    .theme-sport .m-emblem { background: #083786; border: 2px solid rgba(255,255,255,0.35); }
-    .theme-sport .m-cta { background: #ffffff; color: #0a46a8; }
-    .theme-sport .m-prod { background: #093b91; border: 1px solid rgba(255,255,255,0.22); }
-    .theme-sport .m-thumb { background: #072f75; }
-    .theme-sport .m-price { color: #bfe0ff; }
+    /* Packages & Footer */
+    .section-shell { padding: 4rem 0; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .pkg-card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.5rem; }
+    .pkg-price { font-size: 2rem; font-weight: 700; margin: 0.5rem 0 1rem; }
+    .site-footer { border-radius: 2rem 2rem 0 0; background: #0a0a0a; border-top: 1px solid var(--line); padding: 3.5rem 0; text-align: center; }
 
-    .hero-footer { position: relative; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; border-top: 1px solid var(--line); padding: 1.25rem 0; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: var(--muted); }
-    .hero-remote { display: none; }
-    @media (min-width: 640px) { .hero-remote { display: inline; } }
-
-    /* About */
-    .about-grid { display: grid; grid-template-columns: 1fr; align-items: center; gap: 3rem; padding: 5rem 0; }
-    @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; padding-block: 7rem; } }
-    .globe-block { position: relative; min-height: 14rem; display: flex; flex-direction: column; justify-content: space-between; }
-    .globe-bg { position: absolute; left: -1rem; top: 50%; transform: translateY(-50%); font-size: 16rem; color: rgba(255,255,255,0.05); pointer-events: none; }
-    .globe-foot { position: relative; display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; color: var(--muted); margin-top: 4rem; }
-    .globe-foot span { max-width: 15rem; }
-    .statement-col { display: flex; flex-direction: column; gap: 2.5rem; }
-    .statement-h2 { font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; }
-    @media (min-width: 640px) { .statement-h2 { font-size: 1.875rem; } }
-    .statement-muted { color: var(--muted); }
-    .statement-foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-    .socials-label { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
-    .socials-row { display: flex; gap: 0.5rem; }
-    .social-chip { width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; font-size: 0.875rem; background: var(--surface); color: #fff; border: 1px solid var(--line); transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .social-chip:hover .icon { transform: scale(1.18); }
-    .social-chip.is-accent { background: var(--holo); color: #100d1d; border-color: transparent; }
-
-    /* Create Band */
-    .create-list { display: flex; flex-direction: column; gap: 0.75rem; padding: 2.5rem 0; }
-    @media (min-width: 640px) { .create-list { flex-direction: row; gap: 1rem; } }
-    .create-item { flex: 1; }
-    .create-tile { display: grid; place-items: center; height: 6rem; border-radius: 9999px; font-size: 1.875rem; font-weight: 600; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .create-tile:hover { transform: scale(1.03); }
-    @media (min-width: 640px) { .create-tile { height: 10rem; font-size: 2.25rem; } }
-    .tile-light { background: var(--surface); color: #fff; border: 1px solid var(--line); }
-    .tile-accent { background: var(--holo); color: #100d1d; }
-    .tile-dark { background: #0a0a0a; color: #9ff5e8; border: 1px solid var(--line); font-size: 2.25rem; }
-    .tile-ghost { background: rgba(23,19,41,0.55); color: var(--muted); border: 1px solid var(--line); }
-
-    /* Portfolio */
-    .portfolio-shell { padding: 2.5rem 0 5rem; }
-    @media (min-width: 1024px) { .portfolio-shell { padding-bottom: 7rem; } }
-    .portfolio-head { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 2.5rem; }
-    .portfolio-h2 { width: fit-content; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { .portfolio-h2 { font-size: 3rem; } }
-    .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-    @media (min-width: 768px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
-    .work-card {
-      position: relative; min-height: 22rem; overflow: hidden; border-radius: 2rem;
-      background: #0a0a0a; padding: 1.5rem; color: #fff; border: 1px solid var(--line);
-      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .work-card:hover { transform: translateY(-8px) scale(1.012); }
-    @media (min-width: 640px) { .work-card { min-height: 26rem; padding: 2rem; } }
-    .work-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: var(--muted); }
-    .work-badge { width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 9999px; background: rgba(255,255,255,0.08); color: #9ff5e8; border: 1px solid var(--line); transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .work-card:hover .work-badge { transform: rotate(45deg) scale(1.08); }
-    .work-watermark { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-    .work-mark-wrap { position: relative; display: inline-flex; align-items: flex-start; font-size: 4.5rem; color: rgba(255,255,255,0.14); }
-    .work-reg { font-size: 0.75rem; color: var(--muted); margin-left: 0.2rem; }
-    .work-bottom { position: absolute; inset-inline: 1.5rem; bottom: 1.5rem; }
-    @media (min-width: 640px) { .work-bottom { inset-inline: 2rem; bottom: 2rem; } }
-    .work-title { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-    @media (min-width: 640px) { .work-title { font-size: 1.875rem; } }
-    .work-desc { margin-top: 0.5rem; max-width: 28rem; font-size: 0.875rem; color: var(--muted); }
-    .work-tags { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .tag-chip { display: inline-flex; border: 1px solid var(--line); color: #fff; border-radius: 9999px; padding: 0.45rem 0.95rem; font-size: 0.82rem; }
-
-    /* Services */
-    .services-shell { padding: 5rem 0; }
-    @media (min-width: 1024px) { .services-shell { padding-block: 7rem; } }
-    .services-h2 { margin: 1.25rem 0 3rem; max-width: 18ch; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { .services-h2 { margin-bottom: 3.5rem; font-size: 3rem; } }
-    .service-row-li { border-top: 1px solid var(--line); }
-    .service-row-li:first-child { border-top: none; }
-    .service-row {
-      display: flex; align-items: center; gap: 1rem; border-radius: 1.25rem;
-      padding: 1.5rem 1.5rem; background: rgba(23,19,41,0);
-      transition: background-color 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), padding 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .service-row:hover { background: var(--surface); padding-left: 2rem; padding-right: 1.25rem; }
-    @media (min-width: 640px) { .service-row { gap: 1.5rem; padding-block: 2rem; } }
-    .service-index { width: 1.75rem; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
-    .service-title { flex: 1; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-    @media (min-width: 640px) { .service-title { font-size: 1.875rem; } }
-    @media (min-width: 768px) { .service-title { font-size: 2.25rem; } }
-    .service-desc { display: none; max-width: 20rem; font-size: 0.875rem; color: var(--muted); }
-    @media (min-width: 1024px) { .service-desc { display: block; } }
-    .service-arrow { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 9999px; background: var(--holo); color: #100d1d; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .service-row:hover .service-arrow { transform: translateX(5px); }
-    @media (min-width: 640px) { .service-arrow { width: 3rem; height: 3rem; } }
-
-    /* Stats */
-    .stats-shell { padding: 0 0 5rem; }
-    @media (min-width: 1024px) { .stats-shell { padding-bottom: 7rem; } }
-    .stats-panel { border-radius: 2rem; background: #0a0a0a; border: 1px solid var(--line); padding: 3rem 1.5rem; color: #fff; }
-    @media (min-width: 640px) { .stats-panel { padding: 4rem 2rem; } }
-    @media (min-width: 768px) { .stats-panel { padding-inline: 4rem; } }
-    .stats-h2 { margin-top: 1rem; max-width: 22ch; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.01em; }
-    @media (min-width: 768px) { .stats-h2 { font-size: 2.25rem; } }
-    .stats-grid { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 2rem; row-gap: 3rem; }
-    @media (min-width: 1024px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
-    .stat-num { font-size: 3rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-    @media (min-width: 640px) { .stat-num { font-size: 3.75rem; } }
-    @media (min-width: 768px) { .stat-num { font-size: 4.5rem; } }
-    .stat-label { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
-
-    /* Footer */
-    .site-footer { position: relative; overflow: hidden; border-radius: 2rem 2rem 0 0; background: #0a0a0a; border-top: 1px solid var(--line); color: #fff; }
-    .footer-inner { position: relative; z-index: 10; padding: 5rem 0 2.5rem; }
-    @media (min-width: 1024px) { .footer-inner { padding-top: 6rem; } }
-    .footer-cta { display: flex; flex-direction: column; gap: 2rem; border-bottom: 1px solid var(--line); padding-bottom: 4rem; }
-    @media (min-width: 1024px) { .footer-cta { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
-    .footer-h2 { max-width: 18ch; font-size: 2.25rem; font-weight: 700; letter-spacing: -0.02em; }
-    @media (min-width: 640px) { .footer-h2 { font-size: 3rem; } }
-    @media (min-width: 768px) { .footer-h2 { font-size: 3.75rem; } }
-    .footer-cols { display: grid; grid-template-columns: 1fr; gap: 3rem; padding-block: 4rem; }
-    @media (min-width: 768px) { .footer-cols { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .footer-cols { grid-template-columns: repeat(4, 1fr); } }
-    .footer-brand { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 700; }
-    .footer-tagline { margin-top: 0.75rem; max-width: 20rem; font-size: 0.875rem; color: var(--muted); }
-    .footer-col-title { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: var(--muted); margin-bottom: 1rem; }
-    .footer-links { display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.875rem; }
-    .anim-link { display: inline-flex; width: fit-content; }
-    .anim-link-inner { display: inline-block; opacity: 0.72; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s; }
-    .anim-link:hover .anim-link-inner { transform: translateX(4px); opacity: 1; }
-    .footer-legal { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: 2rem; font-size: 0.75rem; color: var(--muted); }
-    @media (min-width: 640px) { .footer-legal { flex-direction: row; } }
-    .footer-legal-links { display: flex; gap: 1.5rem; }
-    .footer-watermark { position: absolute; inset-inline: 0; bottom: -1.5rem; z-index: 0; text-align: center; pointer-events: none; user-select: none; font-weight: 700; line-height: 1; font-size: clamp(3.5rem, 11rem, 11rem); color: rgba(255,255,255,0.04); }
-
-    /* NavMenu */
-    .nav-overlay {
-      position: fixed; inset: 0; z-index: 115; display: flex; flex-direction: column;
-      background: #0a0a0a; color: #fff; opacity: 0; pointer-events: none;
-      transition: opacity 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .nav-overlay.is-open { opacity: 1; pointer-events: auto; }
-    .nav-top { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; }
-    .nav-close { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line); border-radius: 0.875rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.75); }
-    .nav-list-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-    .nav-item-btn { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding-block: 0.5rem; text-align: left; font-size: 2.25rem; font-weight: 600; letter-spacing: -0.02em; transform: translateY(1rem); opacity: 0; transition: all 0.5s ease-out; }
-    @media (min-width: 640px) { .nav-item-btn { font-size: 3.75rem; } }
-    .nav-overlay.is-open .nav-item-btn { transform: translateY(0); opacity: 1; }
-    .nav-idx { font-size: 1rem; font-weight: 400; color: rgba(255,255,255,0.35); }
-    .nav-lbl { color: rgba(255,255,255,0.78); }
-    .nav-item-btn:hover .nav-idx { color: #9ff5e8; }
-    .nav-item-btn:hover .nav-lbl { color: #fff; }
-    .nav-bottom { display: flex; flex-direction: column; gap: 0.75rem; border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.025em; color: var(--muted); }
-    @media (min-width: 640px) { .nav-bottom { flex-direction: row; justify-content: space-between; } }
-
-    /* RequestModal */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-end; justify-content: center;
-      padding: 1rem; background: rgba(10,10,10,0.65); backdrop-filter: blur(16px);
-      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
-    }
-    @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
-    .modal-backdrop.is-open { opacity: 1; pointer-events: auto; }
-    .modal-panel {
-      position: relative; width: 100%; max-width: 32rem; overflow: hidden; border-radius: 2rem;
-      background: var(--surface); color: #fff; padding: 1.5rem; box-shadow: 0 24px 64px rgba(0,0,0,0.55); border: 1px solid var(--line);
-      transform: translateY(28px); opacity: 0; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-    @media (min-width: 640px) { .modal-panel { padding: 2rem; } }
-    .modal-backdrop.is-open .modal-panel { transform: translateY(0); opacity: 1; }
-    .modal-close { position: absolute; right: 1rem; top: 1rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 9999px; background: var(--surface-2); color: #fff; }
-    .modal-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-    .modal-h2 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; margin-top: 0.375rem; }
-    .modal-form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-    .modal-label { display: flex; flex-direction: column; gap: 0.375rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.025em; color: var(--muted); }
-    .modal-input, .modal-textarea { width: 100%; border: 1px solid var(--line); background: #100d1d; border-radius: 0.875rem; padding: 0.75rem 1rem; font-size: 0.875rem; outline: none; }
-    .modal-textarea { resize: none; }
-    .modal-foot { margin-top: 0.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .modal-note { font-size: 0.75rem; color: var(--muted); }
-    .modal-success { display: none; flex-direction: column; align-items: center; text-align: center; gap: 1rem; padding-block: 2rem; }
-    .modal-success.is-visible { display: flex; }
-    .modal-badge { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; border-radius: 9999px; background: #0a0a0a; color: #9ff5e8; border: 1px solid var(--line); font-size: 1.5rem; }
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 110; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,10,10,0.65); backdrop-filter: blur(12px); }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-panel { position: relative; width: 100%; max-width: 32rem; border-radius: 2rem; background: var(--surface); border: 1px solid var(--line); padding: 1.75rem; }
+    .modal-form { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+    .modal-input, .modal-textarea { width: 100%; border: 1px solid var(--line); background: #100d1d; border-radius: 0.875rem; padding: 0.75rem 1rem; font-size: 0.875rem; }
   </style>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to content</a>
-
-  <!-- Shared SVG Grad -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <linearGradient id="holoStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#c6d8ff" />
-        <stop offset="30%" stop-color="#f7b8e6" />
-        <stop offset="62%" stop-color="#9ff5e8" />
-        <stop offset="100%" stop-color="#ffe7a3" />
-      </linearGradient>
-    </defs>
-  </svg>
-
-  <!-- PageLoader -->
-  <div id="pageLoader" class="loader" aria-live="polite">
-    <div class="loader-center">
-      <div class="loader-brand">
-        <span class="icon" style="font-size:1.875rem;color:#9ff5e8" data-svg="logo"></span>
-        <span class="holo-text">PEARLBRUSH STUDIO</span>
-      </div>
-      <p class="loader-tagline">Holographic storefronts, shipped with precision.</p>
-    </div>
+  <div id="pageLoader" class="loader">
+    <div class="loader-brand"><span class="holo-text">PEARLBRUSH STUDIO</span></div>
     <div class="loader-progress">
       <div class="loader-track"><div id="loaderFill" class="loader-fill"></div></div>
-      <div class="loader-meta">
-        <span>Loading</span>
-        <span id="loaderCount" class="loader-count">000</span>
-      </div>
+      <div class="loader-meta"><span>Loading</span><span id="loaderCount">000</span></div>
     </div>
   </div>
 
-  <!-- Header -->
-  <header id="siteHeader" class="site-header">
+  <header class="site-header">
     <div class="shell header-inner">
-      <button type="button" class="brand-btn" data-scroll="home">
-        <span class="icon" style="font-size:1.25rem;color:#9ff5e8" data-svg="logo"></span>
-        <span class="holo-text">PEARLBRUSH STUDIO</span>
-      </button>
-
-      <nav class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><button type="button" class="nav-item" aria-current="page" data-scroll="home">Home</button></li>
-          <li><button type="button" class="nav-item" data-scroll="works">Work</button></li>
-          <li><button type="button" class="nav-item" data-scroll="services">Services <span class="nav-caret">▾</span></button></li>
-          <li><button type="button" class="nav-item" data-scroll="about">Studio</button></li>
-          <li><a class="nav-item" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Email Brief</a></li>
-        </ul>
-      </nav>
-
+      <a href="#home" class="brand-btn holo-text">PEARLBRUSH STUDIO</a>
       <div class="header-actions">
-        <div class="glass-chip clock-chip">
-          <span class="clock-label">Local time</span>
-          <span id="clockTime" class="clock-time">9:41am</span>
-          <span class="clock-sep">•</span>
-          <span id="clockDate" class="clock-date">12 March, 2025</span>
-        </div>
-        <button type="button" id="openMenuBtn" class="glass-chip menu-btn" aria-label="Open menu">
-          <span class="icon" style="font-size:0.875rem" data-svg="menu"></span>
-          <span class="menu-label">Menu</span>
-        </button>
+        <div class="glass-chip clock-chip"><span id="clockTime">9:41am</span> • <span id="clockDate">12 March, 2025</span></div>
+        <a href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief" class="glass-chip menu-btn">Email Brief</a>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <!-- Hero -->
+  <main>
     <section id="home" class="hero">
       <div id="liquidWrap" class="liquid-wrap">
-        <img id="liquidBase" src="https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/after.jpg" alt="PEARLBRUSH STUDIO storefront showcase" />
+        <div class="hero-aura" aria-hidden="true"></div>
         <canvas id="liquidCanvas" aria-hidden="true"></canvas>
       </div>
       <div class="hero-vignette"></div>
-      <div id="heroWatermark" class="hero-watermark">PEARLBRUSH</div>
 
       <div class="shell hero-grid">
         <div class="hero-left">
-          <div id="heroEyebrow" class="eyebrow reveal-fade">
-            <span class="eyebrow-dot"></span>
-            <span>Shopify • Salla • Zid • 390px</span>
-          </div>
-
-          <h1 id="heroH1" class="hero-h1" data-reveal-lines="true" data-stagger="120">
-            <span class="line-clip"><span class="line-inner">Dark holographic</span></span>
-            <span class="line-clip"><span class="line-inner holo-text">storefronts</span></span>
-            <span class="line-clip"><span class="line-inner">built to sell</span></span>
-          </h1>
-
-          <div id="heroRating" class="rating-row reveal-fade">
-            <span class="stars" aria-hidden="true">
-              <span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span><span class="icon" data-svg="star"></span>
-            </span>
-            <span class="rating-copy">$249 Launch • $129 Redesign • $49/mo MRR</span>
-          </div>
-
-          <div id="heroCtas" class="cta-row reveal-fade">
-            <a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">
-              <span class="pill-inner pill-holo has-arrow">
-                <span>Email Brief</span>
-                <span class="pill-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
-              </span>
-            </a>
-            <button type="button" class="pill-btn" data-open-modal="true">
-              <span class="pill-inner pill-outline">Quick Request</span>
-            </button>
+          <h1 class="hero-h1">Holographic <span class="holo-text">storefronts</span> built to convert</h1>
+          <p style="color:rgba(245,247,255,0.82);max-width:34rem;">Shopify, Salla, and Zid engineering with 390px mobile-first precision.</p>
+          <div class="cta-row">
+            <a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief"><span class="pill-inner pill-holo">Email Brief</span></a>
+            <button type="button" id="openModalBtn" class="pill-btn"><span class="pill-inner pill-outline">Quick Request</span></button>
           </div>
         </div>
 
@@ -542,324 +220,65 @@
             <button type="button" class="m-tab" data-mockup="sport">Star Court</button>
           </div>
 
-          <div id="heroCard" class="phone-frame reveal-fade">
-            <div class="phone-notch"><span></span></div>
-
+          <div class="phone-frame">
             <div id="m-oud" class="m-panel is-active theme-oud">
-              <div class="m-top"><span class="holo-text">AURA &amp; OUD</span><span>Bag (2)</span></div>
-              <div class="m-hero">
-                <div class="m-emblem">
-                  <svg viewBox="0 0 64 64" fill="none" stroke="url(#holoStroke)" stroke-width="3">
-                    <path d="M32 6 L37 25 L56 32 L37 39 L32 58 L27 39 L8 32 L27 25 Z" />
-                    <circle cx="32" cy="32" r="6" />
-                  </svg>
-                </div>
-                <h3>Extracts &amp; Reserve Oud</h3>
-                <p>High-AOV luxury gifting flow in USD.</p>
-                <a href="mailto:pearlbrush4230@gmail.com?subject=Aura%20%26%20Oud%20Store%20Brief" class="m-cta">Shop Collection</a>
-              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>AURA &amp; OUD</span><span>Bag (2)</span></div>
+              <p style="margin-top:0.75rem;font-size:0.85rem;opacity:0.85;">Extracts &amp; Reserve Oud gifting flow.</p>
               <div class="m-grid">
-                <div class="m-prod">
-                  <div class="m-thumb"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="url(#holoStroke)" stroke-width="3"><rect x="18" y="20" width="28" height="34" rx="7" /><path d="M26 20 V12 H38 V20" /></svg></div>
-                  <div class="m-name">Royal Oud 100ml</div>
-                  <div class="m-price">$85</div>
-                </div>
-                <div class="m-prod">
-                  <div class="m-thumb"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="url(#holoStroke)" stroke-width="3"><polygon points="32,8 54,32 32,56 10,32" /><circle cx="32" cy="32" r="6" /></svg></div>
-                  <div class="m-name">Velvet Musk</div>
-                  <div class="m-price">$64</div>
-                </div>
+                <div class="m-prod"><div>Royal Oud 100ml</div><strong style="color:#f7b8e6">$85</strong></div>
+                <div class="m-prod"><div>Velvet Musk</div><strong style="color:#f7b8e6">$64</strong></div>
               </div>
             </div>
-
             <div id="m-coffee" class="m-panel theme-coffee">
-              <div class="m-top"><span>ROAST LAB</span><span>Bag (1)</span></div>
-              <div class="m-hero">
-                <div class="m-emblem">
-                  <svg viewBox="0 0 64 64" fill="#f3e4c8">
-                    <ellipse cx="32" cy="32" rx="15" ry="22" />
-                    <path d="M32 10 C28 24, 36 38, 30 54" stroke="#261614" stroke-width="3.5" fill="none" />
-                  </svg>
-                </div>
-                <h3>Specialty Coffee Marks</h3>
-                <p>Minimalist micro-lot packaging system.</p>
-                <a href="mailto:pearlbrush4230@gmail.com?subject=Roast%20Lab%20Store%20Brief" class="m-cta">Explore Roasts</a>
-              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>ROAST LAB</span><span>Bag (1)</span></div>
+              <p style="margin-top:0.75rem;font-size:0.85rem;opacity:0.85;">Specialty coffee marks &amp; micro-lots.</p>
               <div class="m-grid">
-                <div class="m-prod">
-                  <div class="m-thumb"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="#f3e4c8" stroke-width="3.5"><path d="M14 24 H44 V38 A12 12 0 0 1 32 50 H26 A12 12 0 0 1 14 38 Z" /><path d="M44 28 H51 A6 6 0 0 1 51 40 H44" /></svg></div>
-                  <div class="m-name">Ethiopia Lot</div>
-                  <div class="m-price">$24</div>
-                </div>
-                <div class="m-prod">
-                  <div class="m-thumb"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="#f3e4c8" stroke-width="3.5"><path d="M18 16 H46 L42 50 H22 Z" /></svg></div>
-                  <div class="m-name">Drip Pouches</div>
-                  <div class="m-price">$19</div>
-                </div>
+                <div class="m-prod"><div>Ethiopia Lot</div><strong>$24</strong></div>
+                <div class="m-prod"><div>Drip Pouches</div><strong>$19</strong></div>
               </div>
             </div>
-
             <div id="m-sport" class="m-panel theme-sport">
-              <div class="m-top"><span>STAR COURT</span><span>Bag (3)</span></div>
-              <div class="m-hero">
-                <div class="m-emblem">
-                  <svg viewBox="0 0 64 64">
-                    <polygon points="32,5 39,23 59,23 43,35 49,55 32,43 15,55 21,35 5,23 25,23" fill="#ffffff" stroke="#061633" stroke-width="2.5" />
-                    <circle cx="32" cy="31" r="11" fill="#0a46a8" stroke="#ffffff" stroke-width="2.5" />
-                  </svg>
-                </div>
-                <h3>Athletic Star Crests</h3>
-                <p>Bold jersey emblems &amp; fast mobile drops.</p>
-                <a href="mailto:pearlbrush4230@gmail.com?subject=Star%20Court%20Store%20Brief" class="m-cta">Shop Drop</a>
-              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>STAR COURT</span><span>Bag (3)</span></div>
+              <p style="margin-top:0.75rem;font-size:0.85rem;opacity:0.85;">Athletic star crests &amp; mobile drops.</p>
               <div class="m-grid">
-                <div class="m-prod">
-                  <div class="m-thumb"><svg width="36" height="36" viewBox="0 0 64 64"><polygon points="32,8 38,24 55,24 41,34 46,52 32,41 18,52 23,34 9,24 26,24" fill="#ffffff" /></svg></div>
-                  <div class="m-name">Court Star Tee</div>
-                  <div class="m-price">$38</div>
-                </div>
-                <div class="m-prod">
-                  <div class="m-thumb"><svg width="36" height="36" viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="3"><circle cx="32" cy="32" r="21" /></svg></div>
-                  <div class="m-name">Training Ball</div>
-                  <div class="m-price">$46</div>
-                </div>
+                <div class="m-prod"><div>Court Star Tee</div><strong>$38</strong></div>
+                <div class="m-prod"><div>Training Ball</div><strong>$46</strong></div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <div class="shell hero-footer">
-        <span>PEARLBRUSH STUDIO</span>
-        <span class="hero-remote">pearlbrush4230@gmail.com</span>
-        <span>Scroll to explore ↓</span>
-      </div>
     </section>
 
-    <!-- About -->
-    <section id="about">
-      <div class="shell about-grid">
-        <div class="globe-block">
-          <span class="icon globe-bg" data-svg="globe"></span>
-          <div class="eyebrow reveal-fade"><span class="eyebrow-dot"></span><span>The Studio</span></div>
-          <div class="globe-foot reveal-fade">
-            <span class="icon" style="font-size:1.5rem;color:#9ff5e8" data-svg="globe"></span>
-            <span>Mobile-first storefronts engineered for global &amp; GCC merchants.</span>
-          </div>
-        </div>
-        <div class="statement-col">
-          <h2 class="statement-h2" data-reveal-words="true">
-            We partner with ambitious brands to ship <span class="statement-muted">high-converting storefronts, custom UI systems, and recurring retainers.</span>
-          </h2>
-          <div class="statement-foot reveal-fade">
-            <div>
-              <div class="socials-label">Direct brief</div>
-              <div class="socials-row">
-                <a href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief" class="social-chip is-accent" aria-label="Email Brief"><span class="icon" data-svg="arrow-up-right"></span></a>
-                <button type="button" class="social-chip" data-open-modal="true" aria-label="Request Modal"><span class="icon" data-svg="dot"></span></button>
-              </div>
-            </div>
-            <a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">
-              <span class="pill-inner pill-dark has-arrow">
-                <span>Email Brief</span>
-                <span class="pill-badge"><span class="icon" data-svg="arrow-right"></span></span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CreateBand -->
-    <section>
-      <ul class="shell create-list">
-        <li class="create-item reveal-fade"><div class="create-tile tile-light">We</div></li>
-        <li class="create-item reveal-fade"><div class="create-tile tile-accent">Build</div></li>
-        <li class="create-item reveal-fade"><div class="create-tile tile-dark"><span class="icon" data-svg="arrow-right"></span></div></li>
-        <li class="create-item reveal-fade"><div class="create-tile tile-ghost">Better</div></li>
-      </ul>
-    </section>
-
-    <!-- Portfolio -->
-    <section id="works">
-      <div class="shell portfolio-shell">
-        <div class="portfolio-head">
-          <div class="eyebrow is-pill reveal-fade"><span class="eyebrow-dot"></span><span>USD Packages</span></div>
-          <h2 class="portfolio-h2" data-reveal-lines="true" data-stagger="120"><span class="line-clip"><span class="line-inner holo-text">Selected Work</span></span></h2>
-        </div>
-
-        <ul class="portfolio-grid">
-          <li class="reveal-fade">
-            <a href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)" class="work-card" style="display:block">
-              <div class="work-top"><span>FULL STORE LAUNCH — $249</span><span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span></div>
-              <div class="work-watermark"><span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span></div>
-              <div class="work-bottom">
-                <h3 class="work-title">Full Store Launch</h3>
-                <p class="work-desc">Complete 390px storefront setup with high-impact sections and checkout flow.</p>
-                <div class="work-tags"><span class="tag-chip">$249 One-Time</span><span class="tag-chip">Shopify / Salla</span></div>
-              </div>
-            </a>
-          </li>
-          <li class="reveal-fade">
-            <a href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)" class="work-card" style="display:block">
-              <div class="work-top"><span>REDESIGN — $129</span><span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span></div>
-              <div class="work-watermark"><span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span></div>
-              <div class="work-bottom">
-                <h3 class="work-title">Existing Store Redesign</h3>
-                <p class="work-desc">Hero, typography, and mobile spacing overhaul to lift conversion rates.</p>
-                <div class="work-tags"><span class="tag-chip">$129 One-Time</span><span class="tag-chip">Zid / UI Audit</span></div>
-              </div>
-            </a>
-          </li>
-          <li class="reveal-fade">
-            <a href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Retainer%20(%2449%2Fmo)" class="work-card" style="display:block">
-              <div class="work-top"><span>MONTHLY RETAINER — $49/MO</span><span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span></div>
-              <div class="work-watermark"><span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span></div>
-              <div class="work-bottom">
-                <h3 class="work-title">Monthly Care Retainer</h3>
-                <p class="work-desc">Seasonal banners, product drops, and continuous mobile UX tuning.</p>
-                <div class="work-tags"><span class="tag-chip">$49 / Month</span><span class="tag-chip">MRR</span></div>
-              </div>
-            </a>
-          </li>
-          <li class="reveal-fade">
-            <button type="button" data-open-modal="true" class="work-card" style="display:block;width:100%;text-align:left">
-              <div class="work-top"><span>CUSTOM BRIEF</span><span class="work-badge"><span class="icon" data-svg="arrow-up-right"></span></span></div>
-              <div class="work-watermark"><span class="work-mark-wrap"><span class="icon" data-svg="logo"></span><span class="work-reg">®</span></span></div>
-              <div class="work-bottom">
-                <h3 class="work-title">Custom Landing Page</h3>
-                <p class="work-desc">Targeted launch pages for product drops and recurring client acquisition.</p>
-                <div class="work-tags"><span class="tag-chip">390px First</span><span class="tag-chip">Fast Delivery</span></div>
-              </div>
-            </button>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Services -->
-    <section id="services">
-      <div class="shell services-shell">
-        <div class="eyebrow reveal-fade"><span class="eyebrow-dot"></span><span>Services</span></div>
-        <h2 class="services-h2" data-reveal-lines="true" data-stagger="120"><span class="line-clip"><span class="line-inner">What we do best</span></span></h2>
-        <ul>
-          <li class="service-row-li reveal-fade"><a href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)" class="service-row"><span class="service-index">01</span><h3 class="service-title">Full Store Launch ($249)</h3><p class="service-desc">Shopify, Salla, and Zid launches.</p><span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span></a></li>
-          <li class="service-row-li reveal-fade"><a href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)" class="service-row"><span class="service-index">02</span><h3 class="service-title">Store Redesign ($129)</h3><p class="service-desc">Conversion-focused visual upgrades.</p><span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span></a></li>
-          <li class="service-row-li reveal-fade"><a href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Retainer%20(%2449%2Fmo)" class="service-row"><span class="service-index">03</span><h3 class="service-title">Monthly Retainer ($49/mo)</h3><p class="service-desc">Ongoing banners &amp; updates.</p><span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span></a></li>
-          <li class="service-row-li reveal-fade"><button type="button" data-open-modal="true" class="service-row" style="width:100%;text-align:left"><span class="service-index">04</span><h3 class="service-title">Conversion Consulting</h3><p class="service-desc">Offer positioning &amp; UX audit.</p><span class="service-arrow"><span class="icon" data-svg="arrow-up-right"></span></span></button></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section>
-      <div class="shell stats-shell">
-        <div class="stats-panel reveal-fade">
-          <div class="eyebrow is-light"><span class="eyebrow-dot"></span><span>By the numbers</span></div>
-          <h2 class="stats-h2" data-reveal-lines="true" data-stagger="120"><span class="line-clip"><span class="line-inner">Proof in the work, not the words.</span></span></h2>
-          <ul class="stats-grid">
-            <li class="reveal-fade"><div class="stat-num holo-text"><span data-count="249">0</span>$</div><div class="stat-label">Full Store Launch</div></li>
-            <li class="reveal-fade"><div class="stat-num holo-text"><span data-count="129">0</span>$</div><div class="stat-label">Store Redesign</div></li>
-            <li class="reveal-fade"><div class="stat-num holo-text"><span data-count="49">0</span>$</div><div class="stat-label">Monthly Retainer</div></li>
-            <li class="reveal-fade"><div class="stat-num holo-text"><span data-count="390">0</span>px</div><div class="stat-label">Mobile-first target</div></li>
-          </ul>
-        </div>
+    <section class="shell section-shell">
+      <h2 style="font-size:2rem;font-weight:700;">USD <span class="holo-text">Packages</span></h2>
+      <div class="pkg-grid">
+        <div class="pkg-card"><h3>Full Store Launch</h3><div class="pkg-price holo-text">$249</div><a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)"><span class="pill-inner pill-holo">Email Brief</span></a></div>
+        <div class="pkg-card"><h3>Store Redesign</h3><div class="pkg-price holo-text">$129</div><a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)"><span class="pill-inner pill-outline">Email Brief</span></a></div>
+        <div class="pkg-card"><h3>Monthly Retainer</h3><div class="pkg-price holo-text">$49/mo</div><a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Retainer%20(%2449%2Fmo)"><span class="pill-inner pill-outline">Email Brief</span></a></div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div class="footer-cta">
-        <h2 class="footer-h2" data-reveal-lines="true" data-stagger="100"><span class="line-clip"><span class="line-inner">Have a store in mind?</span></span><span class="line-clip"><span class="line-inner holo-text">Let's ship it.</span></span></h2>
-        <a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">
-          <span class="pill-inner pill-holo has-arrow">
-            <span>Email Brief</span>
-            <span class="pill-badge"><span class="icon" data-svg="arrow-up-right"></span></span>
-          </span>
-        </a>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <div class="footer-brand"><span class="icon" style="font-size:1.25rem;color:#9ff5e8" data-svg="logo"></span><span>PEARLBRUSH STUDIO</span></div>
-          <p class="footer-tagline">High-converting storefronts on Shopify, Salla, and Zid.</p>
-        </div>
-        <div>
-          <div class="footer-col-title">Navigation</div>
-          <ul class="footer-links">
-            <li><button type="button" class="anim-link" data-scroll="home"><span class="anim-link-inner">Home</span></button></li>
-            <li><button type="button" class="anim-link" data-scroll="works"><span class="anim-link-inner">Work</span></button></li>
-            <li><button type="button" class="anim-link" data-scroll="services"><span class="anim-link-inner">Services</span></button></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-col-title">Packages</div>
-          <ul class="footer-links">
-            <li><a href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)" class="anim-link"><span class="anim-link-inner">$249 Launch</span></a></li>
-            <li><a href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)" class="anim-link"><span class="anim-link-inner">$129 Redesign</span></a></li>
-            <li><a href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Retainer%20(%2449%2Fmo)" class="anim-link"><span class="anim-link-inner">$49/mo Retainer</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <div class="footer-col-title">Direct</div>
-          <ul class="footer-links">
-            <li><a href="mailto:pearlbrush4230@gmail.com" class="anim-link"><span class="anim-link-inner">pearlbrush4230@gmail.com</span></a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-legal">
-        <span>© 2026 PEARLBRUSH STUDIO. All rights reserved.</span>
-        <div class="footer-legal-links"><button type="button" class="anim-link" data-open-modal="true"><span class="anim-link-inner">Request Modal</span></button></div>
-      </div>
+    <div class="shell">
+      <div class="holo-text" style="font-weight:700;">PEARLBRUSH STUDIO</div>
+      <p style="color:var(--muted);margin-top:0.5rem;">pearlbrush4230@gmail.com • © 2026</p>
     </div>
-    <div class="footer-watermark">PEARLBRUSH</div>
   </footer>
 
-  <!-- NavMenu -->
-  <div id="navMenu" class="nav-overlay" aria-hidden="true">
-    <div class="shell nav-top">
-      <div class="footer-brand"><span class="icon" style="font-size:1.25rem;color:#9ff5e8" data-svg="logo"></span><span>PEARLBRUSH STUDIO</span></div>
-      <button type="button" id="closeMenuBtn" class="nav-close"><span class="icon" data-svg="close"></span><span>Close</span></button>
-    </div>
-    <div class="shell nav-list-wrap">
-      <ul>
-        <li><button type="button" class="nav-item-btn" style="transition-delay:80ms" data-menu-scroll="home"><span class="nav-idx">01</span><span class="nav-lbl">Home</span></button></li>
-        <li><button type="button" class="nav-item-btn" style="transition-delay:125ms" data-menu-scroll="works"><span class="nav-idx">02</span><span class="nav-lbl">Work</span></button></li>
-        <li><button type="button" class="nav-item-btn" style="transition-delay:170ms" data-menu-scroll="services"><span class="nav-idx">03</span><span class="nav-lbl">Services</span></button></li>
-        <li><button type="button" class="nav-item-btn" style="transition-delay:215ms" data-menu-scroll="about"><span class="nav-idx">04</span><span class="nav-lbl">Studio</span></button></li>
-        <li><button type="button" class="nav-item-btn" style="transition-delay:260ms" data-menu-modal="true"><span class="nav-idx">05</span><span class="nav-lbl">Contact</span></button></li>
-      </ul>
-    </div>
-    <div class="shell nav-bottom">
-      <span id="menuClock">Local time</span>
-      <a class="nav-start-btn" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Email Brief →</a>
-    </div>
-  </div>
-
-  <!-- RequestModal -->
-  <div id="requestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="requestModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-panel">
-      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close modal"><span class="icon" data-svg="close"></span></button>
-      <div id="modalFormWrap">
-        <div class="modal-eyebrow"><span class="eyebrow-dot"></span><span>Start a project</span></div>
-        <h2 class="modal-h2">Tell us what you're building.</h2>
-        <form id="briefForm" class="modal-form">
-          <label class="modal-label">Name<input type="text" name="name" required placeholder="Your name" class="modal-input" /></label>
-          <label class="modal-label">Email<input type="email" name="email" required placeholder="you@company.com" class="modal-input" /></label>
-          <label class="modal-label">Project<textarea name="project" rows="4" required placeholder="Store platform, niche, and budget ($249 / $129 / $49/mo)." class="modal-textarea"></textarea></label>
-          <div class="modal-foot">
-            <span class="modal-note">Direct: pearlbrush4230@gmail.com</span>
-            <button type="submit" class="pill-btn"><span class="pill-inner pill-holo has-arrow"><span id="submitBriefLabel">Send request</span><span class="pill-badge"><span class="icon" data-svg="arrow-up-right"></span></span></span></button>
-          </div>
-        </form>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:1.25rem;font-weight:700;">Start a project</h2>
+        <button type="button" id="closeModalBtn">✕</button>
       </div>
-      <div id="modalSuccess" class="modal-success">
-        <div class="modal-badge"><span class="icon" data-svg="logo"></span></div>
-        <h2 class="modal-h2">Request received</h2>
-        <p class="modal-note">Thanks for reaching out — we'll get back to you within one business day.</p>
-        <button type="button" id="doneModalBtn" class="pill-btn"><span class="pill-inner pill-holo">Close</span></button>
-      </div>
+      <form id="briefForm" class="modal-form">
+        <input type="text" required placeholder="Your name" class="modal-input" />
+        <input type="email" required placeholder="you@company.com" class="modal-input" />
+        <textarea rows="3" required placeholder="Store platform, niche, and budget" class="modal-textarea"></textarea>
+        <button type="submit" class="pill-btn"><span class="pill-inner pill-holo">Send request</span></button>
+      </form>
     </div>
   </div>
 
@@ -868,167 +287,45 @@
   </script>
   <script type="module">
     import Lenis from 'lenis';
-
-    const SVGS = {
-      logo: '<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 2c2.2 13.8 7.9 19.6 22 22-14.1 2.4-19.8 8.2-22 22-2.2-13.8-7.9-19.6-22-22 14.1-2.4 19.8-8.2 22-22Z"/></svg>',
-      'arrow-right': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-      'arrow-up-right': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-      star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.9l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.94L12 2.5z"/></svg>',
-      globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M12 2.75c2.6 2.3 4 5.8 4 9.25s-1.4 6.95-4 9.25c-2.6-2.3-4-5.8-4-9.25s1.4-6.95 4-9.25zM2.75 12h18.5"/></svg>',
-      close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>',
-      dot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg>',
-      menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>'
-    };
-    document.querySelectorAll('[data-svg]').forEach(el => {
-      const k = el.getAttribute('data-svg');
-      if (SVGS[k]) el.innerHTML = SVGS[k];
-    });
-
-    function applyAdaptiveGrid() {
-      const FONT_BASE = 16, baseWidth = 1920, coef = 0.6666;
-      const w = window.innerWidth;
-      const size = FONT_BASE - (FONT_BASE * (((baseWidth - w) / baseWidth) * 100) * coef) / 100;
-      if (size > FONT_BASE) document.documentElement.style.fontSize = size + 'px';
-      else document.documentElement.style.removeProperty('font-size');
-    }
-    applyAdaptiveGrid();
-    addEventListener('resize', applyAdaptiveGrid);
-
-    window.scrollTo(0, 0);
     const lenis = new Lenis({ smoothWheel: true });
     function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
 
-    let scrollEnabled = false;
-    function stopScroll() {
-      scrollEnabled = false; lenis.stop();
-      const h = document.documentElement;
-      h.style.position = 'relative'; h.style.overflow = 'hidden'; h.style.height = '100%';
-    }
-    function startScroll() {
-      scrollEnabled = true; lenis.start();
-      const h = document.documentElement;
-      h.style.removeProperty('position'); h.style.removeProperty('overflow'); h.style.removeProperty('height');
-    }
-    function scrollToSection(id) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      scrollEnabled = false;
-      setTimeout(() => window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset, behavior: 'smooth' }), 50);
-      setTimeout(() => { scrollEnabled = true; }, 100);
-    }
-
     const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     function updateClock() {
       const now = new Date(), h24 = now.getHours(), h12 = h24 % 12 || 12;
-      const timeStr = `${h12}:${String(now.getMinutes()).padStart(2, '0')}${h24 >= 12 ? 'pm' : 'am'}`;
-      document.getElementById('clockTime').textContent = timeStr;
+      document.getElementById('clockTime').textContent = `${h12}:${String(now.getMinutes()).padStart(2,'0')}${h24>=12?'pm':'am'}`;
       document.getElementById('clockDate').textContent = `${now.getDate()} ${MONTHS[now.getMonth()]}, ${now.getFullYear()}`;
-      document.getElementById('menuClock').textContent = `Local time — ${timeStr}`;
     }
     updateClock(); setInterval(updateClock, 1000);
 
-    // Mockup tabs
     document.querySelectorAll('#mockupTabs .m-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#mockupTabs .m-tab').forEach(b => b.classList.remove('is-active'));
         document.querySelectorAll('.m-panel').forEach(p => p.classList.remove('is-active'));
         btn.classList.add('is-active');
-        document.getElementById('m-' + btn.getAttribute('data-mockup')).classList.add('is-active');
+        document.getElementById('m-' + btn.dataset.mockup).classList.add('is-active');
       });
     });
 
-    // Word & line reveals
-    document.querySelectorAll('[data-reveal-words="true"]').forEach(el => {
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      let idx = 0;
-      nodes.forEach(node => {
-        const isMuted = node.parentElement && node.parentElement.classList.contains('statement-muted');
-        const frag = document.createDocumentFragment();
-        node.nodeValue.split(/(\s+)/).forEach(p => {
-          if (!p.trim()) frag.appendChild(document.createTextNode(p));
-          else {
-            const w = document.createElement('span'); w.className = 'word-wrap';
-            const inner = document.createElement('span'); inner.className = 'word-inner';
-            if (isMuted) inner.style.color = 'var(--muted)';
-            inner.style.transitionDelay = `${idx * 35}ms`; inner.textContent = p;
-            w.appendChild(inner); frag.appendChild(w); idx++;
-          }
-        });
-        node.parentNode.replaceChild(frag, node);
-      });
-    });
-    document.querySelectorAll('[data-reveal-lines="true"]').forEach(el => {
-      const s = Number(el.getAttribute('data-stagger') || 100);
-      el.querySelectorAll('.line-inner').forEach((inner, i) => { inner.style.transitionDelay = `${i * s}ms`; });
-    });
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        if (e.target.id === 'heroH1' && !loaderDone) return;
-        e.target.classList.add('is-visible', 'is-revealed');
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal-fade, [data-reveal-lines="true"], [data-reveal-words="true"]').forEach(el => {
-      if (!el.closest('.hero')) io.observe(el);
-    });
-
-    // Stats count-up
-    const statEls = [...document.querySelectorAll('[data-count]')];
-    let lastTick = 0;
-    function updateStats() {
-      const now = performance.now();
-      if (now - lastTick < 30) return;
-      lastTick = now;
-      const vh = window.innerHeight;
-      statEls.forEach(el => {
-        const target = Number(el.getAttribute('data-count'));
-        const r = el.getBoundingClientRect();
-        const p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, vh - (vh * 0.5 - r.height * 0.5))));
-        el.textContent = String(Math.round(p * target));
-      });
-    }
-    addEventListener('scroll', updateStats, { passive: true }); updateStats();
-
-    // LiquidReveal
     (function initLiquidReveal() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const wrap = document.getElementById('liquidWrap'), canvas = document.getElementById('liquidCanvas'), ctx = canvas.getContext('2d');
-      const brushRadius = 143, decay = 0.016;
-      const coverCanvas = document.createElement('canvas'), coverCtx = coverCanvas.getContext('2d');
       const brushCanvas = document.createElement('canvas'), brushCtx = brushCanvas.getContext('2d');
-      const afterImg = new Image();
-      afterImg.crossOrigin = 'anonymous';
-      afterImg.src = 'https://api.getlayers.ai/storage/v1/object/public/public/assets/lumora-e8b711fc68/hero/before.jpg';
+      const brushRadius = 143, decay = 0.016;
       let dpr = 1, radius = brushRadius, diameter = 1, idle = 999, last = null;
       const points = [];
-      function rebuildCover() {
-        const w = canvas.width, h = canvas.height;
-        coverCanvas.width = w; coverCanvas.height = h;
-        if (!afterImg.complete || !afterImg.naturalWidth) return;
-        const scale = Math.max(w / afterImg.naturalWidth, h / afterImg.naturalHeight);
-        const dw = afterImg.naturalWidth * scale, dh = afterImg.naturalHeight * scale;
-        coverCtx.clearRect(0, 0, w, h);
-        coverCtx.drawImage(afterImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
-      }
       function measure() {
-        const rect = wrap.getBoundingClientRect();
+        const r = wrap.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.round(rect.width * dpr));
-        canvas.height = Math.max(1, Math.round(rect.height * dpr));
+        canvas.width = Math.max(1, Math.round(r.width * dpr));
+        canvas.height = Math.max(1, Math.round(r.height * dpr));
         radius = brushRadius * dpr; diameter = Math.ceil(radius * 2);
         brushCanvas.width = diameter; brushCanvas.height = diameter;
-        rebuildCover();
       }
-      afterImg.onload = rebuildCover;
       new ResizeObserver(measure).observe(wrap); measure();
       window.addEventListener('pointermove', (e) => {
-        const rect = canvas.getBoundingClientRect();
-        const x = (e.clientX - rect.left) * dpr, y = (e.clientY - rect.top) * dpr;
+        const r = canvas.getBoundingClientRect();
+        const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
         if (x < -radius || y < -radius || x > canvas.width + radius || y > canvas.height + radius) { last = null; return; }
         if (last) {
           const dist = Math.hypot(x - last.x, y - last.y);
@@ -1039,12 +336,12 @@
       }, { passive: true });
       function stamp(x, y) {
         const c = radius;
-        brushCtx.globalCompositeOperation = 'source-over'; brushCtx.clearRect(0, 0, diameter, diameter);
+        brushCtx.clearRect(0, 0, diameter, diameter);
         const g = brushCtx.createRadialGradient(c, c, 0, c, c, radius);
-        g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.55, 'rgba(255,255,255,0.82)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+        g.addColorStop(0, 'rgba(235, 214, 255, 0.42)');
+        g.addColorStop(0.55, 'rgba(159, 245, 232, 0.14)');
+        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
         brushCtx.fillStyle = g; brushCtx.fillRect(0, 0, diameter, diameter);
-        brushCtx.globalCompositeOperation = 'source-in';
-        brushCtx.drawImage(coverCanvas, x - c, y - c, diameter, diameter, 0, 0, diameter, diameter);
         ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(brushCanvas, x - c, y - c);
       }
       function tick() {
@@ -1062,62 +359,26 @@
       requestAnimationFrame(tick);
     })();
 
-    // Overlays
-    const navMenu = document.getElementById('navMenu'), requestModal = document.getElementById('requestModal');
-    let menuOpen = false, modalOpen = false;
-    function openMenu() { menuOpen = true; stopScroll(); navMenu.classList.add('is-open'); navMenu.setAttribute('aria-hidden', 'false'); }
-    function closeMenu(r = true) { menuOpen = false; navMenu.classList.remove('is-open'); navMenu.setAttribute('aria-hidden', 'true'); if (r && !modalOpen) startScroll(); }
-    function openModal() { modalOpen = true; stopScroll(); requestModal.classList.add('is-open'); requestModal.setAttribute('aria-hidden', 'false'); }
-    function closeModal() {
-      modalOpen = false; requestModal.classList.remove('is-open'); requestModal.setAttribute('aria-hidden', 'true');
-      if (!menuOpen) startScroll();
-      setTimeout(() => { document.getElementById('briefForm').reset(); document.getElementById('modalFormWrap').style.display = 'block'; document.getElementById('modalSuccess').classList.remove('is-visible'); }, 300);
-    }
-    document.getElementById('openMenuBtn').addEventListener('click', openMenu);
-    document.getElementById('closeMenuBtn').addEventListener('click', () => closeMenu(true));
-    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-    document.getElementById('doneModalBtn').addEventListener('click', closeModal);
-    requestModal.addEventListener('click', (e) => { if (e.target === requestModal) closeModal(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (modalOpen) closeModal(); else if (menuOpen) closeMenu(true); } });
-    document.querySelectorAll('[data-scroll]').forEach(el => el.addEventListener('click', () => scrollToSection(el.getAttribute('data-scroll'))));
-    document.querySelectorAll('[data-open-modal="true"]').forEach(el => el.addEventListener('click', openModal));
-    document.querySelectorAll('[data-menu-scroll]').forEach(el => el.addEventListener('click', () => { const t = el.getAttribute('data-menu-scroll'); closeMenu(false); scrollToSection(t); }));
-    document.querySelectorAll('[data-menu-modal="true"]').forEach(el => el.addEventListener('click', () => { closeMenu(false); openModal(); }));
+    const modal = document.getElementById('requestModal');
+    document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.add('is-open'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('is-open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
     document.getElementById('briefForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      document.getElementById('submitBriefLabel').textContent = 'Sending…';
-      setTimeout(() => {
-        document.getElementById('modalFormWrap').style.display = 'none';
-        document.getElementById('modalSuccess').classList.add('is-visible');
-        document.getElementById('submitBriefLabel').textContent = 'Send request';
-      }, 450);
+      modal.classList.remove('is-open');
     });
 
-    // PageLoader
-    let loaderDone = false; stopScroll();
-    const loaderEl = document.getElementById('pageLoader'), fillEl = document.getElementById('loaderFill'), countEl = document.getElementById('loaderCount');
-    const FILL_MS = 1300, t0 = performance.now();
-    const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    function stepLoader(now) {
+    const loader = document.getElementById('pageLoader'), fill = document.getElementById('loaderFill'), count = document.getElementById('loaderCount');
+    const t0 = performance.now(), FILL_MS = 1300;
+    const ease = (t) => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+    function step(now) {
       const raw = Math.min(1, (now - t0) / FILL_MS);
-      const pct = Math.round(easeInOutCubic(raw) * 100);
-      fillEl.style.width = pct + '%'; countEl.textContent = String(pct).padStart(3, '0');
-      if (raw < 1) requestAnimationFrame(stepLoader);
-      else {
-        loaderEl.classList.add('is-leaving');
-        setTimeout(() => {
-          loaderDone = true; startScroll(); loaderEl.remove();
-          setTimeout(() => document.getElementById('siteHeader').classList.add('is-ready'), 150);
-          setTimeout(() => document.getElementById('heroEyebrow').classList.add('is-visible'), 200);
-          setTimeout(() => document.getElementById('heroH1').classList.add('is-revealed'), 250);
-          setTimeout(() => document.getElementById('heroWatermark').classList.add('is-ready'), 300);
-          setTimeout(() => document.getElementById('heroCard').classList.add('is-visible'), 400);
-          setTimeout(() => document.getElementById('heroRating').classList.add('is-visible'), 650);
-          setTimeout(() => document.getElementById('heroCtas').classList.add('is-visible'), 750);
-        }, 700);
-      }
+      const pct = Math.round(ease(raw) * 100);
+      fill.style.width = pct + '%'; count.textContent = String(pct).padStart(3,'0');
+      if (raw < 1) requestAnimationFrame(step);
+      else { loader.classList.add('is-leaving'); setTimeout(() => loader.remove(), 700); }
     }
-    requestAnimationFrame(stepLoader);
+    requestAnimationFrame(step);
   </script>
 </body>
 </html>
