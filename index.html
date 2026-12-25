@@ -3,56 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEARLBRUSH STUDIO — Holographic Storefronts &amp; Engineering</title>
-  <meta name="description" content="PEARLBRUSH STUDIO crafts high-converting storefronts on Shopify, Salla, and Zid with holographic dark UI and 390px mobile-first precision." />
-  <meta name="theme-color" content="#0a0a0a" />
+  <title>PEARLBRUSH STUDIO — Holographic Storefronts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --background: #100d1d;
-      --foreground: #f5f7ff;
-      --ink: #0a0a0a;
-      --surface: #171329;
-      --surface-2: #221b3d;
-      --line: rgba(205, 224, 255, 0.16);
-      --muted: #a6a3c2;
-      --accent: #b15f2c;
-      --accent-from: #cf8047;
-      --accent-to: #97501f;
-      --holo: linear-gradient(125deg, #c6d8ff 0%, #f7b8e6 28%, #9ff5e8 58%, #ffe7a3 84%, #c6d8ff 100%);
-      --radius-pill: 9999px;
-      --radius-card: 2rem;
-      --radius-card-sm: 1.25rem;
-      --radius-control: 0.875rem;
-      --text-watermark: 13rem;
-      --container-shell: 88rem;
+      --bg: #100d1d;
+      --surface: rgba(23, 19, 41, 0.72);
+      --line: rgba(214, 179, 255, 0.24);
+      --text: #f5f7ff;
+      --muted: #c4bfe0;
+      --holo: linear-gradient(125deg, #c6d8ff 0%, #f7b8e6 30%, #9ff5e8 62%, #ffe7a3 100%);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
-    body {
-      background:
-        radial-gradient(circle at 20% 0%, rgba(159, 245, 232, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(247, 184, 230, 0.09), transparent 45%),
-        var(--background);
-      color: var(--foreground);
-      font-family: 'Onest', sans-serif;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--text); font-family: 'Onest', sans-serif; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; color: inherit; }
-    button { background: none; border: none; cursor: pointer; }
-    ul { list-style: none; }
-    img { display: block; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    :focus-visible { outline: 2px solid #9ff5e8; outline-offset: 2px; }
-
-    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
-    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
-    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
-    @media (max-width: 640px)  { html { font-size: 4.444444vw; } }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
     .holo-text {
       background: var(--holo);
@@ -60,325 +28,297 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: holoShift 9s ease infinite;
+      animation: holoFlow 7s ease infinite;
     }
-    @keyframes holoShift {
+    @keyframes holoFlow {
       0%, 100% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
     }
 
-    .shell { width: 100%; max-width: var(--container-shell); margin-inline: auto; padding-inline: 1.25rem; }
-    @media (min-width: 640px) { .shell { padding-inline: 2rem; } }
-    .icon { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; }
-
-    /* Loader */
-    .loader { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; background: #0a0a0a; color: #fff; border-radius: 0 0 2rem 2rem; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-    .loader.is-leaving { transform: translateY(-100%); }
-    .loader-brand { display: inline-flex; align-items: center; gap: 0.625rem; font-size: 1.5rem; font-weight: 600; }
-    .loader-progress { width: min(22rem, 72vw); display: flex; flex-direction: column; gap: 0.75rem; }
-    .loader-track { height: 1px; width: 100%; background: rgba(255,255,255,0.15); overflow: hidden; }
-    .loader-fill { height: 100%; width: 0%; background: var(--holo); transition: width 0.1s ease-out; }
-    .loader-meta { display: flex; justify-content: space-between; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255,255,255,0.48); }
-
-    /* Header */
-    .site-header { position: absolute; inset-inline: 0; top: 0; z-index: 50; }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem; }
-    @media (min-width: 640px) { .header-inner { padding: 2rem; } }
-    .brand-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 700; }
-    .header-actions { display: flex; align-items: center; gap: 0.625rem; }
-    .glass-chip { border: 1px solid var(--line); background: rgba(23, 19, 41, 0.65); backdrop-filter: blur(8px); border-radius: 0.875rem; }
-    .clock-chip { display: none; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.75rem; }
-    @media (min-width: 768px) { .clock-chip { display: flex; } }
-    .menu-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-
-    /* Hero + Animated Aura Background */
+    /* Hero + Live Multi-Layer Aura */
     .hero {
       position: relative;
-      isolation: isolate;
+      min-height: 100svh;
       overflow: hidden;
-      border-radius: 0 0 2rem 2rem;
-      background: #1b1333;
-      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem) 2.5rem;
+      background: #140f29;
     }
-    .hero-aura {
+
+    .aura-layer {
       position: absolute;
-      inset: -18%;
-      z-index: 0;
+      inset: -25%;
       pointer-events: none;
+      will-change: transform;
+      filter: blur(46px) saturate(135%);
+    }
+    .aura-1 {
       background:
-        radial-gradient(circle at 18% 24%, rgba(214, 179, 255, 0.92), transparent 46%),
-        radial-gradient(circle at 82% 28%, rgba(124, 92, 235, 0.78), transparent 50%),
-        radial-gradient(circle at 52% 68%, rgba(167, 129, 255, 0.85), transparent 52%),
-        radial-gradient(circle at 85% 84%, rgba(44, 24, 84, 0.92), transparent 48%),
-        linear-gradient(155deg, #2d1e5e 0%, #7d5df2 46%, #1c1238 100%);
-      filter: blur(42px) saturate(125%);
-      animation: auraDrift 14s ease-in-out infinite alternate;
-      transform-origin: center;
+        radial-gradient(circle at 20% 25%, rgba(214, 179, 255, 0.92), transparent 42%),
+        radial-gradient(circle at 80% 30%, rgba(124, 92, 235, 0.85), transparent 48%);
+      z-index: 1;
     }
-    @keyframes auraDrift {
-      0% { transform: translate3d(-2%, -2%, 0) scale(1.04) rotate(-1.5deg); }
-      50% { transform: translate3d(2.5%, 1.5%, 0) scale(1.1) rotate(1.5deg); }
-      100% { transform: translate3d(-1.5%, 3%, 0) scale(1.06) rotate(-0.8deg); }
+    .aura-2 {
+      background:
+        radial-gradient(circle at 65% 75%, rgba(159, 245, 232, 0.42), transparent 44%),
+        radial-gradient(circle at 28% 82%, rgba(247, 184, 230, 0.45), transparent 46%);
+      z-index: 2;
+      mix-blend-mode: screen;
     }
-    .liquid-wrap { position: absolute; inset: 0; z-index: 0; }
-    .liquid-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .hero-vignette {
+    #fxCanvas {
       position: absolute;
       inset: 0;
-      z-index: 1;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), transparent 60%),
-        linear-gradient(to bottom, rgba(16, 13, 29, 0.22), rgba(16, 13, 29, 0.65));
     }
-    .hero-grid { position: relative; z-index: 20; display: flex; flex-direction: column; gap: 2rem; padding: 7rem 0 3.5rem; }
-    @media (min-width: 1024px) {
-      .hero-grid { display: grid; min-height: 92lvh; grid-template-columns: repeat(12, 1fr); gap: 2.5rem; padding: 9rem 0 4.5rem; }
-      .hero-left { grid-column: span 7; }
-      .hero-right { grid-column: span 5; align-items: flex-end !important; }
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(16,13,29,0.22) 0%, rgba(16,13,29,0.58) 100%);
     }
-    .hero-left { display: flex; flex-direction: column; gap: 1.5rem; }
-    .hero-h1 { max-width: 18ch; font-size: 2.25rem; font-weight: 700; line-height: 1.04; text-shadow: 0 2px 18px rgba(10, 10, 10, 0.45); }
-    @media (min-width: 640px) { .hero-h1 { font-size: 3.5rem; } }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-    .pill-btn { display: inline-block; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .pill-btn:hover { transform: scale(1.04); }
-    .pill-inner { display: inline-flex; align-items: center; gap: 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 700; padding: 0.875rem 1.75rem; }
-    .pill-holo { background: var(--holo); color: #100d1d; }
-    .pill-outline { border: 1px solid var(--line); background: rgba(23,19,41,0.75); color: #fff; }
 
-    /* 390px Interactive Mockups */
-    .hero-right { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; width: 100%; }
-    .mockup-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .m-tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 9999px; padding: 0.45rem 0.9rem; font-size: 0.75rem; font-weight: 600; }
-    .m-tab.is-active { background: var(--holo); color: #100d1d; border-color: transparent; }
-    .phone-frame { width: 100%; max-width: 24.375rem; border-radius: 2rem; background: #0a0a0a; border: 0.45rem solid #2b2349; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
-    .m-panel { display: none; padding: 1.25rem; }
-    .m-panel.is-active { display: block; }
-    .theme-oud { background: #141024; }
-    .theme-coffee { background: #261614; color: #f3e4c8; }
-    .theme-sport { background: #0a46a8; color: #fff; }
-    .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 1rem; }
-    .m-prod { border-radius: 1rem; padding: 0.75rem; background: rgba(255,255,255,0.06); text-align: center; }
+    .topbar, .hero-main, .packages { position: relative; z-index: 10; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.04em; font-size: 1.05rem; }
+    .pill-link {
+      padding: 0.7rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: var(--holo);
+      color: #100d1d;
+    }
 
-    /* Packages & Footer */
-    .section-shell { padding: 4rem 0; }
-    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
-    .pkg-card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.5rem; }
-    .pkg-price { font-size: 2rem; font-weight: 700; margin: 0.5rem 0 1rem; }
-    .site-footer { border-radius: 2rem 2rem 0 0; background: #0a0a0a; border-top: 1px solid var(--line); padding: 3.5rem 0; text-align: center; }
+    .hero-main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.25rem;
+      align-items: center;
+      margin: auto 0;
+      padding: 3rem 0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #9ff5e8; box-shadow: 0 0 12px #9ff5e8; }
+    h1 { font-size: clamp(2.3rem, 5.2vw, 4.4rem); line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 1rem; }
+    .lead { color: var(--muted); max-width: 34rem; line-height: 1.65; margin-bottom: 1.5rem; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .ghost-btn {
+      padding: 0.72rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
 
-    /* Modal */
-    .modal-backdrop { position: fixed; inset: 0; z-index: 110; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(10,10,10,0.65); backdrop-filter: blur(12px); }
-    .modal-backdrop.is-open { display: flex; }
-    .modal-panel { position: relative; width: 100%; max-width: 32rem; border-radius: 2rem; background: var(--surface); border: 1px solid var(--line); padding: 1.75rem; }
-    .modal-form { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
-    .modal-input, .modal-textarea { width: 100%; border: 1px solid var(--line); background: #100d1d; border-radius: 0.875rem; padding: 0.75rem 1rem; font-size: 0.875rem; }
+    /* Interactive 390px Showcase */
+    .phone {
+      width: min(100%, 390px);
+      justify-self: center;
+      border-radius: 2rem;
+      padding: 1.15rem;
+      background: rgba(12, 10, 24, 0.84);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+    .tabs { display: flex; gap: 0.45rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .tab { padding: 0.42rem 0.8rem; border-radius: 999px; font-size: 0.76rem; border: 1px solid var(--line); color: var(--muted); }
+    .tab.active { background: var(--holo); color: #100d1d; border-color: transparent; font-weight: 700; }
+    .preview-box { border-radius: 1.35rem; padding: 1.15rem; background: linear-gradient(155deg, rgba(124,92,235,0.28), rgba(16,13,29,0.9)); border: 1px solid var(--line); }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: 0.9rem; }
+    .mini-card { border-radius: 1rem; padding: 0.8rem; background: rgba(255,255,255,0.05); }
+    .mini-card strong { display: block; margin-top: 0.35rem; color: #f7b8e6; }
+
+    /* Packages */
+    .packages {
+      padding: 4rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+      background: #0d0a18;
+      border-top: 1px solid var(--line);
+    }
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.15rem; margin-top: 1.5rem; }
+    .pkg {
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .pkg:hover { transform: translateY(-6px); border-color: #9ff5e8; }
+    .price { font-size: 2.1rem; font-weight: 700; margin: 0.6rem 0 1rem; }
   </style>
 </head>
 <body>
-  <div id="pageLoader" class="loader">
-    <div class="loader-brand"><span class="holo-text">PEARLBRUSH STUDIO</span></div>
-    <div class="loader-progress">
-      <div class="loader-track"><div id="loaderFill" class="loader-fill"></div></div>
-      <div class="loader-meta"><span>Loading</span><span id="loaderCount">000</span></div>
-    </div>
-  </div>
+  <section class="hero" id="hero">
+    <div class="aura-layer aura-1" id="aura1"></div>
+    <div class="aura-layer aura-2" id="aura2"></div>
+    <canvas id="fxCanvas"></canvas>
+    <div class="hero-shade"></div>
 
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a href="#home" class="brand-btn holo-text">PEARLBRUSH STUDIO</a>
-      <div class="header-actions">
-        <div class="glass-chip clock-chip"><span id="clockTime">9:41am</span> • <span id="clockDate">12 March, 2025</span></div>
-        <a href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief" class="glass-chip menu-btn">Email Brief</a>
-      </div>
-    </div>
-  </header>
+    <header class="topbar">
+      <div class="brand holo-text">PEARLBRUSH STUDIO</div>
+      <a class="pill-link" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Email Brief</a>
+    </header>
 
-  <main>
-    <section id="home" class="hero">
-      <div id="liquidWrap" class="liquid-wrap">
-        <div class="hero-aura" aria-hidden="true"></div>
-        <canvas id="liquidCanvas" aria-hidden="true"></canvas>
-      </div>
-      <div class="hero-vignette"></div>
-
-      <div class="shell hero-grid">
-        <div class="hero-left">
-          <h1 class="hero-h1">Holographic <span class="holo-text">storefronts</span> built to convert</h1>
-          <p style="color:rgba(245,247,255,0.82);max-width:34rem;">Shopify, Salla, and Zid engineering with 390px mobile-first precision.</p>
-          <div class="cta-row">
-            <a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief"><span class="pill-inner pill-holo">Email Brief</span></a>
-            <button type="button" id="openModalBtn" class="pill-btn"><span class="pill-inner pill-outline">Quick Request</span></button>
-          </div>
+    <div class="hero-main">
+      <div>
+        <div class="badge"><span class="dot"></span> Shopify • Salla • Zid • Live Aura</div>
+        <h1>Storefronts with <span class="holo-text">liquid motion</span> &amp; edge.</h1>
+        <p class="lead">High-converting 390px storefronts built for luxury fragrance, specialty coffee, and athletic drops.</p>
+        <div class="actions">
+          <a class="pill-link" href="mailto:pearlbrush4230@gmail.com?subject=PEARLBRUSH%20STUDIO%20Brief">Start Brief</a>
+          <a class="ghost-btn" href="#packages">View USD Packages</a>
         </div>
+      </div>
 
-        <div class="hero-right">
-          <div class="mockup-tabs" id="mockupTabs">
-            <button type="button" class="m-tab is-active" data-mockup="oud">Aura &amp; Oud</button>
-            <button type="button" class="m-tab" data-mockup="coffee">Roast Lab</button>
-            <button type="button" class="m-tab" data-mockup="sport">Star Court</button>
+      <div class="phone" id="phoneCard">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-brand="oud">Aura &amp; Oud</button>
+          <button class="tab" data-brand="coffee">Roast Lab</button>
+          <button class="tab" data-brand="sport">Star Court</button>
+        </div>
+        <div class="preview-box" id="previewBox">
+          <div style="display:flex;justify-content:space-between;font-weight:700;">
+            <span id="brandTitle">AURA &amp; OUD</span>
+            <span id="brandBag">Bag (2)</span>
           </div>
-
-          <div class="phone-frame">
-            <div id="m-oud" class="m-panel is-active theme-oud">
-              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>AURA &amp; OUD</span><span>Bag (2)</span></div>
-              <p style="margin-top:0.75rem;font-size:0.85rem;opacity:0.85;">Extracts &amp; Reserve Oud gifting flow.</p>
-              <div class="m-grid">
-                <div class="m-prod"><div>Royal Oud 100ml</div><strong style="color:#f7b8e6">$85</strong></div>
-                <div class="m-prod"><div>Velvet Musk</div><strong style="color:#f7b8e6">$64</strong></div>
-              </div>
-            </div>
-            <div id="m-coffee" class="m-panel theme-coffee">
-              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>ROAST LAB</span><span>Bag (1)</span></div>
-              <p style="margin-top:0.75rem;font-size:0.85rem;opacity:0.85;">Specialty coffee marks &amp; micro-lots.</p>
-              <div class="m-grid">
-                <div class="m-prod"><div>Ethiopia Lot</div><strong>$24</strong></div>
-                <div class="m-prod"><div>Drip Pouches</div><strong>$19</strong></div>
-              </div>
-            </div>
-            <div id="m-sport" class="m-panel theme-sport">
-              <div style="display:flex;justify-content:space-between;font-weight:700;"><span>STAR COURT</span><span>Bag (3)</span></div>
-              <p style="margin-top:0.75rem;font-size:0.85rem;opacity:0.85;">Athletic star crests &amp; mobile drops.</p>
-              <div class="m-grid">
-                <div class="m-prod"><div>Court Star Tee</div><strong>$38</strong></div>
-                <div class="m-prod"><div>Training Ball</div><strong>$46</strong></div>
-              </div>
-            </div>
+          <p id="brandSub" style="color:var(--muted);font-size:0.84rem;margin-top:0.35rem;">Extracts &amp; reserve gifting flow.</p>
+          <div class="preview-grid">
+            <div class="mini-card"><span id="p1Name">Royal Oud 100ml</span><strong id="p1Price">$85</strong></div>
+            <div class="mini-card"><span id="p2Name">Velvet Musk</span><strong id="p2Price">$64</strong></div>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="shell section-shell">
-      <h2 style="font-size:2rem;font-weight:700;">USD <span class="holo-text">Packages</span></h2>
-      <div class="pkg-grid">
-        <div class="pkg-card"><h3>Full Store Launch</h3><div class="pkg-price holo-text">$249</div><a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)"><span class="pill-inner pill-holo">Email Brief</span></a></div>
-        <div class="pkg-card"><h3>Store Redesign</h3><div class="pkg-price holo-text">$129</div><a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)"><span class="pill-inner pill-outline">Email Brief</span></a></div>
-        <div class="pkg-card"><h3>Monthly Retainer</h3><div class="pkg-price holo-text">$49/mo</div><a class="pill-btn" href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Retainer%20(%2449%2Fmo)"><span class="pill-inner pill-outline">Email Brief</span></a></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="holo-text" style="font-weight:700;">PEARLBRUSH STUDIO</div>
-      <p style="color:var(--muted);margin-top:0.5rem;">pearlbrush4230@gmail.com • © 2026</p>
     </div>
-  </footer>
+  </section>
 
-  <div id="requestModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h2 style="font-size:1.25rem;font-weight:700;">Start a project</h2>
-        <button type="button" id="closeModalBtn">✕</button>
+  <section class="packages" id="packages">
+    <h2 style="font-size:clamp(1.6rem,3vw,2.5rem);">Clear <span class="holo-text">USD Packages</span></h2>
+    <div class="pkg-grid">
+      <div class="pkg">
+        <div>Full Store Launch</div>
+        <div class="price holo-text">$249</div>
+        <a class="pill-link" href="mailto:pearlbrush4230@gmail.com?subject=Full%20Store%20Launch%20(%24249)">Select $249</a>
       </div>
-      <form id="briefForm" class="modal-form">
-        <input type="text" required placeholder="Your name" class="modal-input" />
-        <input type="email" required placeholder="you@company.com" class="modal-input" />
-        <textarea rows="3" required placeholder="Store platform, niche, and budget" class="modal-textarea"></textarea>
-        <button type="submit" class="pill-btn"><span class="pill-inner pill-holo">Send request</span></button>
-      </form>
+      <div class="pkg">
+        <div>Store Redesign</div>
+        <div class="price holo-text">$129</div>
+        <a class="ghost-btn" href="mailto:pearlbrush4230@gmail.com?subject=Store%20Redesign%20(%24129)">Select $129</a>
+      </div>
+      <div class="pkg">
+        <div>Monthly Retainer</div>
+        <div class="price holo-text">$49/mo</div>
+        <a class="ghost-btn" href="mailto:pearlbrush4230@gmail.com?subject=Monthly%20Retainer%20(%2449%2Fmo)">Select $49/mo</a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <script type="importmap">
-  { "imports": { "lenis": "https://unpkg.com/lenis@1.3.23/dist/lenis.mjs" } }
-  </script>
-  <script type="module">
-    import Lenis from 'lenis';
-    const lenis = new Lenis({ smoothWheel: true });
-    function raf(t) { lenis.raf(t); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
+  <script>
+    const DATA = {
+      oud:    { title: 'AURA & OUD', bag: 'Bag (2)', sub: 'Extracts & reserve gifting flow.', p1: ['Royal Oud 100ml', '$85'], p2: ['Velvet Musk', '$64'], bg: 'linear-gradient(155deg, rgba(124,92,235,0.34), rgba(16,13,29,0.92))' },
+      coffee: { title: 'ROAST LAB',  bag: 'Bag (1)', sub: 'Specialty coffee marks & micro-lots.', p1: ['Ethiopia Lot', '$24'], p2: ['Drip Pouches', '$19'], bg: 'linear-gradient(155deg, rgba(145,86,58,0.42), rgba(28,16,14,0.94))' },
+      sport:  { title: 'STAR COURT', bag: 'Bag (3)', sub: 'Athletic crests & fast mobile drops.', p1: ['Court Star Tee', '$38'], p2: ['Training Ball', '$46'], bg: 'linear-gradient(155deg, rgba(24,108,235,0.45), rgba(10,18,46,0.94))' }
+    };
 
-    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    function updateClock() {
-      const now = new Date(), h24 = now.getHours(), h12 = h24 % 12 || 12;
-      document.getElementById('clockTime').textContent = `${h12}:${String(now.getMinutes()).padStart(2,'0')}${h24>=12?'pm':'am'}`;
-      document.getElementById('clockDate').textContent = `${now.getDate()} ${MONTHS[now.getMonth()]}, ${now.getFullYear()}`;
-    }
-    updateClock(); setInterval(updateClock, 1000);
-
-    document.querySelectorAll('#mockupTabs .m-tab').forEach(btn => {
+    document.querySelectorAll('#tabs .tab').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('#mockupTabs .m-tab').forEach(b => b.classList.remove('is-active'));
-        document.querySelectorAll('.m-panel').forEach(p => p.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        document.getElementById('m-' + btn.dataset.mockup).classList.add('is-active');
+        document.querySelectorAll('#tabs .tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const d = DATA[btn.dataset.brand];
+        brandTitle.textContent = d.title;
+        brandBag.textContent = d.bag;
+        brandSub.textContent = d.sub;
+        p1Name.textContent = d.p1[0]; p1Price.textContent = d.p1[1];
+        p2Name.textContent = d.p2[0]; p2Price.textContent = d.p2[1];
+        previewBox.style.background = d.bg;
       });
     });
 
-    (function initLiquidReveal() {
-      const wrap = document.getElementById('liquidWrap'), canvas = document.getElementById('liquidCanvas'), ctx = canvas.getContext('2d');
-      const brushCanvas = document.createElement('canvas'), brushCtx = brushCanvas.getContext('2d');
-      const brushRadius = 143, decay = 0.016;
-      let dpr = 1, radius = brushRadius, diameter = 1, idle = 999, last = null;
-      const points = [];
-      function measure() {
-        const r = wrap.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.round(r.width * dpr));
-        canvas.height = Math.max(1, Math.round(r.height * dpr));
-        radius = brushRadius * dpr; diameter = Math.ceil(radius * 2);
-        brushCanvas.width = diameter; brushCanvas.height = diameter;
-      }
-      new ResizeObserver(measure).observe(wrap); measure();
-      window.addEventListener('pointermove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
-        if (x < -radius || y < -radius || x > canvas.width + radius || y > canvas.height + radius) { last = null; return; }
-        if (last) {
-          const dist = Math.hypot(x - last.x, y - last.y);
-          const n = Math.min(Math.ceil(dist / Math.max(radius * 0.3, 1)), 60);
-          for (let i = 1; i <= n; i++) points.push({ x: last.x + (x - last.x) * (i / n), y: last.y + (y - last.y) * (i / n) });
-        } else points.push({ x, y });
-        last = { x, y };
-      }, { passive: true });
-      function stamp(x, y) {
-        const c = radius;
-        brushCtx.clearRect(0, 0, diameter, diameter);
-        const g = brushCtx.createRadialGradient(c, c, 0, c, c, radius);
-        g.addColorStop(0, 'rgba(235, 214, 255, 0.42)');
-        g.addColorStop(0.55, 'rgba(159, 245, 232, 0.14)');
-        g.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        brushCtx.fillStyle = g; brushCtx.fillRect(0, 0, diameter, diameter);
-        ctx.globalCompositeOperation = 'source-over'; ctx.drawImage(brushCanvas, x - c, y - c);
-      }
-      function tick() {
-        const drawing = points.length > 0;
-        if (drawing) idle = 0; else idle++;
-        if (idle <= 120) {
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.fillStyle = `rgba(0,0,0,${drawing ? decay : Math.min(decay + idle * 0.004, 0.5)})`;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          while (points.length) { const pt = points.shift(); stamp(pt.x, pt.y); }
-          if (idle === 120) ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
+    const aura1 = document.getElementById('aura1');
+    const aura2 = document.getElementById('aura2');
+    const phoneCard = document.getElementById('phoneCard');
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let pointer = { x: 0.5, y: 0.45, active: false };
 
-    const modal = document.getElementById('requestModal');
-    document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.add('is-open'));
-    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('is-open'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('is-open'); });
-    document.getElementById('briefForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      modal.classList.remove('is-open');
-    });
-
-    const loader = document.getElementById('pageLoader'), fill = document.getElementById('loaderFill'), count = document.getElementById('loaderCount');
-    const t0 = performance.now(), FILL_MS = 1300;
-    const ease = (t) => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
-    function step(now) {
-      const raw = Math.min(1, (now - t0) / FILL_MS);
-      const pct = Math.round(ease(raw) * 100);
-      fill.style.width = pct + '%'; count.textContent = String(pct).padStart(3,'0');
-      if (raw < 1) requestAnimationFrame(step);
-      else { loader.classList.add('is-leaving'); setTimeout(() => loader.remove(), 700); }
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = canvas.offsetWidth * dpr;
+      canvas.height = canvas.offsetHeight * dpr;
     }
-    requestAnimationFrame(step);
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX / Math.max(1, window.innerWidth);
+      pointer.y = e.clientY / Math.max(1, window.innerHeight);
+      pointer.active = true;
+      const rx = (0.5 - pointer.y) * 8;
+      const ry = (pointer.x - 0.5) * 10;
+      phoneCard.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    }, { passive: true });
+
+    const particles = Array.from({ length: 22 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 2 + (i % 4),
+      s: 0.00035 + (i % 5) * 0.00012,
+      phase: i * 0.9
+    }));
+
+    function frame(t) {
+      const sec = t * 0.001;
+      const mx = pointer.active ? (pointer.x - 0.5) * 9 : 0;
+      const my = pointer.active ? (pointer.y - 0.5) * 7 : 0;
+
+      aura1.style.transform = `translate3d(${Math.sin(sec * 0.6) * 6 + mx}%, ${Math.cos(sec * 0.45) * 5 + my}%, 0) scale(${1.08 + Math.sin(sec * 0.5) * 0.06}) rotate(${Math.sin(sec * 0.35) * 4}deg)`;
+      aura2.style.transform = `translate3d(${Math.cos(sec * 0.5) * -7 - mx * 0.6}%, ${Math.sin(sec * 0.65) * 6 - my * 0.5}%, 0) scale(${1.12 - Math.cos(sec * 0.4) * 0.07})`;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const px = pointer.x * canvas.width;
+      const py = pointer.y * canvas.height;
+      const glow = ctx.createRadialGradient(px, py, 0, px, py, Math.max(canvas.width, canvas.height) * 0.24);
+      glow.addColorStop(0, 'rgba(159, 245, 232, 0.24)');
+      glow.addColorStop(0.5, 'rgba(247, 184, 230, 0.12)');
+      glow.addColorStop(1, 'rgba(16, 13, 29, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of particles) {
+        const x = ((p.x + sec * p.s * 28) % 1) * canvas.width;
+        const y = (p.y + Math.sin(sec + p.phase) * 0.04) * canvas.height;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r * (window.devicePixelRatio || 1), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(245, 247, 255, 0.32)';
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   </script>
 </body>
 </html>
