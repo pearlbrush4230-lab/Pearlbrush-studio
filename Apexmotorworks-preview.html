@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX MOTORWORKS | U.S. Car Dealership</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asphalt: '#0E1116',
+                        panel: '#161B22',
+                        steel: '#262E3A',
+                        fog: '#E6EAF0',
+                        signal: '#E11D48',
+                        amberSpec: '#F59E0B'
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #0E1116;
+            color: #E6EAF0;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="antialiased selection:bg-signal selection:text-white">
+
+    <!-- ==================== TOP BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-asphalt/95 backdrop-blur border-b border-steel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-signal text-white flex items-center justify-center font-display font-bold text-lg">
+                    A
+                </div>
+                <div class="leading-none">
+                    <span class="font-display font-bold text-xl tracking-tight text-white block">APEX</span>
+                    <span class="text-[10px] tracking-[0.22em] text-fog/60 uppercase">Motorworks</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-fog/80">
+                <a href="#inventory" class="hover:text-white transition-colors">Inventory</a>
+                <a href="#finance" class="hover:text-white transition-colors">Financing</a>
+                <a href="#showrooms" class="hover:text-white transition-colors">Showrooms</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="openBrief()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    WhatsApp Brief
+                </button>
+                <button onclick="toggleGarage(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-panel border border-steel hover:border-signal text-white font-semibold text-xs transition-colors">
+                    <i data-lucide="bookmark" class="w-4 h-4 text-signal"></i>
+                    Saved (<span id="saved-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO + QUICK SEARCH ==================== -->
+    <section id="top" class="relative border-b border-steel overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-panel border border-steel text-xs font-semibold text-amberSpec">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    172-Point Certified Inspection • Transparent Pricing
+                </div>
+
+                <h1 class="font-display font-bold text-4xl sm:text-6xl leading-[1.04] tracking-tight text-white">
+                    Precision inventory.<br>
+                    Zero-pressure <span class="text-signal">buying</span>.
+                </h1>
+
+                <p class="text-fog/75 text-base sm:text-lg max-w-xl leading-relaxed">
+                    Browse inspected sedans, SUVs, and EVs across our U.S. lots—complete with estimated monthly payments, trade-in credits, and instant WhatsApp briefs.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#inventory" class="px-6 py-3.5 rounded-lg bg-signal hover:bg-rose-500 text-white font-semibold text-sm transition-colors">
+                        View Inventory
+                    </a>
+                    <button onclick="openBrief('Schedule a test drive')" class="px-6 py-3.5 rounded-lg bg-panel border border-steel hover:border-white text-white font-semibold text-sm transition-colors flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                        Book via WhatsApp Brief
+                    </button>
+                </div>
+
+                <!-- Quick Filter Strip -->
+                <div class="bg-panel border border-steel rounded-xl p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="filter-body" onchange="renderCars()" class="bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-xs font-semibold text-white focus:border-signal focus:outline-none">
+                        <option value="all">All Body Styles</option>
+                        <option value="SUV">SUVs</option>
+                        <option value="EV">Electric (EV)</option>
+                        <option value="Sedan">Sedans</option>
+                    </select>
+                    <select id="filter-budget" onchange="renderCars()" class="bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-xs font-semibold text-white focus:border-signal focus:outline-none">
+                        <option value="all">Any Price</option>
+                        <option value="45000">Under $45,000</option>
+                        <option value="65000">Under $65,000</option>
+                    </select>
+                    <button onclick="resetFilters()" class="bg-steel hover:bg-signal text-white rounded-lg px-3 py-2.5 text-xs font-semibold transition-colors">
+                        Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6">
+                <div class="relative rounded-2xl overflow-hidden border border-steel bg-panel">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"
+                         alt="Featured performance coupe on showroom tarmac"
+                         class="w-full h-[360px] sm:h-[460px] object-cover">
+                    <div class="p-5 bg-panel/95 border-t border-steel flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs uppercase tracking-widest text-fog/60">Featured Arrival</p>
+                            <p class="font-display font-bold text-xl text-white">2025 Porsche 911 Carrera</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-display font-bold text-xl text-signal">$124,800</p>
+                            <p class="text-xs text-fog/65">Est. $1,890/mo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INVENTORY GRID ==================== -->
+    <section id="inventory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-signal">Live Lot</p>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Available Vehicles</h2>
+            </div>
+            <p id="inventory-count" class="text-sm text-fog/65"></p>
+        </div>
+
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== FINANCING & TRADE-IN ==================== -->
+    <section id="finance" class="bg-panel border-y border-steel py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-asphalt border border-steel rounded-xl p-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberSpec">01 / Finance</span>
+                <h3 class="font-display font-bold text-xl text-white mt-2">APR &amp; Lease Match</h3>
+                <p class="text-sm text-fog/70 mt-2">Side-by-side cash, credit union, and 36-month lease quotes with zero hidden dealer add-ons.</p>
+            </div>
+            <div class="bg-asphalt border border-steel rounded-xl p-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberSpec">02 / Trade-In</span>
+                <h3 class="font-display font-bold text-xl text-white mt-2">Same-Day Appraisal</h3>
+                <p class="text-sm text-fog/70 mt-2">Share your VIN and mileage in a WhatsApp brief for a written equity credit toward your next vehicle.</p>
+            </div>
+            <div class="bg-asphalt border border-steel rounded-xl p-6">
+                <span class="text-xs font-bold uppercase tracking-widest text-amberSpec">03 / Delivery</span>
+                <h3 class="font-display font-bold text-xl text-white mt-2">Enclosed Nationwide</h3>
+                <p class="text-sm text-fog/70 mt-2">Direct showroom pickup or insured enclosed carrier delivery to all 48 contiguous states.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SHOWROOMS ==================== -->
+    <section id="showrooms" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <h2 class="font-display font-bold text-3xl text-white mb-6">U.S. Showrooms</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+            <div class="bg-panel border border-steel rounded-xl p-5">
+                <p class="font-display font-bold text-lg text-white">Scottsdale, AZ</p>
+                <p class="text-fog/70 mt-1">7420 E Camelback Rd, Scottsdale, AZ 85251</p>
+                <p class="text-xs text-emerald-400 font-semibold mt-3">Mon–Sat 9am–7pm</p>
+            </div>
+            <div class="bg-panel border border-steel rounded-xl p-5">
+                <p class="font-display font-bold text-lg text-white">Charlotte, NC</p>
+                <p class="text-fog/70 mt-1">2910 South Blvd, Charlotte, NC 28209</p>
+                <p class="text-xs text-emerald-400 font-semibold mt-3">Mon–Sat 9am–7pm</p>
+            </div>
+            <div class="bg-panel border border-steel rounded-xl p-5">
+                <p class="font-display font-bold text-lg text-white">Denver, CO</p>
+                <p class="text-fog/70 mt-1">1840 S Broadway, Denver, CO 80210</p>
+                <p class="text-xs text-emerald-400 font-semibold mt-3">Mon–Sun 10am–6pm</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-steel bg-panel py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-fog/65">
+            <span class="font-display font-bold text-base text-white">APEX MOTORWORKS</span>
+            <span>sales@apexmotorworks.example • (800) 555-0192</span>
+            <button onclick="openBrief()" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-500 transition-colors">
+                Send WhatsApp Brief
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP BRIEF MODAL ==================== -->
+    <div id="brief-backdrop" onclick="closeBrief()" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden"></div>
+    <div id="brief-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-panel border border-steel rounded-2xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 bg-asphalt border-b border-steel flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
+                    <h3 class="font-display font-bold text-lg text-white">WhatsApp Brief</h3>
+                </div>
+                <button onclick="closeBrief()" class="text-fog/60 hover:text-white" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitBrief(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-fog/75 mb-1">Showroom</label>
+                        <select id="brief-store" class="w-full bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-sm text-white">
+                            <option>Scottsdale, AZ</option>
+                            <option>Charlotte, NC</option>
+                            <option>Denver, CO</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-fog/75 mb-1">Intent</label>
+                        <select id="brief-intent" class="w-full bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-sm text-white">
+                            <option>Test Drive</option>
+                            <option>Finance Quote</option>
+                            <option>Trade-In Appraisal</option>
+                            <option>Hold / Deposit</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-fog/75 mb-1">Your Name</label>
+                        <input id="brief-name" type="text" required placeholder="Alex Rivera" class="w-full bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-fog/75 mb-1">Trade-In VIN / Year (Optional)</label>
+                        <input id="brief-trade" type="text" placeholder="2021 Civic, 34k mi" class="w-full bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-sm text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-fog/75 mb-1">Brief Notes</label>
+                    <textarea id="brief-notes" rows="3" required placeholder="Preferred appointment window, down payment, questions..." class="w-full bg-asphalt border border-steel rounded-lg px-3 py-2.5 text-sm text-white"></textarea>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <button type="button" onclick="attachSavedToBrief()" class="text-xs font-semibold text-signal hover:underline">
+                        + Attach Saved Vehicles
+                    </button>
+                    <button type="submit" class="px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+                        Open in WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== SAVED GARAGE DRAWER ==================== -->
+    <div id="garage-backdrop" onclick="toggleGarage(false)" class="fixed inset-0 bg-black/65 z-50 hidden"></div>
+    <aside id="garage-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-panel border-l border-steel z-50 translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-steel flex items-center justify-between">
+            <h3 class="font-display font-bold text-xl text-white">Saved Garage</h3>
+            <button onclick="toggleGarage(false)" class="text-fog/70 hover:text-white" aria-label="Close"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="garage-list" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm"></div>
+        <div class="p-5 border-t border-steel space-y-2.5">
+            <button onclick="toggleGarage(false); openBrief(); attachSavedToBrief();" class="w-full py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors">
+                Brief Saved Vehicles on WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 bg-white text-asphalt px-4 py-2.5 rounded-lg text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity"></div>
+
+    <script>
+        lucide.createIcons();
+        const WA_NUMBER = '18005550192';
+
+        const vehicles = [
+            { id: 'v1', name: '2025 Rivian R1S Adventure', body: 'EV', price: 78900, monthly: 1185, miles: '1,240 mi', spec: 'AWD • Dual-Motor', img: 'https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=80' },
+            { id: 'v2', name: '2024 BMW X5 xDrive40i', body: 'SUV', price: 62400, monthly: 940, miles: '9,800 mi', spec: 'AWD • M Sport', img: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80' },
+            { id: 'v3', name: '2025 Genesis G70 3.3T', body: 'Sedan', price: 43800, monthly: 665, miles: '410 mi', spec: 'RWD • Sport Prestige', img: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=80' },
+            { id: 'v4', name: '2024 Porsche Macan T', body: 'SUV', price: 64200, monthly: 970, miles: '6,150 mi', spec: 'AWD • Chrono Pkg', img: 'https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=900&q=80' },
+            { id: 'v5', name: '2025 Lucid Air Touring', body: 'EV', price: 74900, monthly: 1120, miles: '620 mi', spec: 'AWD • 406 mi Range', img: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80' },
+            { id: 'v6', name: '2024 Audi A4 45 S line', body: 'Sedan', price: 39900, monthly: 605, miles: '11,400 mi', spec: 'Quattro • Virtual Cockpit', img: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=80' }
+        ];
+
+        let saved = [];
+
+        function resetFilters() {
+            document.getElementById('filter-body').value = 'all';
+            document.getElementById('filter-budget').value = 'all';
+            renderCars();
+        }
+
+        function renderCars() {
+            const body = document.getElementById('filter-body').value;
+            const budget = document.getElementById('filter-budget').value;
+            const list = vehicles.filter(v => {
+                if (body !== 'all' && v.body !== body) return false;
+                if (budget !== 'all' && v.price > Number(budget)) return false;
+                return true;
+            });
+
+            document.getElementById('inventory-count').textContent = `${list.length} vehicles shown`;
+            document.getElementById('cars-grid').innerHTML = list.map(v => {
+                const isSaved = saved.some(s => s.id === v.id);
+                return `
+                    <article class="bg-panel border border-steel rounded-2xl overflow-hidden flex flex-col">
+                        <img src="${v.img}" alt="${v.name}" class="w-full h-48 object-cover">
+                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <div class="flex items-center justify-between text-xs text-fog/60 mb-1">
+                                    <span>${v.body} • ${v.miles}</span>
+                                    <span>${v.spec}</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white">${v.name}</h3>
+                                <div class="mt-2 flex items-baseline gap-2">
+                                    <span class="font-display font-bold text-2xl text-signal">$${v.price.toLocaleString()}</span>
+                                    <span class="text-xs text-fog/65">Est. $${v.monthly}/mo</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openBrief('Interested in ${v.name} ($${v.price.toLocaleString()})')" class="flex-1 py-2.5 rounded-lg bg-signal hover:bg-rose-500 text-white font-semibold text-xs transition-colors">
+                                    WhatsApp Brief
+                                </button>
+                                <button onclick="toggleSave('${v.id}')" class="px-3.5 py-2.5 rounded-lg border ${isSaved ? 'border-amberSpec text-amberSpec bg-amberSpec/10' : 'border-steel text-fog hover:border-white'} text-xs font-semibold transition-colors">
+                                    ${isSaved ? 'Saved' : 'Save'}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleSave(id) {
+            const idx = saved.findIndex(s => s.id === id);
+            const car = vehicles.find(v => v.id === id);
+            if (idx >= 0) {
+                saved.splice(idx, 1);
+                toast(`Removed ${car.name}`);
+            } else {
+                saved.push(car);
+                toast(`Saved ${car.name}`);
+            }
+            renderGarage();
+            renderCars();
+        }
+
+        function renderGarage() {
+            document.getElementById('saved-count').textContent = saved.length;
+            const box = document.getElementById('garage-list');
+            if (!saved.length) {
+                box.innerHTML = '<p class="text-fog/55 py-10 text-center">No vehicles saved yet.</p>';
+                return;
+            }
+            box.innerHTML = saved.map((v, i) => `
+                <div class="p-3 rounded-xl bg-asphalt border border-steel flex items-center justify-between gap-3">
+                    <div>
+                        <p class="font-semibold text-white">${v.name}</p>
+                        <p class="text-xs text-fog/65">$${v.price.toLocaleString()} • Est. $${v.monthly}/mo</p>
+                    </div>
+                    <button onclick="saved.splice(${i},1);renderGarage();renderCars();" class="text-xs font-semibold text-signal">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleGarage(open) {
+            document.getElementById('garage-backdrop').classList.toggle('hidden', !open);
+            document.getElementById('garage-drawer').classList.toggle('translate-x-full', !open);
+        }
+
+        function openBrief(prefill = '') {
+            if (prefill) document.getElementById('brief-notes').value = prefill;
+            document.getElementById('brief-backdrop').classList.remove('hidden');
+            const m = document.getElementById('brief-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeBrief() {
+            document.getElementById('brief-backdrop').classList.add('hidden');
+            const m = document.getElementById('brief-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function attachSavedToBrief() {
+            if (!saved.length) return toast('No saved vehicles to attach.');
+            const lines = saved.map(v => `- ${v.name} ($${v.price.toLocaleString()})`).join('\n');
+            const el = document.getElementById('brief-notes');
+            el.value = (el.value ? el.value + '\n' : '') + 'Saved vehicles:\n' + lines;
+        }
+
+        function submitBrief(e) {
+            e.preventDefault();
+            const store = document.getElementById('brief-store').value;
+            const intent = document.getElementById('brief-intent').value;
+            const name = document.getElementById('brief-name').value.trim();
+            const trade = document.getElementById('brief-trade').value.trim() || 'None';
+            const notes = document.getElementById('brief-notes').value.trim();
+
+            const msg = [
+                'APEX MOTORWORKS — WhatsApp Brief',
+                `Showroom: ${store}`,
+                `Intent: ${intent}`,
+                `Buyer: ${name}`,
+                `Trade-In: ${trade}`,
+                `Notes: ${notes}`
+            ].join('\n');
+
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            closeBrief();
+        }
+
+        let toastTimer;
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2200);
+        }
+
+        renderCars();
+        renderGarage();
+    </script>
+</body>
+</html>
