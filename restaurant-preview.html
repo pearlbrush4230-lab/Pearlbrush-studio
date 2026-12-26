@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ISHRAQ | Fresh Healthy Kitchen</title>
+    <title>ISHRAQ | Fresh Healthy Food</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <!-- Google Fonts: Cairo & Tajawal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -25,8 +25,8 @@
                         inkSoft: '#3D1A22',     // Soft dark text
                     },
                     fontFamily: {
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
                     }
                 }
             }
@@ -40,14 +40,17 @@
         body {
             background-color: #FFF0F5;
             color: #2B1117;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
             overflow-x: hidden;
         }
         h1, h2, h3, h4, .font-display {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Cairo', sans-serif;
         }
 
         /* Sunset Blush Gradients */
+        .bg-sunset-hero {
+            background: linear-gradient(135deg, #FF4500 0%, #FFB6C1 55%, #FFF0F5 100%);
+        }
         .bg-sunset-soft {
             background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 50%, #FFF0F5 100%);
         }
@@ -68,7 +71,7 @@
             color: transparent;
         }
 
-        /* Marquee Animations (LTR) */
+        /* Marquee Animations */
         @keyframes marquee-scroll {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -125,8 +128,8 @@
                     <i data-lucide="sun" class="w-6 h-6 text-white"></i>
                 </div>
                 <div class="flex flex-col leading-none">
-                    <span class="font-display font-black text-xl tracking-wide text-ink">ISHRAQ</span>
-                    <span class="text-[10px] tracking-[0.2em] text-carrot font-bold uppercase">FRESH KITCHEN</span>
+                    <span class="font-cairo font-black text-xl tracking-wide text-ink">ISHRAQ</span>
+                    <span class="text-[10px] tracking-[0.2em] text-carrot font-bold uppercase">ISHRAQ</span>
                 </div>
             </a>
 
@@ -135,16 +138,16 @@
                 <a href="#hero" class="nav-pill px-6 py-2 rounded-full text-sm font-bold bg-carrot text-white transition-all shadow">Home</a>
                 <a href="#menu" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Menu</a>
                 <a href="#popular" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Popular</a>
-                <a href="#branches" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Locations</a>
+                <a href="#branches" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Branches</a>
             </nav>
 
-            <!-- Actions: WhatsApp Brief, Account & Cart -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <button onclick="toggleWhatsAppBrief(true)" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-blossom hover:border-emerald-500 text-ink hover:text-emerald-700 font-display font-bold text-xs transition-all shadow-sm" aria-label="WhatsApp Brief">
-                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+            <!-- User Profile & Cart Icons -->
+            <div class="flex items-center gap-3">
+                <button onclick="openWhatsAppBrief()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-blossom hover:border-carrot text-ink hover:text-carrot transition-colors shadow-sm text-xs font-cairo font-bold" aria-label="WhatsApp Brief">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-carrot"></i>
                     WhatsApp Brief
                 </button>
-                <button onclick="showToast('Welcome back to your ISHRAQ Rewards account!')" class="w-10 h-10 rounded-full bg-white border border-blossom hover:border-carrot flex items-center justify-center text-ink hover:text-carrot transition-colors shadow-sm" aria-label="User account">
+                <button onclick="showToast('Welcome to your ISHRAQ healthy account!')" class="w-10 h-10 rounded-full bg-white border border-blossom hover:border-carrot flex items-center justify-center text-ink hover:text-carrot transition-colors shadow-sm" aria-label="User account">
                     <i data-lucide="user" class="w-5 h-5"></i>
                 </button>
                 <button onclick="toggleCart(true)" class="relative w-11 h-11 rounded-full bg-carrot hover:bg-ink flex items-center justify-center text-white shadow-lg shadow-carrot/30 transition-all hover:scale-105" aria-label="Shopping bag">
@@ -168,45 +171,41 @@
                 <div class="lg:col-span-6 space-y-6 z-10">
                     <p class="text-carrot font-bold tracking-wider text-sm sm:text-base flex items-center gap-2">
                         <span class="w-6 h-[2.5px] bg-carrot inline-block rounded-full"></span>
-                        Clean energy, daily radiance.
+                        Natural energy, daily radiance.
                     </p>
 
-                    <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-tight text-ink">
-                        Your healthy meal, <span class="text-carrot">brightened</span>
+                    <h1 class="font-cairo font-black text-5xl sm:text-6xl lg:text-7xl leading-tight text-ink">
+                        Your healthy meal <span class="text-carrot">with a new</span> glow
                     </h1>
 
                     <div class="pt-2 space-y-3 border-l-4 border-carrot pl-5">
-                        <h2 id="hero-title" class="font-display font-bold text-2xl sm:text-3xl text-ink transition-all duration-300">
+                        <h2 id="hero-title" class="font-cairo font-bold text-2xl sm:text-3xl text-ink transition-all duration-300">
                             Quinoa &amp; Avocado Bowl
                         </h2>
                         <p id="hero-desc" class="text-inkSoft/85 text-base leading-relaxed max-w-md transition-all duration-300">
-                            Organic tricolor quinoa, ripe Hass avocado, seasonal farm greens, and cold-pressed lemon-herb vinaigrette.
+                            A rich blend of organic quinoa, fresh avocado, seasonal vegetables, and natural lemon-herb dressing.
                         </p>
                         <div class="flex items-center gap-4 text-xs font-bold text-inkSoft pt-1">
-                            <span id="hero-cal" class="px-3 py-1 rounded-full bg-white border border-blossom text-carrot">380 kcal</span>
-                            <span id="hero-rating" class="px-3 py-1 rounded-full bg-white border border-blossom text-ink">4.9 rating</span>
+                            <span id="hero-cal" class="px-3 py-1 rounded-full bg-white border border-blossom text-carrot">🔥 380 calories</span>
+                            <span id="hero-rating" class="px-3 py-1 rounded-full bg-white border border-blossom text-ink">★ 4.9 rating</span>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
+                    <div class="flex flex-wrap items-center gap-6 pt-2">
                         <div>
                             <span class="block text-xs text-inkSoft/70 font-bold mb-0.5">Price</span>
-                            <span id="hero-price" class="font-display font-black text-3xl text-carrot">$14.50</span>
+                            <span id="hero-price" class="font-cairo font-black text-3xl text-carrot">42 SAR</span>
                         </div>
-                        <button onclick="addHeroDishToCart()" class="px-8 py-3.5 rounded-full bg-ink text-white font-display font-extrabold text-sm sm:text-base hover:bg-carrot transition-all shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+                        <button onclick="addHeroDishToCart()" class="px-9 py-3.5 rounded-full bg-ink text-white font-cairo font-extrabold text-sm sm:text-base hover:bg-carrot transition-all shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
                             <i data-lucide="plus-circle" class="w-5 h-5"></i>
                             Add to Bag
-                        </button>
-                        <button onclick="toggleWhatsAppBrief(true)" class="px-5 py-3.5 rounded-full bg-white border border-blossom hover:border-emerald-500 text-ink font-display font-bold text-sm transition-all flex items-center gap-2 shadow-sm">
-                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
-                            Catering Brief
                         </button>
                     </div>
 
                     <!-- Rounded Sunset Selector Bar with 3 circular thumbnails -->
                     <div class="pt-6">
                         <div class="inline-flex items-center gap-4 bg-gradient-to-r from-carrot to-[#FF7043] rounded-full p-2.5 pl-5 pr-6 shadow-2xl shadow-carrot/25">
-                            <span class="text-xs font-bold text-white hidden sm:inline">Pick your bowl:</span>
+                            <span class="text-xs font-bold text-white hidden sm:inline">Pick your dish:</span>
                             <div class="flex items-center gap-3" id="hero-thumbnails">
                                 <!-- Generated by JS -->
                             </div>
@@ -218,10 +217,10 @@
                 <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
                     <div class="relative w-full max-w-[440px] h-[500px] sm:h-[580px] rounded-[3rem] bg-gradient-to-b from-carrot via-[#FF6F61] to-blossom shadow-2xl shadow-carrot/25 flex items-center justify-end overflow-visible">
                         
-                        <!-- Massive Vertical Rotated Typography -->
+                        <!-- Massive Vertical Rotated Typography (Solid + Outlined) -->
                         <div class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 flex gap-2 select-none pointer-events-none z-10">
-                            <span class="vertical-text font-display font-black text-6xl sm:text-7xl text-white/95 tracking-widest uppercase">HEALTHY</span>
-                            <span class="vertical-text font-display font-black text-6xl sm:text-7xl text-outline-white tracking-widest uppercase">FRESH</span>
+                            <span class="vertical-text font-cairo font-black text-6xl sm:text-7xl text-white/95 tracking-widest uppercase">HEALTHY</span>
+                            <span class="vertical-text font-cairo font-black text-6xl sm:text-7xl text-outline-white tracking-widest uppercase">FRESH</span>
                         </div>
 
                         <!-- Overlapping Healthy Dish Image -->
@@ -233,9 +232,9 @@
                                      class="w-full h-full object-cover transition-all duration-500">
                             </div>
                             <!-- Floating Badge -->
-                            <div class="absolute -bottom-4 left-6 bg-white text-ink px-4 py-2 rounded-full shadow-xl border border-blossom font-display font-bold text-xs flex items-center gap-1.5">
+                            <div class="absolute -bottom-4 left-6 bg-white text-ink px-4 py-2 rounded-full shadow-xl border border-blossom font-cairo font-bold text-xs flex items-center gap-1.5">
                                 <span class="w-2.5 h-2.5 rounded-full bg-carrot animate-pulse"></span>
-                                Prep-to-order daily
+                                Prepared fresh daily
                             </div>
                         </div>
 
@@ -257,10 +256,10 @@
             <!-- Category Tabs Bar -->
             <div class="flex justify-center mb-14">
                 <div class="flex flex-wrap justify-center items-center gap-2 bg-gradient-to-r from-carrot to-[#FF6B6B] p-2 rounded-full shadow-2xl shadow-carrot/20">
-                    <button onclick="switchCategory('bowls')" data-cat="bowls" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-extrabold bg-white text-ink shadow transition-all">Grain Bowls</button>
-                    <button onclick="switchCategory('salads')" data-cat="salads" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-bold text-white hover:bg-white/15 transition-all">Farm Salads</button>
-                    <button onclick="switchCategory('smoothie')" data-cat="smoothie" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-bold text-white hover:bg-white/15 transition-all">Smoothie Bowls</button>
-                    <button onclick="switchCategory('drinks')" data-cat="drinks" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-bold text-white hover:bg-white/15 transition-all">Cold-Pressed</button>
+                    <button onclick="switchCategory('bowls')" data-cat="bowls" class="cat-tab px-7 py-2.5 rounded-full text-sm font-cairo font-extrabold bg-white text-ink shadow transition-all">Healthy Bowls</button>
+                    <button onclick="switchCategory('salads')" data-cat="salads" class="cat-tab px-7 py-2.5 rounded-full text-sm font-cairo font-bold text-white hover:bg-white/15 transition-all">Fresh Salads</button>
+                    <button onclick="switchCategory('smoothie')" data-cat="smoothie" class="cat-tab px-7 py-2.5 rounded-full text-sm font-cairo font-bold text-white hover:bg-white/15 transition-all">Smoothie Bowls</button>
+                    <button onclick="switchCategory('drinks')" data-cat="drinks" class="cat-tab px-7 py-2.5 rounded-full text-sm font-cairo font-bold text-white hover:bg-white/15 transition-all">Natural Drinks</button>
                 </div>
             </div>
 
@@ -301,7 +300,7 @@
             <!-- Left Blurb & Curved Arrow -->
             <div class="hidden md:block absolute left-6 top-1/3 max-w-[200px] text-left z-20">
                 <p class="text-xs leading-relaxed text-inkSoft font-medium">
-                    At ISHRAQ, we source directly from American regenerative farms for vibrant flavor and clean nutrition.
+                    At ISHRAQ, we source our ingredients from local organic farms to serve meals rich in flavor and wellness.
                 </p>
                 <svg class="w-16 h-12 text-carrot mt-2 mr-auto" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.5">
                     <path d="M10 10 C 30 45, 55 45, 70 20" stroke-linecap="round"/>
@@ -311,18 +310,18 @@
 
             <!-- Centered Display Headline with Overlapping Image -->
             <div class="relative flex flex-col items-center justify-center text-center py-8">
-                <h2 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-ink leading-none select-none z-10">
+                <h2 class="font-cairo font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-ink leading-none select-none z-10">
                     UNMATCHED
                 </h2>
                 
                 <!-- Center Overlapping Healthy Dish Image -->
                 <div class="relative -my-8 sm:-my-12 z-20 w-44 h-56 sm:w-60 sm:h-72 rounded-[2.5rem] overflow-hidden border-4 border-white ring-4 ring-blossom/60 shadow-2xl shadow-carrot/20 rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
                     <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=85"
-                         alt="ISHRAQ quality bowl"
+                         alt="ISHRAQ quality"
                          class="w-full h-full object-cover">
                 </div>
 
-                <h2 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-carrot leading-none select-none z-10">
+                <h2 class="font-cairo font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-carrot leading-none select-none z-10">
                     QUALITY
                 </h2>
             </div>
@@ -334,18 +333,18 @@
                     <path d="M62 32 L 70 30 L 67 21" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <p class="text-xs leading-relaxed text-inkSoft font-medium">
-                    Macro-balanced bowls, crisp dressings, and zero seed oils in every single order.
+                    A balanced harmony between calories and great taste in every dish crafted with care.
                 </p>
             </div>
         </div>
 
         <!-- Diagonal Animated Marquee / Ticker Tape -->
         <div class="relative -rotate-2 scale-105 bg-sunset-marquee py-3.5 mt-12 shadow-xl overflow-hidden border-y border-white/40">
-            <div class="animate-marquee font-display font-black text-xl sm:text-2xl tracking-wider text-white whitespace-nowrap flex gap-10">
-                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
-                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
-                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
-                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
+            <div class="animate-marquee font-cairo font-black text-xl sm:text-2xl tracking-wider text-white whitespace-nowrap flex gap-10">
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY FOOD</span><span>•</span><span>FRESH DAILY</span><span>•</span>
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY FOOD</span><span>•</span><span>FRESH DAILY</span><span>•</span>
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY FOOD</span><span>•</span><span>FRESH DAILY</span><span>•</span>
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY FOOD</span><span>•</span><span>FRESH DAILY</span><span>•</span>
             </div>
         </div>
     </section>
@@ -357,8 +356,8 @@
             <!-- Centered Ribbon Label -->
             <div class="flex justify-center mb-16">
                 <div class="relative inline-flex items-center">
-                    <span class="bg-ink text-white font-display font-black text-2xl sm:text-3xl px-12 py-3 rounded-sm shadow-xl tracking-wide">
-                        MOST POPULAR
+                    <span class="bg-ink text-white font-cairo font-black text-2xl sm:text-3xl px-12 py-3 rounded-sm shadow-xl tracking-wide">
+                        Most Popular
                     </span>
                     <span class="w-4 h-full bg-carrot absolute -right-3 top-0 skew-x-[-18deg] rounded-sm"></span>
                 </div>
@@ -367,53 +366,55 @@
             <!-- 3-Column Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-end">
                 
-                <!-- Card 1 -->
+                <!-- Card 1: Highlighted Sunset Blush Arch with Ribbon Badge & Cart Overlay -->
                 <div class="relative flex flex-col items-center group">
                     <div class="relative w-64 h-64 rounded-full bg-gradient-to-br from-carrot to-blossom flex items-center justify-center shadow-2xl shadow-carrot/30 overflow-visible">
                         <div class="w-52 h-52 rounded-full overflow-hidden border-4 border-white shadow-xl -mt-12 group-hover:scale-105 transition-transform duration-500">
                             <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85"
-                                 alt="Strawberry Acai Smoothie Bowl"
+                                 alt="Strawberry & Acai Smoothie Bowl"
                                  class="w-full h-full object-cover">
                         </div>
-                        <button onclick="addToCart('Strawberry Acai Smoothie Bowl', 12.5, 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=300&q=80')"
+                        <!-- Cart button overlay -->
+                        <button onclick="addToCart('Strawberry & Acai Smoothie Bowl', 34, 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=300&q=80')"
                                 class="absolute bottom-6 w-12 h-12 rounded-full bg-white text-carrot hover:bg-ink hover:text-white flex items-center justify-center shadow-xl transition-transform hover:scale-110" aria-label="Add to bag">
                             <i data-lucide="shopping-cart" class="w-5 h-5"></i>
                         </button>
                     </div>
-                    <div class="-mt-4 z-10 bg-white text-ink font-display font-black text-base px-6 py-2 rounded-full shadow-lg border-2 border-carrot">
-                        Acai Berry Bowl — $12.50
+                    <!-- Ribbon Badge -->
+                    <div class="-mt-4 z-10 bg-white text-ink font-cairo font-black text-base px-6 py-2 rounded-full shadow-lg border-2 border-carrot">
+                        Acai Smoothie Bowl — 34 SAR
                     </div>
                 </div>
 
-                <!-- Card 2 -->
+                <!-- Card 2: Lavender Blush Base Tag -->
                 <div class="relative flex flex-col items-center group">
                     <div class="w-full max-w-[270px] bg-white rounded-[2rem] pt-0 pb-6 px-5 text-center shadow-xl border border-blossom/50 flex flex-col items-center">
                         <div class="w-44 h-44 -mt-16 rounded-2xl overflow-hidden border-4 border-lavender shadow-xl mb-5 group-hover:-translate-y-2 transition-transform duration-300">
                             <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=85"
-                                 alt="Grilled Salmon & Brown Rice"
+                                 alt="Grilled Salmon with Brown Rice"
                                  class="w-full h-full object-cover">
                         </div>
-                        <h3 class="font-display font-black text-xl text-ink mb-1">Grilled Salmon &amp; Rice</h3>
-                        <p class="text-carrot font-bold text-sm mb-4">$18.75</p>
-                        <button onclick="addToCart('Grilled Salmon & Brown Rice', 18.75, 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80')"
-                                class="w-full py-2.5 rounded-full bg-carrot hover:bg-ink text-white font-display font-bold text-sm transition-colors shadow">
+                        <h3 class="font-cairo font-black text-xl text-ink mb-1">Grilled Salmon &amp; Brown Rice</h3>
+                        <p class="text-carrot font-bold text-sm mb-4">58 SAR</p>
+                        <button onclick="addToCart('Grilled Salmon with Brown Rice', 58, 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80')"
+                                class="w-full py-2.5 rounded-full bg-carrot hover:bg-ink text-white font-cairo font-bold text-sm transition-colors shadow">
                             Add to Bag
                         </button>
                     </div>
                 </div>
 
-                <!-- Card 3 -->
+                <!-- Card 3: Lavender Blush Base Tag -->
                 <div class="relative flex flex-col items-center group">
                     <div class="w-full max-w-[270px] bg-white rounded-[2rem] pt-0 pb-6 px-5 text-center shadow-xl border border-blossom/50 flex flex-col items-center">
                         <div class="w-44 h-44 -mt-16 rounded-2xl overflow-hidden border-4 border-lavender shadow-xl mb-5 group-hover:-translate-y-2 transition-transform duration-300">
                             <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=85"
-                                 alt="Berry & Feta Harvest Salad"
+                                 alt="Berry & Greek Cheese Salad"
                                  class="w-full h-full object-cover">
                         </div>
-                        <h3 class="font-display font-black text-xl text-ink mb-1">Berry &amp; Feta Harvest</h3>
-                        <p class="text-carrot font-bold text-sm mb-4">$13.25</p>
-                        <button onclick="addToCart('Berry & Feta Harvest Salad', 13.25, 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=300&q=80')"
-                                class="w-full py-2.5 rounded-full bg-carrot hover:bg-ink text-white font-display font-bold text-sm transition-colors shadow">
+                        <h3 class="font-cairo font-black text-xl text-ink mb-1">Berry &amp; Greek Cheese Salad</h3>
+                        <p class="text-carrot font-bold text-sm mb-4">36 SAR</p>
+                        <button onclick="addToCart('Berry & Greek Cheese Salad', 36, 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=300&q=80')"
+                                class="w-full py-2.5 rounded-full bg-carrot hover:bg-ink text-white font-cairo font-bold text-sm transition-colors shadow">
                             Add to Bag
                         </button>
                     </div>
@@ -423,23 +424,23 @@
         </div>
     </section>
 
-    <!-- ==================== 6. OUR LOCATIONS SECTION ==================== -->
+    <!-- ==================== 6. OUR BRANCHES SECTION ==================== -->
     <section id="branches" class="py-16 lg:py-24 bg-sunset-soft">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                 
-                <!-- Tall Vertical White Card -->
+                <!-- Tall Vertical White Card ("Branches") -->
                 <div class="lg:col-span-3 bg-white border border-blossom/60 rounded-3xl flex items-center justify-center p-8 shadow-xl min-h-[120px] lg:min-h-[380px]">
-                    <span class="lg:vertical-text font-display font-black text-4xl sm:text-5xl text-carrot tracking-widest uppercase">
-                        LOCATIONS
+                    <span class="lg:vertical-text font-cairo font-black text-4xl sm:text-5xl text-carrot tracking-widest">
+                        Branches
                     </span>
                 </div>
 
-                <!-- 2x2 Grid of 4 US Branch Cards -->
+                <!-- 2x2 Grid of 4 Branch Cards -->
                 <div class="lg:col-span-9 flex flex-col justify-between gap-6">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         
-                        <!-- New York -->
+                        <!-- Branch 1: Riyadh -->
                         <div class="flex rounded-2xl overflow-hidden shadow-lg border border-blossom/50 group hover:-translate-y-1 transition-transform">
                             <div class="w-2/5 bg-white p-3 flex items-center justify-center relative overflow-hidden">
                                 <svg viewBox="0 0 100 100" class="w-full h-full text-blossom">
@@ -449,4 +450,547 @@
                                 </svg>
                             </div>
                             <div class="w-3/5 bg-gradient-to-r from-carrot to-[#FF6B4A] p-5 flex flex-col justify-center">
-                                <h3 class="font-display font-black text-xl text-white mb-1">
+                                <h3 class="font-cairo font-black text-xl text-white mb-1">Riyadh</h3>
+                                <p class="text-xs text-white/90 leading-relaxed">Al Yasmin District, Anas Bin Malik Rd, Ishraq Plaza</p>
+                                <span class="text-[11px] text-lavender font-bold mt-2">Daily 7 AM – 11 PM</span>
+                            </div>
+                        </div>
+
+                        <!-- Branch 2: Jeddah -->
+                        <div class="flex rounded-2xl overflow-hidden shadow-lg border border-blossom/50 group hover:-translate-y-1 transition-transform">
+                            <div class="w-2/5 bg-white p-3 flex items-center justify-center relative overflow-hidden">
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-blossom">
+                                    <path d="M0 50 Q50 20 100 50 M20 0 L35 100 M80 0 L60 100" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                                    <circle cx="48" cy="46" r="8" fill="#FF4500"/>
+                                    <circle cx="48" cy="46" r="16" stroke="#FF4500" stroke-width="2" fill="none" opacity="0.45"/>
+                                </svg>
+                            </div>
+                            <div class="w-3/5 bg-gradient-to-r from-carrot to-[#FF6B4A] p-5 flex flex-col justify-center">
+                                <h3 class="font-cairo font-black text-xl text-white mb-1">Jeddah</h3>
+                                <p class="text-xs text-white/90 leading-relaxed">Ash Shati District, Corniche Rd, opposite Waterfront</p>
+                                <span class="text-[11px] text-lavender font-bold mt-2">Daily 7 AM – 12 AM</span>
+                            </div>
+                        </div>
+
+                        <!-- Branch 3: Dubai -->
+                        <div class="flex rounded-2xl overflow-hidden shadow-lg border border-blossom/50 group hover:-translate-y-1 transition-transform">
+                            <div class="w-2/5 bg-white p-3 flex items-center justify-center relative overflow-hidden">
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-blossom">
+                                    <path d="M0 20 L100 85 M0 80 L100 15 M50 0 L50 100" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                                    <circle cx="50" cy="52" r="8" fill="#FF4500"/>
+                                    <circle cx="50" cy="52" r="16" stroke="#FF4500" stroke-width="2" fill="none" opacity="0.45"/>
+                                </svg>
+                            </div>
+                            <div class="w-3/5 bg-gradient-to-r from-carrot to-[#FF6B4A] p-5 flex flex-col justify-center">
+                                <h3 class="font-cairo font-black text-xl text-white mb-1">Dubai</h3>
+                                <p class="text-xs text-white/90 leading-relaxed">City Walk, Building 4, Ground Floor</p>
+                                <span class="text-[11px] text-lavender font-bold mt-2">Daily 8 AM – 12 AM</span>
+                            </div>
+                        </div>
+
+                        <!-- Branch 4: Doha -->
+                        <div class="flex rounded-2xl overflow-hidden shadow-lg border border-blossom/50 group hover:-translate-y-1 transition-transform">
+                            <div class="w-2/5 bg-white p-3 flex items-center justify-center relative overflow-hidden">
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-blossom">
+                                    <path d="M0 40 L100 40 M0 75 L100 60 M25 0 L25 100 M70 0 L80 100" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                                    <circle cx="62" cy="40" r="8" fill="#FF4500"/>
+                                    <circle cx="62" cy="40" r="16" stroke="#FF4500" stroke-width="2" fill="none" opacity="0.45"/>
+                                </svg>
+                            </div>
+                            <div class="w-3/5 bg-gradient-to-r from-carrot to-[#FF6B4A] p-5 flex flex-col justify-center">
+                                <h3 class="font-cairo font-black text-xl text-white mb-1">Doha</h3>
+                                <p class="text-xs text-white/90 leading-relaxed">Msheireb Downtown Doha, Sikkat Wadi Msheireb</p>
+                                <span class="text-[11px] text-lavender font-bold mt-2">Daily 7 AM – 11 PM</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-center pt-2">
+                        <button onclick="showToast('New branches opening soon in Khobar and Kuwait!')" class="px-10 py-2.5 rounded-full bg-white border border-carrot text-carrot hover:bg-carrot hover:text-white font-cairo font-bold text-sm transition-colors shadow-sm">
+                            More Branches
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. STRAIGHT HORIZONTAL MARQUEE ==================== -->
+    <div class="w-full bg-sunset-marquee border-y-2 border-white/50 py-3.5 overflow-hidden">
+        <div class="animate-marquee-fast font-cairo font-black text-xl sm:text-2xl tracking-widest text-white whitespace-nowrap flex gap-12">
+            <span>ISHRAQ</span><span>✦</span><span>HEALTHY FOOD</span><span>✦</span><span>FRESH DAILY</span><span>✦</span><span>ISHRAQ</span><span>✦</span>
+            <span>ISHRAQ</span><span>✦</span><span>HEALTHY FOOD</span><span>✦</span><span>FRESH DAILY</span><span>✦</span><span>ISHRAQ</span><span>✦</span>
+        </div>
+    </div>
+
+    <!-- ==================== 8. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-16 lg:py-24 bg-lavender">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- White Contact Form Card -->
+                <div class="lg:col-span-6 bg-white rounded-[2rem] p-8 sm:p-10 shadow-xl border border-blossom/50 text-ink">
+                    <h2 class="font-cairo font-black text-3xl mb-6">Contact Us</h2>
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div>
+                            <label for="contact-name" class="block text-xs font-bold mb-1.5 text-inkSoft">Name</label>
+                            <input type="text" id="contact-name" required placeholder="Enter your full name..."
+                                   class="w-full px-4 py-3 rounded-xl bg-lavender/60 border border-blossom focus:border-carrot focus:outline-none text-sm font-medium">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="block text-xs font-bold mb-1.5 text-inkSoft">Email</label>
+                            <input type="email" id="contact-email" required placeholder="example@domain.com"
+                                   class="w-full px-4 py-3 rounded-xl bg-lavender/60 border border-blossom focus:border-carrot focus:outline-none text-sm font-medium">
+                        </div>
+                        <div class="pt-2 flex flex-wrap items-center gap-3">
+                            <button type="submit" class="px-10 py-3 rounded-full bg-carrot hover:bg-ink text-white font-cairo font-bold text-sm shadow-lg transition-colors">
+                                Send
+                            </button>
+                            <button type="button" onclick="openWhatsAppBrief()" class="px-6 py-3 rounded-full bg-lavender border border-carrot text-carrot hover:bg-carrot hover:text-white font-cairo font-bold text-sm transition-colors">
+                                WhatsApp Brief
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sunset Blush Thank You Card -->
+                <div class="lg:col-span-6 bg-gradient-to-br from-carrot via-[#FF6F61] to-blossom rounded-[2rem] p-8 sm:p-12 shadow-2xl flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/20"></div>
+                    <h3 class="font-cairo font-black text-3xl sm:text-4xl text-white mb-3 leading-snug">
+                        Thank You!
+                    </h3>
+                    <p id="contact-feedback-msg" class="text-white/95 text-base sm:text-lg max-w-sm leading-relaxed">
+                        Your message is on its way to us soon. We are always happy to share your health and wellness journey with ISHRAQ.
+                    </p>
+                    <button onclick="document.getElementById('contact-name').focus()"
+                            class="mt-8 self-end w-12 h-12 rounded-full bg-white text-carrot hover:bg-ink hover:text-white flex items-center justify-center shadow-xl transition-transform hover:scale-110" aria-label="Go to form">
+                        <i data-lucide="arrow-right" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="relative bg-sunset-footer text-white pt-16 pb-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-center pb-14">
+                
+                <!-- Column 1: Logo & Bio -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-white text-carrot flex items-center justify-center shadow">
+                            <i data-lucide="sun" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-cairo font-black text-2xl">ISHRAQ</span>
+                    </div>
+                    <p class="text-sm text-white/90 leading-relaxed max-w-xs">
+                        A healthy food restaurant and store crafting balanced, fresh dishes daily to give you the energy and radiance you deserve.
+                    </p>
+                </div>
+
+                <!-- Column 2: Centered Circular Fresh Badge -->
+                <div class="flex justify-center">
+                    <div class="w-32 h-32 rounded-full border-2 border-dashed border-white/75 flex flex-col items-center justify-center text-center p-2 bg-white/15 backdrop-blur-sm shadow-inner">
+                        <span class="text-[10px] tracking-widest text-lavender font-bold uppercase">FRESH KITCHEN</span>
+                        <span class="font-cairo font-black text-xl text-white my-0.5">ISHRAQ</span>
+                        <span class="text-[10px] text-white/90">100% Natural</span>
+                    </div>
+                </div>
+
+                <!-- Column 3: Newsletter -->
+                <div class="space-y-3">
+                    <h4 class="font-cairo font-black text-lg">Subscribe to Newsletter</h4>
+                    <p class="text-xs text-white/90">Get healthy recipes and exclusive weekly offers.</p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="flex items-center bg-white rounded-full p-1 shadow-lg">
+                        <input type="email" id="newsletter-email" required placeholder="Your email address..."
+                               class="flex-1 bg-transparent px-4 py-2 text-sm text-ink placeholder:text-inkSoft/50 focus:outline-none">
+                        <button type="submit" class="w-10 h-10 rounded-full bg-carrot text-white hover:bg-ink flex items-center justify-center transition-colors" aria-label="Subscribe">
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Giant Subtle Watermark Text spanning bottom edge -->
+            <div class="w-full text-center select-none pointer-events-none leading-none -mb-6 overflow-hidden">
+                <span class="font-cairo font-black text-[15vw] md:text-[130px] lg:text-[165px] text-white/20 tracking-tight whitespace-nowrap block">
+                    ISHRAQ
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP BRIEF MODAL ==================== -->
+    <div id="wa-backdrop" onclick="closeWhatsAppBrief()" class="fixed inset-0 bg-ink/45 backdrop-blur-sm z-50 hidden"></div>
+    <div id="wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-[2rem] border border-blossom shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="p-6 bg-lavender border-b border-blossom/50 flex items-center justify-between">
+                <h3 class="font-cairo font-black text-xl text-ink flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5 text-carrot"></i>
+                    WhatsApp Brief
+                </h3>
+                <button onclick="closeWhatsAppBrief()" class="w-9 h-9 rounded-full hover:bg-blossom/40 flex items-center justify-center text-ink" aria-label="Close">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitWhatsAppBrief(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="wa-branch" class="block text-xs font-bold mb-1 text-inkSoft">Branch</label>
+                    <select id="wa-branch" class="w-full px-4 py-2.5 rounded-xl bg-lavender/60 border border-blossom text-sm font-medium focus:border-carrot focus:outline-none">
+                        <option value="Riyadh">Riyadh</option>
+                        <option value="Jeddah">Jeddah</option>
+                        <option value="Dubai">Dubai</option>
+                        <option value="Doha">Doha</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="wa-brief" class="block text-xs font-bold mb-1 text-inkSoft">Order / Catering Brief</label>
+                    <textarea id="wa-brief" rows="4" required placeholder="Meals needed, dietary notes, delivery time..."
+                              class="w-full px-4 py-2.5 rounded-xl bg-lavender/60 border border-blossom text-sm font-medium focus:border-carrot focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-carrot hover:bg-ink text-white font-cairo font-extrabold text-sm shadow-lg transition-colors">
+                    Open in WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OUT CART DRAWER ==================== -->
+    <div id="cart-backdrop" onclick="toggleCart(false)" class="fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white border-l border-blossom z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-blossom/40 flex items-center justify-between bg-lavender">
+            <h3 class="font-cairo font-black text-xl text-ink flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-carrot"></i>
+                Shopping Bag
+            </h3>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full hover:bg-blossom/40 flex items-center justify-center text-ink">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <p class="text-center text-inkSoft/50 text-sm py-12">Your bag is empty. Add your favorite healthy dish!</p>
+        </div>
+        <div class="p-6 border-t border-blossom/40 bg-lavender space-y-4">
+            <div class="flex items-center justify-between font-cairo font-bold text-lg text-ink">
+                <span>Total</span>
+                <span id="cart-total" class="text-carrot">0 SAR</span>
+            </div>
+            <button onclick="checkout()" class="w-full py-3.5 rounded-full bg-carrot hover:bg-ink text-white font-cairo font-extrabold text-sm transition-all shadow-lg">
+                Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-ink text-white px-6 py-3 rounded-full shadow-2xl border-2 border-blossom font-cairo font-bold text-sm flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-blossom"></i>
+        <span id="toast-message">Added to bag!</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        lucide.createIcons();
+
+        // 1. HERO DISHES DATA
+        const heroDishes = [
+            {
+                id: 'hero-1',
+                title: 'Quinoa & Avocado Bowl',
+                price: 42,
+                cal: '🔥 380 calories',
+                rating: '★ 4.9 rating',
+                desc: 'A rich blend of organic quinoa, fresh avocado, seasonal vegetables, and natural lemon-herb dressing.',
+                img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 'hero-2',
+                title: 'Strawberry & Acai Smoothie Bowl',
+                price: 34,
+                cal: '🔥 290 calories',
+                rating: '★ 5.0 rating',
+                desc: 'Brazilian acai blended with fresh strawberries, topped with crunchy granola and chia seeds.',
+                img: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=85'
+            },
+            {
+                id: 'hero-3',
+                title: 'Grilled Salmon with Brown Rice',
+                price: 58,
+                cal: '🔥 460 calories',
+                rating: '★ 4.8 rating',
+                desc: 'Omega-3-rich grilled salmon served with brown rice, roasted broccoli, and toasted sesame.',
+                img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=85'
+            }
+        ];
+
+        let currentHeroIndex = 0;
+
+        function renderHeroThumbnails() {
+            const container = document.getElementById('hero-thumbnails');
+            container.innerHTML = heroDishes.map((dish, idx) => `
+                <button onclick="selectHeroDish(${idx})"
+                        class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 transition-all duration-300 ${idx === currentHeroIndex ? 'border-white scale-110 shadow-lg' : 'border-transparent opacity-75 hover:opacity-100'}">
+                    <img src="${dish.img}" alt="${dish.title}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+
+        function selectHeroDish(idx) {
+            currentHeroIndex = idx;
+            const d = heroDishes[idx];
+            document.getElementById('hero-title').textContent = d.title;
+            document.getElementById('hero-desc').textContent = d.desc;
+            document.getElementById('hero-price').textContent = d.price + ' SAR';
+            document.getElementById('hero-cal').textContent = d.cal;
+            document.getElementById('hero-rating').textContent = d.rating;
+            document.getElementById('hero-img').src = d.img;
+            document.getElementById('hero-img').alt = d.title;
+            renderHeroThumbnails();
+        }
+
+        function addHeroDishToCart() {
+            const d = heroDishes[currentHeroIndex];
+            addToCart(d.title, d.price, d.img);
+        }
+
+        // 2. MENU / CAROUSEL DATA
+        const menuData = {
+            bowls: [
+                { name: 'Quinoa & Avocado Bowl', price: 42, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80', options: ['Protein', 'Sauce', 'Extras'] },
+                { name: 'Grilled Salmon with Brown Rice', price: 58, img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80', options: ['Doneness', 'Sauce', 'Extras'] },
+                { name: 'Grilled Pesto Chicken Bowl', price: 44, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80', options: ['Rice', 'Sauce', 'Veggies'] },
+                { name: 'Tofu & Sesame Bowl', price: 38, img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80', options: ['Base', 'Sauce', 'Extras'] }
+            ],
+            salads: [
+                { name: 'Berry & Greek Cheese Salad', price: 36, img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80', options: ['Cheese', 'Dressing', 'Nuts'] },
+                { name: 'Healthy Caesar Salad', price: 32, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80', options: ['Protein', 'Sauce', 'Bread'] },
+                { name: 'Kale & Pomegranate Salad', price: 34, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80', options: ['Dressing', 'Seeds', 'Extras'] },
+                { name: 'Avocado & Chickpea Salad', price: 35, img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80', options: ['Chickpeas', 'Sauce', 'Extras'] }
+            ],
+            smoothie: [
+                { name: 'Strawberry & Acai Smoothie Bowl', price: 34, img: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80', options: ['Granola', 'Fruits', 'Honey'] },
+                { name: 'Mango & Passion Smoothie Bowl', price: 32, img: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=600&q=80', options: ['Base', 'Fruits', 'Seeds'] },
+                { name: 'Green Matcha Smoothie Bowl', price: 36, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80', options: ['Milk', 'Extras', 'Sweetener'] },
+                { name: 'Blueberry Smoothie Bowl', price: 35, img: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80', options: ['Granola', 'Fruits', 'Extras'] }
+            ],
+            drinks: [
+                { name: 'Fresh Orange & Carrot Juice', price: 22, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80', options: ['Size', 'Ice', 'Ginger'] },
+                { name: 'Refreshing Green Detox', price: 24, img: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=600&q=80', options: ['Size', 'Mint', 'Ice'] },
+                { name: 'Pomegranate & Berry Juice', price: 25, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80', options: ['Size', 'Ice', 'Extras'] },
+                { name: 'Iced Matcha Latte', price: 26, img: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=600&q=80', options: ['Milk', 'Sweetener', 'Ice'] }
+            ]
+        };
+
+        let currentCategory = 'bowls';
+        let activeCardIndex = 1;
+
+        function switchCategory(cat) {
+            currentCategory = cat;
+            activeCardIndex = 1;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-tab px-7 py-2.5 rounded-full text-sm font-cairo font-extrabold bg-white text-ink shadow transition-all';
+                } else {
+                    btn.className = 'cat-tab px-7 py-2.5 rounded-full text-sm font-cairo font-bold text-white hover:bg-white/15 transition-all';
+                }
+            });
+            renderCarousel();
+        }
+
+        function shiftCarousel(dir) {
+            const len = menuData[currentCategory].length;
+            activeCardIndex = (activeCardIndex + dir + len) % len;
+            renderCarousel();
+        }
+
+        function setActiveCard(idx) {
+            activeCardIndex = idx;
+            renderCarousel();
+        }
+
+        function renderCarousel() {
+            const items = menuData[currentCategory];
+            const grid = document.getElementById('carousel-grid');
+            grid.innerHTML = items.map((item, idx) => {
+                const isActive = idx === activeCardIndex;
+                return `
+                    <div onclick="setActiveCard(${idx})"
+                         class="cursor-pointer rounded-[2rem] p-5 transition-all duration-300 flex flex-col items-center text-center relative
+                         ${isActive
+                            ? 'bg-carrot text-white shadow-2xl shadow-carrot/40 lg:scale-105 lg:py-8 z-10'
+                            : 'bg-lavender text-ink border border-blossom/60 shadow-lg hover:-translate-y-1'}">
+                        
+                        <div class="${isActive ? 'w-36 h-36 -mt-14' : 'w-28 h-28 -mt-10'} rounded-2xl overflow-hidden border-4 border-white shadow-xl mb-4 transition-all duration-300">
+                            <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">
+                        </div>
+
+                        <h3 class="font-cairo font-black ${isActive ? 'text-xl' : 'text-lg'} mb-1 leading-snug">${item.name}</h3>
+                        <p class="${isActive ? 'text-lavender' : 'text-carrot'} font-extrabold text-sm mb-4">${item.price} SAR</p>
+
+                        <div class="w-full space-y-2 mb-5 text-xs">
+                            ${item.options.map(opt => `
+                                <div class="flex items-center justify-between px-3 py-1.5 rounded-lg ${isActive ? 'bg-black/15 text-white' : 'bg-white text-inkSoft border border-blossom/40'}">
+                                    <span class="font-bold">${opt}</span>
+                                    <span class="opacity-80">Options ▾</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="event.stopPropagation(); addToCart('${item.name}', ${item.price}, '${item.img}')"
+                                class="w-full py-2.5 rounded-full font-cairo font-extrabold text-sm shadow transition-all
+                                ${isActive
+                                    ? 'bg-white text-carrot hover:bg-ink hover:text-white'
+                                    : 'bg-carrot text-white hover:bg-ink'}">
+                            Add to Bag
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 3. SHOPPING CART LOGIC
+        let cart = [];
+
+        function addToCart(name, price, img) {
+            const existing = cart.find(i => i.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, img, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added "${name}" to bag`);
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+            document.getElementById('cart-total').textContent = totalPrice + ' SAR';
+
+            const container = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-inkSoft/50 text-sm py-12">Your bag is empty. Add your favorite healthy dish!</p>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center gap-3 bg-lavender p-3 rounded-2xl border border-blossom/60">
+                    <img src="${item.img}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-cairo font-bold text-sm text-ink truncate">${item.name}</h4>
+                        <p class="text-xs text-carrot font-bold mb-1.5">${item.price} SAR</p>
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-full bg-white border border-blossom text-ink font-bold flex items-center justify-center hover:bg-carrot hover:text-white transition-colors">-</button>
+                            <span class="text-xs font-black w-5 text-center">${item.qty}</span>
+                            <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-full bg-white border border-blossom text-ink font-bold flex items-center justify-center hover:bg-carrot hover:text-white transition-colors">+</button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${idx})" class="text-inkSoft/50 hover:text-carrot p-1.5 transition-colors" aria-label="Remove">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showToast('Your bag is empty, please add dishes first.');
+                return;
+            }
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+            showToast('Order received! Enjoy your meal with ISHRAQ 🥗');
+        }
+
+        // 4. WHATSAPP BRIEF
+        function openWhatsAppBrief() {
+            const briefEl = document.getElementById('wa-brief');
+            if (cart.length > 0 && !briefEl.value) {
+                briefEl.value = cart.map(i => `${i.qty}x ${i.name} (${i.price * i.qty} SAR)`).join('\n');
+            }
+            document.getElementById('wa-backdrop').classList.remove('hidden');
+            const modal = document.getElementById('wa-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWhatsAppBrief() {
+            document.getElementById('wa-backdrop').classList.add('hidden');
+            const modal = document.getElementById('wa-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitWhatsAppBrief(e) {
+            e.preventDefault();
+            const branch = document.getElementById('wa-branch').value;
+            const brief = document.getElementById('wa-brief').value.trim();
+            const text = encodeURIComponent(`ISHRAQ WhatsApp Brief (${branch})\n${brief}`);
+            window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
+            closeWhatsAppBrief();
+            showToast('WhatsApp brief ready!');
+        }
+
+        // 5. TOAST NOTIFICATION
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // 6. FORMS FEEDBACK
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            document.getElementById('contact-feedback-msg').textContent = `Thank you, ${name}! Your message has been received and the ISHRAQ team will reach out soon.`;
+            e.target.reset();
+            showToast('Message sent successfully!');
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Thank you for subscribing to the ISHRAQ newsletter!');
+        }
+
+        // Initial Render
+        renderHeroThumbnails();
+        renderCarousel();
+    </script>
+</body>
+</html>
