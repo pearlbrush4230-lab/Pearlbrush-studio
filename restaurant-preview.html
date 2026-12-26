@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISHRAQ | Fresh Healthy Kitchen</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carrot: '#FF4500',      // Crimson Carrot
+                        blossom: '#FFB6C1',     // Cherry Blossom
+                        lavender: '#FFF0F5',    // Lavender Blush
+                        ink: '#2B1117',         // High contrast dark text
+                        inkSoft: '#3D1A22',     // Soft dark text
+                    },
+                    fontFamily: {
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #FFF0F5;
+            color: #2B1117;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Sunset Blush Gradients */
+        .bg-sunset-soft {
+            background: linear-gradient(180deg, #FFF0F5 0%, #FFE4EC 50%, #FFF0F5 100%);
+        }
+        .bg-sunset-marquee {
+            background: linear-gradient(90deg, #FF4500 0%, #FF6B6B 50%, #FFB6C1 100%);
+        }
+        .bg-sunset-footer {
+            background: linear-gradient(160deg, #FF4500 0%, #E63E00 40%, #FF7F91 100%);
+        }
+
+        /* Vertical rotated typography */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .text-outline-white {
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.7);
+            color: transparent;
+        }
+
+        /* Marquee Animations (LTR) */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes marquee-scroll-reverse {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 22s linear infinite;
+        }
+        .animate-marquee-fast {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll-reverse 18s linear infinite;
+        }
+        .animate-marquee:hover, .animate-marquee-fast:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF4500;
+            border-radius: 999px;
+        }
+
+        /* Smooth image floating */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .float-slow {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-lavender text-ink antialiased selection:bg-carrot selection:text-white">
+
+    <!-- ==================== 1. TOP NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-lavender/85 backdrop-blur-md border-b border-blossom/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-carrot to-blossom flex items-center justify-center shadow-lg shadow-carrot/25 group-hover:scale-105 transition-transform">
+                    <i data-lucide="sun" class="w-6 h-6 text-white"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-display font-black text-xl tracking-wide text-ink">ISHRAQ</span>
+                    <span class="text-[10px] tracking-[0.2em] text-carrot font-bold uppercase">FRESH KITCHEN</span>
+                </div>
+            </a>
+
+            <!-- Centered Pill Navigation Bar -->
+            <nav class="hidden md:flex items-center bg-white rounded-full p-1.5 shadow-lg border border-blossom/40">
+                <a href="#hero" class="nav-pill px-6 py-2 rounded-full text-sm font-bold bg-carrot text-white transition-all shadow">Home</a>
+                <a href="#menu" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Menu</a>
+                <a href="#popular" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Popular</a>
+                <a href="#branches" class="nav-pill px-6 py-2 rounded-full text-sm font-bold text-ink hover:text-carrot transition-all">Locations</a>
+            </nav>
+
+            <!-- Actions: WhatsApp Brief, Account & Cart -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button onclick="toggleWhatsAppBrief(true)" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-blossom hover:border-emerald-500 text-ink hover:text-emerald-700 font-display font-bold text-xs transition-all shadow-sm" aria-label="WhatsApp Brief">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                    WhatsApp Brief
+                </button>
+                <button onclick="showToast('Welcome back to your ISHRAQ Rewards account!')" class="w-10 h-10 rounded-full bg-white border border-blossom hover:border-carrot flex items-center justify-center text-ink hover:text-carrot transition-colors shadow-sm" aria-label="User account">
+                    <i data-lucide="user" class="w-5 h-5"></i>
+                </button>
+                <button onclick="toggleCart(true)" class="relative w-11 h-11 rounded-full bg-carrot hover:bg-ink flex items-center justify-center text-white shadow-lg shadow-carrot/30 transition-all hover:scale-105" aria-label="Shopping bag">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-ink text-white text-xs font-black flex items-center justify-center shadow">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="relative overflow-hidden pt-8 pb-16 lg:pt-12 lg:pb-24 bg-sunset-soft">
+        <!-- Decorative Sunset Glows -->
+        <div class="absolute top-10 left-1/4 w-96 h-96 bg-blossom/45 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-10 w-80 h-80 bg-carrot/15 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Text Side -->
+                <div class="lg:col-span-6 space-y-6 z-10">
+                    <p class="text-carrot font-bold tracking-wider text-sm sm:text-base flex items-center gap-2">
+                        <span class="w-6 h-[2.5px] bg-carrot inline-block rounded-full"></span>
+                        Clean energy, daily radiance.
+                    </p>
+
+                    <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-tight text-ink">
+                        Your healthy meal, <span class="text-carrot">brightened</span>
+                    </h1>
+
+                    <div class="pt-2 space-y-3 border-l-4 border-carrot pl-5">
+                        <h2 id="hero-title" class="font-display font-bold text-2xl sm:text-3xl text-ink transition-all duration-300">
+                            Quinoa &amp; Avocado Bowl
+                        </h2>
+                        <p id="hero-desc" class="text-inkSoft/85 text-base leading-relaxed max-w-md transition-all duration-300">
+                            Organic tricolor quinoa, ripe Hass avocado, seasonal farm greens, and cold-pressed lemon-herb vinaigrette.
+                        </p>
+                        <div class="flex items-center gap-4 text-xs font-bold text-inkSoft pt-1">
+                            <span id="hero-cal" class="px-3 py-1 rounded-full bg-white border border-blossom text-carrot">380 kcal</span>
+                            <span id="hero-rating" class="px-3 py-1 rounded-full bg-white border border-blossom text-ink">4.9 rating</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
+                        <div>
+                            <span class="block text-xs text-inkSoft/70 font-bold mb-0.5">Price</span>
+                            <span id="hero-price" class="font-display font-black text-3xl text-carrot">$14.50</span>
+                        </div>
+                        <button onclick="addHeroDishToCart()" class="px-8 py-3.5 rounded-full bg-ink text-white font-display font-extrabold text-sm sm:text-base hover:bg-carrot transition-all shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            Add to Bag
+                        </button>
+                        <button onclick="toggleWhatsAppBrief(true)" class="px-5 py-3.5 rounded-full bg-white border border-blossom hover:border-emerald-500 text-ink font-display font-bold text-sm transition-all flex items-center gap-2 shadow-sm">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                            Catering Brief
+                        </button>
+                    </div>
+
+                    <!-- Rounded Sunset Selector Bar with 3 circular thumbnails -->
+                    <div class="pt-6">
+                        <div class="inline-flex items-center gap-4 bg-gradient-to-r from-carrot to-[#FF7043] rounded-full p-2.5 pl-5 pr-6 shadow-2xl shadow-carrot/25">
+                            <span class="text-xs font-bold text-white hidden sm:inline">Pick your bowl:</span>
+                            <div class="flex items-center gap-3" id="hero-thumbnails">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Side: Tall Sunset Blush Panel + Overlapping Dish Image + Vertical Typography -->
+                <div class="lg:col-span-6 relative flex justify-center lg:justify-end">
+                    <div class="relative w-full max-w-[440px] h-[500px] sm:h-[580px] rounded-[3rem] bg-gradient-to-b from-carrot via-[#FF6F61] to-blossom shadow-2xl shadow-carrot/25 flex items-center justify-end overflow-visible">
+                        
+                        <!-- Massive Vertical Rotated Typography -->
+                        <div class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 flex gap-2 select-none pointer-events-none z-10">
+                            <span class="vertical-text font-display font-black text-6xl sm:text-7xl text-white/95 tracking-widest uppercase">HEALTHY</span>
+                            <span class="vertical-text font-display font-black text-6xl sm:text-7xl text-outline-white tracking-widest uppercase">FRESH</span>
+                        </div>
+
+                        <!-- Overlapping Healthy Dish Image -->
+                        <div class="absolute -left-4 sm:-left-16 top-1/2 -translate-y-1/2 w-[270px] h-[360px] sm:w-[320px] sm:h-[430px] z-20 float-slow">
+                            <div class="w-full h-full rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl bg-lavender">
+                                <img id="hero-img"
+                                     src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=85"
+                                     alt="Quinoa and Avocado Bowl"
+                                     class="w-full h-full object-cover transition-all duration-500">
+                            </div>
+                            <!-- Floating Badge -->
+                            <div class="absolute -bottom-4 left-6 bg-white text-ink px-4 py-2 rounded-full shadow-xl border border-blossom font-display font-bold text-xs flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-carrot animate-pulse"></span>
+                                Prep-to-order daily
+                            </div>
+                        </div>
+
+                        <!-- Subtle decorative icon -->
+                        <div class="absolute top-6 left-8 w-10 h-10 rounded-full bg-white/30 backdrop-blur-sm border border-white/50 flex items-center justify-center">
+                            <i data-lucide="leaf" class="w-5 h-5 text-white"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MENU / CAROUSEL SECTION ==================== -->
+    <section id="menu" class="py-16 lg:py-24 relative bg-white/60 border-y border-blossom/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Category Tabs Bar -->
+            <div class="flex justify-center mb-14">
+                <div class="flex flex-wrap justify-center items-center gap-2 bg-gradient-to-r from-carrot to-[#FF6B6B] p-2 rounded-full shadow-2xl shadow-carrot/20">
+                    <button onclick="switchCategory('bowls')" data-cat="bowls" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-extrabold bg-white text-ink shadow transition-all">Grain Bowls</button>
+                    <button onclick="switchCategory('salads')" data-cat="salads" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-bold text-white hover:bg-white/15 transition-all">Farm Salads</button>
+                    <button onclick="switchCategory('smoothie')" data-cat="smoothie" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-bold text-white hover:bg-white/15 transition-all">Smoothie Bowls</button>
+                    <button onclick="switchCategory('drinks')" data-cat="drinks" class="cat-tab px-7 py-2.5 rounded-full text-sm font-display font-bold text-white hover:bg-white/15 transition-all">Cold-Pressed</button>
+                </div>
+            </div>
+
+            <!-- 4-Card Carousel with Arrows -->
+            <div class="relative flex items-center">
+                <!-- Left Arrow (Prev) -->
+                <button onclick="shiftCarousel(-1)" class="hidden sm:flex shrink-0 w-12 h-12 rounded-full bg-white text-ink border border-blossom hover:bg-carrot hover:text-white hover:border-carrot items-center justify-center shadow-xl transition-all z-20 mr-4" aria-label="Previous">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+
+                <!-- Cards Container -->
+                <div id="carousel-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center w-full min-h-[450px]">
+                    <!-- Populated dynamically by JS -->
+                </div>
+
+                <!-- Right Arrow (Next) -->
+                <button onclick="shiftCarousel(1)" class="hidden sm:flex shrink-0 w-12 h-12 rounded-full bg-white text-ink border border-blossom hover:bg-carrot hover:text-white hover:border-carrot items-center justify-center shadow-xl transition-all z-20 ml-4" aria-label="Next">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Carousel Controls -->
+            <div class="flex sm:hidden justify-center gap-4 mt-8">
+                <button onclick="shiftCarousel(-1)" class="w-12 h-12 rounded-full bg-white border border-blossom text-ink flex items-center justify-center shadow-lg">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button onclick="shiftCarousel(1)" class="w-12 h-12 rounded-full bg-carrot text-white flex items-center justify-center shadow-lg">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. QUALITY / STORY SECTION ==================== -->
+    <section class="relative py-24 lg:py-32 overflow-hidden bg-lavender">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            
+            <!-- Left Blurb & Curved Arrow -->
+            <div class="hidden md:block absolute left-6 top-1/3 max-w-[200px] text-left z-20">
+                <p class="text-xs leading-relaxed text-inkSoft font-medium">
+                    At ISHRAQ, we source directly from American regenerative farms for vibrant flavor and clean nutrition.
+                </p>
+                <svg class="w-16 h-12 text-carrot mt-2 mr-auto" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M10 10 C 30 45, 55 45, 70 20" stroke-linecap="round"/>
+                    <path d="M62 22 L 70 20 L 68 29" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <!-- Centered Display Headline with Overlapping Image -->
+            <div class="relative flex flex-col items-center justify-center text-center py-8">
+                <h2 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-ink leading-none select-none z-10">
+                    UNMATCHED
+                </h2>
+                
+                <!-- Center Overlapping Healthy Dish Image -->
+                <div class="relative -my-8 sm:-my-12 z-20 w-44 h-56 sm:w-60 sm:h-72 rounded-[2.5rem] overflow-hidden border-4 border-white ring-4 ring-blossom/60 shadow-2xl shadow-carrot/20 rotate-[-3deg] hover:rotate-0 transition-transform duration-500">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=85"
+                         alt="ISHRAQ quality bowl"
+                         class="w-full h-full object-cover">
+                </div>
+
+                <h2 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl tracking-tight text-carrot leading-none select-none z-10">
+                    QUALITY
+                </h2>
+            </div>
+
+            <!-- Right Blurb & Curved Arrow -->
+            <div class="hidden md:block absolute right-6 bottom-1/4 max-w-[200px] text-right z-20">
+                <svg class="w-16 h-12 text-carrot mb-2 ml-auto transform scale-x-[-1]" viewBox="0 0 80 60" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M10 45 C 25 10, 50 10, 70 30" stroke-linecap="round"/>
+                    <path d="M62 32 L 70 30 L 67 21" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p class="text-xs leading-relaxed text-inkSoft font-medium">
+                    Macro-balanced bowls, crisp dressings, and zero seed oils in every single order.
+                </p>
+            </div>
+        </div>
+
+        <!-- Diagonal Animated Marquee / Ticker Tape -->
+        <div class="relative -rotate-2 scale-105 bg-sunset-marquee py-3.5 mt-12 shadow-xl overflow-hidden border-y border-white/40">
+            <div class="animate-marquee font-display font-black text-xl sm:text-2xl tracking-wider text-white whitespace-nowrap flex gap-10">
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
+                <span>ISHRAQ</span><span>•</span><span>HEALTHY KITCHEN</span><span>•</span><span>MADE FRESH DAILY</span><span>•</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. POPULAR SECTION ==================== -->
+    <section id="popular" class="py-16 lg:py-24 bg-white/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Centered Ribbon Label -->
+            <div class="flex justify-center mb-16">
+                <div class="relative inline-flex items-center">
+                    <span class="bg-ink text-white font-display font-black text-2xl sm:text-3xl px-12 py-3 rounded-sm shadow-xl tracking-wide">
+                        MOST POPULAR
+                    </span>
+                    <span class="w-4 h-full bg-carrot absolute -right-3 top-0 skew-x-[-18deg] rounded-sm"></span>
+                </div>
+            </div>
+
+            <!-- 3-Column Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-end">
+                
+                <!-- Card 1 -->
+                <div class="relative flex flex-col items-center group">
+                    <div class="relative w-64 h-64 rounded-full bg-gradient-to-br from-carrot to-blossom flex items-center justify-center shadow-2xl shadow-carrot/30 overflow-visible">
+                        <div class="w-52 h-52 rounded-full overflow-hidden border-4 border-white shadow-xl -mt-12 group-hover:scale-105 transition-transform duration-500">
+                            <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=85"
+                                 alt="Strawberry Acai Smoothie Bowl"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <button onclick="addToCart('Strawberry Acai Smoothie Bowl', 12.5, 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=300&q=80')"
+                                class="absolute bottom-6 w-12 h-12 rounded-full bg-white text-carrot hover:bg-ink hover:text-white flex items-center justify-center shadow-xl transition-transform hover:scale-110" aria-label="Add to bag">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="-mt-4 z-10 bg-white text-ink font-display font-black text-base px-6 py-2 rounded-full shadow-lg border-2 border-carrot">
+                        Acai Berry Bowl — $12.50
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="relative flex flex-col items-center group">
+                    <div class="w-full max-w-[270px] bg-white rounded-[2rem] pt-0 pb-6 px-5 text-center shadow-xl border border-blossom/50 flex flex-col items-center">
+                        <div class="w-44 h-44 -mt-16 rounded-2xl overflow-hidden border-4 border-lavender shadow-xl mb-5 group-hover:-translate-y-2 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=700&q=85"
+                                 alt="Grilled Salmon & Brown Rice"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display font-black text-xl text-ink mb-1">Grilled Salmon &amp; Rice</h3>
+                        <p class="text-carrot font-bold text-sm mb-4">$18.75</p>
+                        <button onclick="addToCart('Grilled Salmon & Brown Rice', 18.75, 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=80')"
+                                class="w-full py-2.5 rounded-full bg-carrot hover:bg-ink text-white font-display font-bold text-sm transition-colors shadow">
+                            Add to Bag
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="relative flex flex-col items-center group">
+                    <div class="w-full max-w-[270px] bg-white rounded-[2rem] pt-0 pb-6 px-5 text-center shadow-xl border border-blossom/50 flex flex-col items-center">
+                        <div class="w-44 h-44 -mt-16 rounded-2xl overflow-hidden border-4 border-lavender shadow-xl mb-5 group-hover:-translate-y-2 transition-transform duration-300">
+                            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=85"
+                                 alt="Berry & Feta Harvest Salad"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-display font-black text-xl text-ink mb-1">Berry &amp; Feta Harvest</h3>
+                        <p class="text-carrot font-bold text-sm mb-4">$13.25</p>
+                        <button onclick="addToCart('Berry & Feta Harvest Salad', 13.25, 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=300&q=80')"
+                                class="w-full py-2.5 rounded-full bg-carrot hover:bg-ink text-white font-display font-bold text-sm transition-colors shadow">
+                            Add to Bag
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. OUR LOCATIONS SECTION ==================== -->
+    <section id="branches" class="py-16 lg:py-24 bg-sunset-soft">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Tall Vertical White Card -->
+                <div class="lg:col-span-3 bg-white border border-blossom/60 rounded-3xl flex items-center justify-center p-8 shadow-xl min-h-[120px] lg:min-h-[380px]">
+                    <span class="lg:vertical-text font-display font-black text-4xl sm:text-5xl text-carrot tracking-widest uppercase">
+                        LOCATIONS
+                    </span>
+                </div>
+
+                <!-- 2x2 Grid of 4 US Branch Cards -->
+                <div class="lg:col-span-9 flex flex-col justify-between gap-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        
+                        <!-- New York -->
+                        <div class="flex rounded-2xl overflow-hidden shadow-lg border border-blossom/50 group hover:-translate-y-1 transition-transform">
+                            <div class="w-2/5 bg-white p-3 flex items-center justify-center relative overflow-hidden">
+                                <svg viewBox="0 0 100 100" class="w-full h-full text-blossom">
+                                    <path d="M0 30 L100 20 M0 70 L100 80 M30 0 L40 100 M75 0 L65 100" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                                    <circle cx="50" cy="50" r="8" fill="#FF4500"/>
+                                    <circle cx="50" cy="50" r="16" stroke="#FF4500" stroke-width="2" fill="none" opacity="0.45"/>
+                                </svg>
+                            </div>
+                            <div class="w-3/5 bg-gradient-to-r from-carrot to-[#FF6B4A] p-5 flex flex-col justify-center">
+                                <h3 class="font-display font-black text-xl text-white mb-1">
