@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLIS | Botanical Broth &amp; Bento Bar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F6F3EC',
+                        card: '#FFFDF9',
+                        forest: '#173A2C',
+                        moss: '#2D5A43',
+                        terracotta: '#C85A32',
+                        citrus: '#E3A83B',
+                        line: '#173A2C'
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #F6F3EC;
+            color: #173A2C;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+
+        @keyframes ticker {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-ticker {
+            display: flex;
+            width: max-content;
+            animation: ticker 28s linear infinite;
+        }
+        .animate-ticker:hover { animation-play-state: paused; }
+    </style>
+</head>
+<body class="bg-paper text-forest antialiased selection:bg-terracotta selection:text-white">
+
+    <!-- ==================== EDITORIAL TOP STRIP ==================== -->
+    <div class="bg-forest text-paper text-xs font-semibold tracking-wide">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+            <span class="truncate">24-hour simmered bone &amp; mushroom broths • Warm ceramic bento trays</span>
+            <button onclick="openBriefModal()" class="shrink-0 underline underline-offset-4 hover:text-citrus transition-colors">
+                Send WhatsApp Brief →
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b-2 border-forest">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-baseline gap-2.5">
+                <span class="font-editorial font-black text-3xl tracking-tight">SOLIS</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-terracotta">Broth &amp; Bento</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-bold">
+                <a href="#bento-builder" class="hover:text-terracotta transition-colors">Bento Builder</a>
+                <a href="#broths" class="hover:text-terracotta transition-colors">Broth Ledger</a>
+                <a href="#rituals" class="hover:text-terracotta transition-colors">Daily Rituals</a>
+                <a href="#kitchens" class="hover:text-terracotta transition-colors">Kitchens</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="openBriefModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-forest bg-citrus text-forest font-extrabold text-xs hover:bg-forest hover:text-paper transition-colors">
+                    <i data-lucide="message-square-text" class="w-4 h-4"></i>
+                    WhatsApp Brief
+                </button>
+                <button onclick="toggleTray(true)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-forest bg-forest text-paper font-extrabold text-xs hover:bg-terracotta transition-colors">
+                    <i data-lucide="utensils" class="w-4 h-4"></i>
+                    Tray (<span id="tray-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ASYMMETRIC SPLIT HERO ==================== -->
+    <section id="top" class="border-b-2 border-forest">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Editorial Column -->
+            <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-forest bg-card">
+                <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-moss pb-6 border-b border-forest/20">
+                    <span>Issue No. 14 — Winter Menu</span>
+                    <span>Zero Seed Oils</span>
+                </div>
+
+                <div class="py-10 space-y-6">
+                    <h1 class="font-editorial font-black text-5xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-tight">
+                        Warm broth.<br>
+                        Structured <span class="italic text-terracotta">bento</span>.
+                    </h1>
+                    <p class="text-base sm:text-lg text-forest/80 max-w-xl leading-relaxed">
+                        A quiet counter concept built around mineral-rich broths, fermented side pickles, and modular protein trays—ordered in seconds or briefed directly to our chefs on WhatsApp.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#bento-builder" class="px-6 py-3.5 rounded-lg bg-forest text-paper font-extrabold text-sm hover:bg-terracotta transition-colors">
+                            Assemble a Bento
+                        </a>
+                        <button onclick="openBriefModal('Custom 5-day broth & bento reset')" class="px-6 py-3.5 rounded-lg border-2 border-forest bg-paper text-forest font-extrabold text-sm hover:bg-citrus transition-colors flex items-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Quick WhatsApp Brief
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-forest/20 text-xs">
+                    <div>
+                        <p class="font-extrabold uppercase tracking-wider text-terracotta">Simmer Time</p>
+                        <p class="font-editorial font-bold text-xl mt-0.5">24 hrs</p>
+                    </div>
+                    <div>
+                        <p class="font-extrabold uppercase tracking-wider text-terracotta">Sodium Floor</p>
+                        <p class="font-editorial font-bold text-xl mt-0.5">Sea Salt Only</p>
+                    </div>
+                    <div>
+                        <p class="font-extrabold uppercase tracking-wider text-terracotta">Packaging</p>
+                        <p class="font-editorial font-bold text-xl mt-0.5">Compostable</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Framed Photo + Caption Strip -->
+            <div class="lg:col-span-5 flex flex-col bg-moss/10">
+                <div class="relative flex-1 min-h-[360px] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=1000&q=85"
+                         alt="Warm herbal broth bowl with fresh garnishes"
+                         class="w-full h-full object-cover">
+                    <div class="absolute top-4 left-4 bg-card border-2 border-forest px-3 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider">
+                        Chef’s Pour • $9.50
+                    </div>
+                </div>
+                <div class="p-5 bg-citrus border-t-2 border-forest flex items-center justify-between gap-4">
+                    <div>
+                        <p class="font-editorial font-bold text-lg leading-tight">Smoked Shiitake &amp; Ginger Dashi</p>
+                        <p class="text-xs font-semibold text-forest/80">140 kcal • 9g collagen-rich plant gelatin</p>
+                    </div>
+                    <button onclick="addToTray('Smoked Shiitake & Ginger Dashi', 9.5, 'Broth')"
+                            class="shrink-0 px-4 py-2 rounded-lg bg-forest text-paper font-extrabold text-xs hover:bg-terracotta transition-colors">
+                        + Add
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTINUOUS TICKER ==================== -->
+    <div class="bg-terracotta text-paper border-b-2 border-forest py-2.5 overflow-hidden">
+        <div class="animate-ticker font-extrabold text-xs uppercase tracking-[0.22em] whitespace-nowrap flex gap-10">
+            <span>Modularity Over Guesswork</span><span>///</span>
+            <span>Same-Day Courier &amp; Concierge</span><span>///</span>
+            <span>Office Wellness Drops</span><span>///</span>
+            <span>Modularity Over Guesswork</span><span>///</span>
+            <span>Same-Day Courier &amp; Concierge</span><span>///</span>
+            <span>Office Wellness Drops</span><span>///</span>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE BENTO BUILDER ==================== -->
+    <section id="bento-builder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-forest">
+            <div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-terracotta">Step-by-Step Tray</p>
+                <h2 class="font-editorial font-black text-4xl sm:text-5xl mt-1">Bento Builder</h2>
+            </div>
+            <p class="text-sm text-forest/75 max-w-md">
+                Pick one base, one protein, and one crunch. Add it to your tray or export straight into your WhatsApp brief.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Base -->
+                <div class="bg-card border-2 border-forest rounded-xl p-6">
+                    <h3 class="font-editorial font-bold text-xl mb-4">1. Warm Base</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="builder-base"></div>
+                </div>
+                <!-- Protein -->
+                <div class="bg-card border-2 border-forest rounded-xl p-6">
+                    <h3 class="font-editorial font-bold text-xl mb-4">2. Main Protein</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="builder-protein"></div>
+                </div>
+                <!-- Crunch -->
+                <div class="bg-card border-2 border-forest rounded-xl p-6">
+                    <h3 class="font-editorial font-bold text-xl mb-4">3. Ferment &amp; Crunch</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="builder-crunch"></div>
+                </div>
+            </div>
+
+            <!-- Live Receipt Card -->
+            <aside class="lg:col-span-4">
+                <div class="sticky top-28 bg-forest text-paper rounded-xl p-6 border-2 border-forest space-y-5">
+                    <div class="flex items-center justify-between border-b border-paper/20 pb-4">
+                        <span class="font-editorial font-bold text-2xl">Custom Bento</span>
+                        <span id="bento-price" class="font-editorial font-black text-2xl text-citrus">$16.00</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm">
+                        <li class="flex justify-between"><span class="text-paper/70">Base</span><span id="summary-base" class="font-bold">Steamed Jasmine</span></li>
+                        <li class="flex justify-between"><span class="text-paper/70">Protein</span><span id="summary-protein" class="font-bold">Miso Glazed Cod</span></li>
+                        <li class="flex justify-between"><span class="text-paper/70">Crunch</span><span id="summary-crunch" class="font-bold">Pickled Daikon</span></li>
+                    </ul>
+                    <div class="pt-2 space-y-2.5">
+                        <button onclick="addCustomBento()" class="w-full py-3 rounded-lg bg-citrus text-forest font-extrabold text-sm hover:bg-paper transition-colors">
+                            Add Bento to Tray
+                        </button>
+                        <button onclick="briefCustomBento()" class="w-full py-3 rounded-lg border border-paper/40 text-paper font-bold text-xs hover:bg-paper/10 transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="message-square-text" class="w-4 h-4"></i>
+                            Brief This Bento on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ==================== BROTH LEDGER (TABLE LAYOUT) ==================== -->
+    <section id="broths" class="bg-card border-y-2 border-forest py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-moss">Daily Dispensary</p>
+                    <h2 class="font-editorial font-black text-4xl mt-1">Broth Ledger</h2>
+                </div>
+                <div class="flex gap-2" id="broth-filters">
+                    <button onclick="filterBroths('all')" data-filter="all" class="broth-btn px-4 py-2 rounded-lg border-2 border-forest bg-forest text-paper text-xs font-extrabold">All</button>
+                    <button onclick="filterBroths('plant')" data-filter="plant" class="broth-btn px-4 py-2 rounded-lg border-2 border-forest bg-paper text-forest text-xs font-extrabold">Plant</button>
+                    <button onclick="filterBroths('bone')" data-filter="bone" class="broth-btn px-4 py-2 rounded-lg border-2 border-forest bg-paper text-forest text-xs font-extrabold">Bone</button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto border-2 border-forest rounded-xl">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-paper border-b-2 border-forest text-xs uppercase tracking-wider">
+                            <th class="py-3.5 px-4 font-extrabold">Pour</th>
+                            <th class="py-3.5 px-4 font-extrabold">Type</th>
+                            <th class="py-3.5 px-4 font-extrabold">Tasting Notes</th>
+                            <th class="py-3.5 px-4 font-extrabold">16 oz</th>
+                            <th class="py-3.5 px-4 font-extrabold text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="broth-rows" class="divide-y divide-forest/15 text-sm"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RITUALS & KITCHENS ==================== -->
+    <section id="rituals" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-card border-2 border-forest rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta">01 / Reset</span>
+                    <h3 class="font-editorial font-bold text-2xl mt-2">3-Day Broth Cadence</h3>
+                    <p class="text-sm text-forest/75 mt-2">Six jars plus two evening bentos calibrated for travel recovery.</p>
+                </div>
+                <button onclick="openBriefModal('3-Day Broth Cadence inquiry')" class="mt-6 text-left text-xs font-extrabold underline underline-offset-4 hover:text-terracotta">
+                    Request via WhatsApp Brief →
+                </button>
+            </div>
+            <div class="bg-card border-2 border-forest rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta">02 / Teams</span>
+                    <h3 class="font-editorial font-bold text-2xl mt-2">Studio Lunch Crates</h3>
+                    <p class="text-sm text-forest/75 mt-2">Labeled trays for 10–60 people with allergen cards included.</p>
+                </div>
+                <button onclick="openBriefModal('Studio Lunch Crates quote')" class="mt-6 text-left text-xs font-extrabold underline underline-offset-4 hover:text-terracotta">
+                    Request via WhatsApp Brief →
+                </button>
+            </div>
+            <div id="kitchens" class="bg-forest text-paper border-2 border-forest rounded-xl p-6 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-citrus">03 / Counters</span>
+                    <h3 class="font-editorial font-bold text-2xl mt-2">Brooklyn &amp; Silver Lake</h3>
+                    <p class="text-sm text-paper/80 mt-2">118 Wythe Ave, Brooklyn • 3812 Sunset Blvd, Los Angeles. Open 8am–8pm.</p>
+                </div>
+                <button onclick="openBriefModal('Same-day pickup at Brooklyn / Silver Lake')" class="mt-6 text-left text-xs font-extrabold underline underline-offset-4 text-citrus hover:text-paper">
+                    Hold a Jar on WhatsApp →
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t-2 border-forest bg-card py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-semibold text-forest/75">
+            <span class="font-editorial font-black text-lg text-forest">SOLIS</span>
+            <span>concierge@solisbroth.com • WhatsApp Brief Desk Active Daily</span>
+            <button onclick="openBriefModal()" class="px-4 py-2 rounded-lg border-2 border-forest text-forest font-extrabold hover:bg-forest hover:text-paper transition-colors">
+                Open WhatsApp Brief
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== WHATSAPP BRIEF MODAL ==================== -->
+    <div id="brief-backdrop" onclick="closeBriefModal()" class="fixed inset-0 bg-forest/50 backdrop-blur-xs z-50 hidden"></div>
+    <div id="brief-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-lg bg-card border-2 border-forest rounded-xl shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 bg-forest text-paper flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="message-square-text" class="w-5 h-5 text-citrus"></i>
+                    <h3 class="font-editorial font-bold text-xl">WhatsApp Brief</h3>
+                </div>
+                <button onclick="closeBriefModal()" class="p-1 hover:text-citrus" aria-label="Close">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitBrief(event)" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase mb-1">Counter</label>
+                        <select id="brief-counter" class="w-full px-3 py-2.5 rounded-lg border-2 border-forest bg-paper text-sm font-semibold">
+                            <option>Brooklyn (Wythe Ave)</option>
+                            <option>Los Angeles (Sunset Blvd)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase mb-1">Window</label>
+                        <input id="brief-window" type="text" placeholder="Today, 1:00 PM" class="w-full px-3 py-2.5 rounded-lg border-2 border-forest bg-paper text-sm font-semibold">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-extrabold uppercase mb-1">Brief Details</label>
+                    <textarea id="brief-text" rows="4" required class="w-full px-3 py-2.5 rounded-lg border-2 border-forest bg-paper text-sm font-medium"></textarea>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                    <button type="button" onclick="appendTrayToBrief()" class="text-xs font-extrabold underline underline-offset-4 text-terracotta">
+                        + Attach Tray Items
+                    </button>
+                    <button type="submit" class="px-6 py-3 rounded-lg bg-terracotta text-paper font-extrabold text-sm hover:bg-forest transition-colors">
+                        Launch WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TRAY DRAWER ==================== -->
+    <div id="tray-backdrop" onclick="toggleTray(false)" class="fixed inset-0 bg-forest/45 z-50 hidden"></div>
+    <aside id="tray-drawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-card border-l-2 border-forest z-50 translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b-2 border-forest bg-paper flex items-center justify-between">
+            <h3 class="font-editorial font-bold text-2xl">Your Tray</h3>
+            <button onclick="toggleTray(false)" class="p-1.5" aria-label="Close tray"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="tray-items" class="flex-1 overflow-y-auto p-5 space-y-3 text-sm"></div>
+        <div class="p-5 border-t-2 border-forest bg-paper space-y-3">
+            <div class="flex justify-between font-editorial font-bold text-xl">
+                <span>Total</span>
+                <span id="tray-total">$0.00</span>
+            </div>
+            <button onclick="toggleTray(false); openBriefModal(); appendTrayToBrief();" class="w-full py-3 rounded-lg bg-forest text-paper font-extrabold text-sm hover:bg-terracotta transition-colors">
+                Send Tray as WhatsApp Brief
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 bg-forest text-paper border-2 border-citrus px-4 py-2.5 rounded-lg text-xs font-extrabold opacity-0 pointer-events-none transition-opacity"></div>
+
+    <script>
+        lucide.createIcons();
+        const WA_NUMBER = '17185550148';
+
+        const builderOptions = {
+            base: [
+                { name: 'Steamed Jasmine', price: 4 },
+                { name: 'Forbidden Black Rice', price: 5 },
+                { name: 'Warm Konjac Noodles', price: 4.5 }
+            ],
+            protein: [
+                { name: 'Miso Glazed Cod', price: 9.5 },
+                { name: 'Herb Poached Chicken', price: 7.5 },
+                { name: 'Charred Maitake', price: 7 }
+            ],
+            crunch: [
+                { name: 'Pickled Daikon', price: 2.5 },
+                { name: 'Toasted Sesame Kelp', price: 3 },
+                { name: 'Chili Crisp Peanuts', price: 2.5 }
+            ]
+        };
+
+        const selectedBuilder = {
+            base: builderOptions.base[0],
+            protein: builderOptions.protein[0],
+            crunch: builderOptions.crunch[0]
+        };
+
+        function renderBuilder() {
+            ['base', 'protein', 'crunch'].forEach(group => {
+                const el = document.getElementById('builder-' + group);
+                el.innerHTML = builderOptions[group].map(item => {
+                    const active = selectedBuilder[group].name === item.name;
+                    return `<button type="button" onclick="pickBuilder('${group}','${item.name}')"
+                        class="p-3.5 rounded-lg border-2 text-left transition-colors ${active ? 'border-forest bg-citrus text-forest' : 'border-forest/30 bg-paper hover:border-forest'}">
+                        <div class="font-bold text-sm">${item.name}</div>
+                        <div class="text-xs font-semibold opacity-75">+$${item.price.toFixed(2)}</div>
+                    </button>`;
+                }).join('');
+            });
+            const total = selectedBuilder.base.price + selectedBuilder.protein.price + selectedBuilder.crunch.price;
+            document.getElementById('bento-price').textContent = '$' + total.toFixed(2);
+            document.getElementById('summary-base').textContent = selectedBuilder.base.name;
+            document.getElementById('summary-protein').textContent = selectedBuilder.protein.name;
+            document.getElementById('summary-crunch').textContent = selectedBuilder.crunch.name;
+        }
+
+        function pickBuilder(group, name) {
+            selectedBuilder[group] = builderOptions[group].find(x => x.name === name);
+            renderBuilder();
+        }
+
+        function addCustomBento() {
+            const total = selectedBuilder.base.price + selectedBuilder.protein.price + selectedBuilder.crunch.price;
+            const label = `Bento (${selectedBuilder.base.name}, ${selectedBuilder.protein.name}, ${selectedBuilder.crunch.name})`;
+            addToTray(label, total, 'Bento');
+        }
+
+        function briefCustomBento() {
+            const label = `Custom Bento: ${selectedBuilder.base.name} + ${selectedBuilder.protein.name} + ${selectedBuilder.crunch.name}`;
+            openBriefModal(label);
+        }
+
+        const broths = [
+            { name: 'Smoked Shiitake & Ginger Dashi', kind: 'plant', notes: 'Umami kelp, charred scallion, yuzu zest', price: 9.5 },
+            { name: 'Golden Turmeric & Black Pepper', kind: 'plant', notes: 'Coconut cream, lemongrass, cilantro stem', price: 8.5 },
+            { name: '24-Hr Pasture Marrow Broth', kind: 'bone', notes: 'Roasted garlic, thyme, sea salt', price: 11 },
+            { name: 'Roasted Duck & Star Anise', kind: 'bone', notes: 'Cinnamon bark, charred bok choy', price: 12 }
+        ];
+
+        let brothFilter = 'all';
+        function filterBroths(kind) {
+            brothFilter = kind;
+            document.querySelectorAll('.broth-btn').forEach(b => {
+                const isActive = b.dataset.filter === kind;
+                b.className = `broth-btn px-4 py-2 rounded-lg border-2 border-forest text-xs font-extrabold ${isActive ? 'bg-forest text-paper' : 'bg-paper text-forest'}`;
+            });
+            renderBroths();
+        }
+
+        function renderBroths() {
+            const list = brothFilter === 'all' ? broths : broths.filter(b => b.kind === brothFilter);
+            document.getElementById('broth-rows').innerHTML = list.map(b => `
+                <tr class="hover:bg-paper/70">
+                    <td class="py-3.5 px-4 font-bold">${b.name}</td>
+                    <td class="py-3.5 px-4 uppercase text-xs font-extrabold text-moss">${b.kind}</td>
+                    <td class="py-3.5 px-4 text-forest/75">${b.notes}</td>
+                    <td class="py-3.5 px-4 font-bold">$${b.price.toFixed(2)}</td>
+                    <td class="py-3.5 px-4 text-right">
+                        <button onclick="addToTray('${b.name}', ${b.price}, 'Broth')" class="px-3 py-1.5 rounded-md bg-forest text-paper text-xs font-extrabold hover:bg-terracotta">Add</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        let tray = [];
+        function addToTray(name, price, tag) {
+            const found = tray.find(i => i.name === name);
+            if (found) found.qty += 1;
+            else tray.push({ name, price, tag, qty: 1 });
+            renderTray();
+            toast(`Added ${name}`);
+        }
+
+        function renderTray() {
+            document.getElementById('tray-count').textContent = tray.reduce((s, i) => s + i.qty, 0);
+            const total = tray.reduce((s, i) => s + i.price * i.qty, 0);
+            document.getElementById('tray-total').textContent = '$' + total.toFixed(2);
+            const box = document.getElementById('tray-items');
+            if (!tray.length) {
+                box.innerHTML = '<p class="text-forest/55 py-10 text-center">No items in your tray yet.</p>';
+                return;
+            }
+            box.innerHTML = tray.map((i, idx) => `
+                <div class="p-3 rounded-lg border border-forest/30 bg-paper flex items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold leading-snug">${i.name}</p>
+                        <p class="text-xs text-forest/70">${i.qty} × $${i.price.toFixed(2)}</p>
+                    </div>
+                    <button onclick="tray.splice(${idx},1);renderTray();" class="text-xs font-extrabold text-terracotta">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        function toggleTray(open) {
+            document.getElementById('tray-backdrop').classList.toggle('hidden', !open);
+            document.getElementById('tray-drawer').classList.toggle('translate-x-full', !open);
+        }
+
+        function openBriefModal(prefill = '') {
+            if (prefill) document.getElementById('brief-text').value = prefill;
+            document.getElementById('brief-backdrop').classList.remove('hidden');
+            const m = document.getElementById('brief-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeBriefModal() {
+            document.getElementById('brief-backdrop').classList.add('hidden');
+            const m = document.getElementById('brief-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        function appendTrayToBrief() {
+            if (!tray.length) return toast('Tray is empty.');
+            const lines = tray.map(i => `- ${i.qty}x ${i.name} ($${(i.price * i.qty).toFixed(2)})`).join('\n');
+            const el = document.getElementById('brief-text');
+            el.value = (el.value ? el.value + '\n' : '') + lines;
+        }
+
+        function submitBrief(e) {
+            e.preventDefault();
+            const counter = document.getElementById('brief-counter').value;
+            const win = document.getElementById('brief-window').value || 'ASAP';
+            const text = document.getElementById('brief-text').value.trim();
+            const msg = `SOLIS WhatsApp Brief\nCounter: ${counter}\nWindow: ${win}\n${text}`;
+            window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            closeBriefModal();
+        }
+
+        let toastTimer;
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2400);
+        }
+
+        renderBuilder();
+        renderBroths();
+        renderTray();
+    </script>
+</body>
+</html>
