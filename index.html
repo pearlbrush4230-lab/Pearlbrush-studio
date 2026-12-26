@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEARLBRUSH STUDIO — High-Converting Stores &amp; Flagship Builds</title>
+  <title>PEARLBRUSH STUDIO — High-Converting Stores & Showcase Websites</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script type="importmap">
-    {
-      "imports": {
-        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.mjs"
-      }
+  {
+    "imports": {
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"
     }
+  }
   </script>
+
   <style>
     *, *::before, *::after {
       margin: 0;
@@ -22,514 +25,728 @@
     }
 
     :root {
-      --bg: #08080a;
-      --surface: #0e0e13;
-      --surface-2: #14141d;
-      --foreground: #f5f5f8;
-      --muted: #a3a3b5;
-      --line: rgba(255, 255, 255, 0.1);
-      --line-strong: rgba(184, 168, 255, 0.35);
-      --holo-a: #b8a8ff;
-      --holo-b: #7de8e6;
-      --holo-grad: linear-gradient(135deg, var(--holo-a), var(--holo-b));
-      --gutter: 24px;
-      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-      --font-display: "Space Grotesk", var(--font-sans);
+      --background: #08080a;
+      --foreground: #f3f1ea;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --muted: #9a9890;
+      --line: rgba(243, 241, 234, 0.12);
+      --line-strong: rgba(243, 241, 234, 0.24);
+
+      --pearl-pink: #ff9ad5;
+      --pearl-lilac: #c7b8ff;
+      --pearl-sky: #9bd8ff;
+      --pearl-mint: #7ef2d6;
+      --pearl-gold: #ffe3a3;
+      --accent: #ff3b1d;
+      --pearl-gradient: linear-gradient(125deg, #ff9ad5 0%, #c7b8ff 32%, #9bd8ff 64%, #7ef2d6 86%, #ffe3a3 100%);
+
+      --font-display: "Anton", sans-serif;
+      --font-sans: "Onest", sans-serif;
+
+      --gutter: 2.5rem;
     }
 
     html {
       font-size: 16px;
-      background: var(--bg);
+      background: #08080a;
       color: var(--foreground);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    @media (max-width: 1920px) { html { font-size: 15px; } }
-    @media (max-width: 1440px) { html { font-size: 14.5px; } }
-    @media (max-width: 1024px) { html { font-size: 14px; } }
+    @media (max-width: 1920px) { html { font-size: 0.833333vw; } }
+    @media (max-width: 1440px) { html { font-size: 1.111111vw; } }
+    @media (max-width: 1024px) { html { font-size: 1.5625vw; } }
     @media (max-width: 640px) {
       html { font-size: 4.444444vw; }
       :root { --gutter: 16px; }
     }
 
     body {
-      background:
-        radial-gradient(circle at 18% 10%, rgba(184, 168, 255, 0.14), transparent 36%),
-        radial-gradient(circle at 82% 18%, rgba(125, 232, 230, 0.11), transparent 38%),
-        var(--bg);
+      background: #08080a;
       color: var(--foreground);
       font-family: var(--font-sans);
       overflow-x: hidden;
-      min-height: 100vh;
+      width: 100%;
+      line-height: 1.6;
+    }
+
+    ::selection {
+      background: #ff3b1d;
+      color: #08080a;
     }
 
     a { color: inherit; text-decoration: none; }
+    button, input, textarea { font-family: inherit; color: inherit; background: transparent; border: 0; }
+    button { cursor: pointer; }
 
-    .site-header {
-      position: fixed;
-      inset-inline: 0;
-      top: 0;
-      z-index: 50;
-      pointer-events: none;
-    }
-
-    .site-nav {
-      pointer-events: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.1rem var(--gutter);
-      background: linear-gradient(to bottom, rgba(8, 8, 10, 0.92), rgba(8, 8, 10, 0.55));
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .site-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-    }
-
-    .site-logo__badge {
-      display: grid;
-      place-items: center;
-      width: 2.6rem;
-      height: 2.6rem;
-      border-radius: 9999px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface-2);
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .site-logo__badge svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .site-logo__text {
-      font-family: var(--font-display);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--foreground);
-      line-height: 1.25;
-    }
-
-    .nav-links { display: none; gap: 2rem; }
-    @media (min-width: 768px) { .nav-links { display: flex; } }
-    .nav-links a {
-      font-size: 0.8125rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover { color: var(--foreground); }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.65rem 1.2rem;
-      border-radius: 9999px;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      color: #08080a;
-      background: var(--holo-grad);
-      white-space: nowrap;
-    }
-
-    main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 7.5rem var(--gutter) 5rem;
-    }
-
-    .hero {
-      padding: 2.5rem 0 4rem;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--holo-b);
-      margin-bottom: 1.25rem;
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-      line-height: 1.04;
-      letter-spacing: -0.03em;
-      max-width: 18ch;
-      margin-bottom: 1.25rem;
-    }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      max-width: 58ch;
-      margin-bottom: 2rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
-
-    .btn-primary, .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      padding: 0.9rem 1.5rem;
-      border-radius: 9999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: var(--holo-grad);
-      color: #08080a;
-    }
-
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--foreground);
-      border-color: var(--line-strong);
-    }
-
-    .section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
-
-    .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .pkg-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 1.25rem;
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .pkg-card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
-    .pkg-card.is-selected {
-      border-color: var(--holo-a);
-      box-shadow: 0 0 0 1px rgba(184, 168, 255, 0.35);
-    }
-
-    .pkg-price {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      background: var(--holo-grad);
+    .pearl-text {
+      background: var(--pearl-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
-    .pkg-pill {
-      align-self: flex-start;
-      padding: 0.45rem 0.95rem;
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: var(--gutter);
+      background: #08080a;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .preloader.is-fading .preloader__brand,
+    .preloader.is-fading .preloader__counter { opacity: 0; transition: opacity 300ms ease; }
+    .preloader.is-wiping { transform: translateY(-100%); }
+    .preloader.is-done { pointer-events: none; visibility: hidden; }
+    .preloader__brand { font-family: var(--font-display); font-size: clamp(1.35rem, 1.75vw, 1.75rem); text-transform: uppercase; }
+    .preloader__counter { font-family: var(--font-display); font-size: clamp(3.5rem, 7.5vw, 7.5rem); font-variant-numeric: tabular-nums; }
+
+    /* Nav */
+    .site-header { position: fixed; inset-inline: 0; top: 0; z-index: 50; pointer-events: none; }
+    .site-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem var(--gutter);
+      background: linear-gradient(to bottom, rgba(8, 8, 10, 0.9), rgba(8, 8, 10, 0));
+      backdrop-filter: blur(8px);
+    }
+    .site-logo { display: inline-flex; align-items: center; gap: 0.75rem; }
+    .site-logo__badge {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
       border-radius: 9999px;
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
-      color: var(--foreground);
-      font-size: 0.82rem;
+      overflow: hidden;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .site-logo__badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .site-logo__text {
+      font-size: 0.8125rem;
       font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+    }
+    .nav-links { display: none; gap: 2rem; }
+    @media (min-width: 768px) { .nav-links { display: flex; } }
+    .nav-links a {
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--foreground); }
+    .nav-cta {
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      background: var(--pearl-gradient);
+      color: #08080a;
+      font-weight: 700;
+      font-size: 0.85rem;
     }
 
-    .config-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 900px) { .config-layout { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 1.25rem;
-      padding: 1.6rem;
+    /* Hero */
+    .hero-section {
+      min-height: 92svh;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      justify-content: space-between;
+      padding: 7.5rem var(--gutter) 3rem;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 55%, rgba(199, 184, 255, 0.15), transparent 70%),
+        #08080a;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .hero-roles {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(1.35rem, 2.4vw, 3rem);
+      line-height: 1.05;
+    }
+    .hero-desc {
+      max-width: 28rem;
+      color: var(--muted);
+      font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+    }
+    .hero-center {
+      text-align: center;
+      margin-block: 2rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(3rem, 13vw, 15rem);
+      line-height: 0.84;
+    }
+    .hero-sub {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(2.6rem, 11vw, 13rem);
+      line-height: 0.86;
+      margin-top: 0.15em;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 2rem;
     }
 
-    .addons { display: grid; gap: 0.7rem; }
+    /* Marquee */
+    .marquee-section {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: 1.5rem;
+      background: rgba(17, 17, 20, 0.55);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: pearlMarquee 22s linear infinite;
+    }
+    .marquee-group { display: flex; align-items: center; }
+    .marquee-word {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.8vw, 2.8rem);
+      text-transform: uppercase;
+      white-space: nowrap;
+      padding-inline: 1.25rem;
+    }
+    @keyframes pearlMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Packages Configurator */
+    .section {
+      padding: 5.5rem var(--gutter);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .eyebrow__dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: var(--pearl-gradient);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: clamp(2.4rem, 5.5vw, 5rem);
+      line-height: 0.95;
+      margin-bottom: 0.75rem;
+    }
+    .section-lead {
+      color: var(--muted);
+      max-width: 44rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .pkg-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.5rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .pkg-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .pkg-card.is-selected {
+      border-color: var(--pearl-lilac);
+      box-shadow: 0 0 0 1px rgba(199, 184, 255, 0.45), 0 18px 40px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(180deg, rgba(199, 184, 255, 0.09), var(--surface-2));
+    }
+    .pkg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+    .pkg-name { font-size: 1.2rem; font-weight: 700; }
+    .pkg-price { color: var(--pearl-mint); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+    .pkg-fit { font-size: 0.82rem; color: var(--pearl-lilac); text-transform: uppercase; letter-spacing: 0.1em; }
+    .pkg-list { display: grid; gap: 0.45rem; color: var(--muted); font-size: 0.9rem; }
+    .pkg-list li::before { content: "✓ "; color: var(--pearl-mint); }
+    .pkg-pill {
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--line-strong);
+    }
+    .pkg-card.is-selected .pkg-pill {
+      background: var(--pearl-gradient);
+      color: #08080a;
+      border-color: transparent;
+    }
+
+    /* Add-ons + Provider Costs */
+    .config-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1.5rem;
+    }
+    .panel-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem; }
+    .addon-list { display: grid; gap: 0.65rem; }
     .addon-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      padding: 0.85rem 1rem;
-      border-radius: 0.9rem;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
       background: var(--surface-2);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .addon-item input { accent-color: #c7b8ff; width: 1.05rem; height: 1.05rem; }
+    .addon-left { display: flex; align-items: center; gap: 0.65rem; }
+    .addon-cost { color: var(--pearl-sky); font-weight: 700; font-size: 0.84rem; white-space: nowrap; }
+
+    .provider-notes {
+      display: grid;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .provider-notes li {
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px dashed var(--line);
+    }
+
+    /* Email Brief Section (replaces old contact/footer block) */
+    .brief-box {
+      background: linear-gradient(145deg, rgba(199, 184, 255, 0.12), rgba(17, 17, 20, 0.95) 55%);
+      border: 1px solid var(--line-strong);
+      border-radius: 26px;
+      padding: 2rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+    .brief-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .brief-email {
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      font-weight: 800;
+      color: var(--foreground);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brief-estimate {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--pearl-mint);
+    }
+    .brief-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+    .field {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      background: var(--surface);
       border: 1px solid var(--line);
       font-size: 0.92rem;
     }
-
-    .field { display: flex; flex-direction: column; gap: 0.4rem; }
-    .field label { font-size: 0.82rem; color: var(--muted); }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 0.8rem 0.95rem;
-      border-radius: 0.8rem;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--foreground);
-      font-family: inherit;
+    .field:focus { outline: 1px solid var(--pearl-lilac); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      background: var(--pearl-gradient);
+      color: #08080a;
+      font-weight: 800;
+      font-size: 0.95rem;
     }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .brief-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
+    .copy-status { font-size: 0.85rem; color: var(--pearl-mint); min-height: 1.2em; }
 
-    .summary-box {
-      white-space: pre-wrap;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 0.9rem;
-      padding: 1rem;
-      font-size: 0.88rem;
-      line-height: 1.6;
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2rem var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
       color: var(--muted);
+      font-size: 0.85rem;
     }
-
-    .status-text { font-size: 0.85rem; color: var(--holo-b); min-height: 1.2em; }
+    .footer-brand { font-family: var(--font-display); font-size: 1.4rem; color: var(--foreground); text-transform: uppercase; }
   </style>
 </head>
 <body>
+  <div class="preloader" id="preloader">
+    <div class="preloader__brand">PEARLBRUSH STUDIO</div>
+    <div class="preloader__counter"><span id="preloaderCount">0</span><span class="pearl-text">%</span></div>
+  </div>
+
   <header class="site-header">
-    <nav class="site-nav" aria-label="Primary">
-      <a class="site-logo" href="#top">
+    <nav class="site-nav">
+      <a href="#top" class="site-logo">
         <span class="site-logo__badge" aria-hidden="true">
-          <!-- Saturn with crossed paintbrush emblem -->
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="pbHolo" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#b8a8ff" />
-                <stop offset="100%" stop-color="#7de8e6" />
+              <linearGradient id="pbSaturnBrush" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff9ad5" />
+                <stop offset="45%" stop-color="#c7b8ff" />
+                <stop offset="100%" stop-color="#7ef2d6" />
               </linearGradient>
             </defs>
-            <circle cx="32" cy="33" r="13" fill="url(#pbHolo)" opacity="0.92" />
+            <circle cx="32" cy="33" r="13" fill="url(#pbSaturnBrush)" opacity="0.92" />
             <ellipse
               cx="32"
               cy="33"
               rx="25"
               ry="7.5"
               transform="rotate(-22 32 33)"
-              stroke="#f5f5f8"
+              stroke="#f3f1ea"
               stroke-width="2.4"
             />
-            <path
-              d="M15 49L44 20"
-              stroke="#08080a"
-              stroke-width="6.5"
-              stroke-linecap="round"
-            />
-            <path
-              d="M15 49L44 20"
-              stroke="url(#pbHolo)"
-              stroke-width="3.6"
-              stroke-linecap="round"
-            />
+            <path d="M15 49L44 20" stroke="#08080a" stroke-width="6.5" stroke-linecap="round" />
+            <path d="M15 49L44 20" stroke="url(#pbSaturnBrush)" stroke-width="3.6" stroke-linecap="round" />
             <path
               d="M42 15C46.5 13.5 51.5 14.5 53 19C50.5 23.5 46.5 25.5 42.5 23.5L40 21L42 15Z"
-              fill="#f5f5f8"
+              fill="#f3f1ea"
             />
           </svg>
         </span>
-        <span class="site-logo__text">PEARLBRUSH<br />STUDIO</span>
+        <span class="site-logo__text">PEARLBRUSH STUDIO</span>
       </a>
-
       <div class="nav-links">
         <a href="#packages">Packages</a>
-        <a href="#configurator">Configurator</a>
-        <a href="#brief">Brief</a>
+        <a href="#email-brief">Email Brief</a>
       </div>
-
-      <a class="nav-cta" href="#brief">Email Brief</a>
+      <a href="#email-brief" class="nav-cta">Email Brief</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="eyebrow">Orbital Commerce Architecture</div>
-      <h1>Stores built for motion, clarity, and conversion.</h1>
-      <p>
-        Configure your package, select modular add-ons, and generate a ready-to-send email brief
-        with instant clipboard support.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="#packages">Choose Package</a>
-        <a class="btn-ghost" href="#brief">Email Brief ↗</a>
+    <section class="hero-section">
+      <div class="hero-top">
+        <div class="hero-roles">
+          <div>E-Commerce Storefronts</div>
+          <div class="pearl-text">Custom Liquid &amp; UX</div>
+        </div>
+        <p class="hero-desc">
+          Select your package interactively, customize optional add-ons, and send a scoped brief straight to email.
+        </p>
       </div>
+
+      <div class="hero-center">
+        <h1 class="hero-title pearl-text">PEARLBRUSH</h1>
+        <div class="hero-sub">STUDIO</div>
+        <div class="hero-actions">
+          <a href="#packages" class="btn-primary">Choose Package</a>
+          <a href="#email-brief" class="btn-ghost">Email Brief ↗</a>
+        </div>
+      </div>
+
+      <div class="eyebrow"><span class="eyebrow__dot"></span>Scroll to configure</div>
     </section>
+
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-word">Founding $249</span>
+          <span class="marquee-word pearl-text">Pro $500–$1,500</span>
+          <span class="marquee-word">Custom $2,000–$10,000+</span>
+          <span class="marquee-word pearl-text">Shopify • Salla • Zid</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-word">Founding $249</span>
+          <span class="marquee-word pearl-text">Pro $500–$1,500</span>
+          <span class="marquee-word">Custom $2,000–$10,000+</span>
+          <span class="marquee-word pearl-text">Shopify • Salla • Zid</span>
+        </div>
+      </div>
+    </div>
 
     <section class="section" id="packages">
-      <h2 class="section-title">Service Tiers</h2>
-      <p class="section-sub">Select a base tier to update your brief summary automatically.</p>
-      <div class="packages-grid">
-        <article class="pkg-card is-selected" data-pkg="launch" data-label="Founding Launch" data-min="249" data-max="249">
-          <h3>Founding Launch</h3>
-          <div class="pkg-price">$249</div>
-          <p class="section-sub" style="margin:0;">Focused storefront setup, responsive polish, and launch readiness.</p>
+      <div class="eyebrow"><span class="eyebrow__dot"></span>Interactive Package Selector</div>
+      <h2 class="section-title">Choose Your <span class="pearl-text">Build Tier</span></h2>
+      <p class="section-lead">
+        Click any package below to select it. Studio fees exclude third-party platform subscriptions, domains, optional paid themes, and paid apps.
+      </p>
+
+      <div class="packages-grid" id="packagesGrid">
+        <button type="button" class="pkg-card" data-pkg="launch" data-min="249" data-max="249" data-label="Founding Launch ($249)">
+          <div class="pkg-top">
+            <span class="pkg-name">Founding Launch</span>
+            <span class="pkg-price">$249</span>
+          </div>
+          <div class="pkg-fit">Limited starter slot • Core setup</div>
+          <ul class="pkg-list">
+            <li>Mobile-first storefront foundation</li>
+            <li>Essential navigation &amp; 1 revision round</li>
+            <li>Scoped to prevent endless revisions</li>
+          </ul>
+          <span class="pkg-pill">Select Launch</span>
+        </button>
+
+        <button type="button" class="pkg-card is-selected" data-pkg="pro" data-min="500" data-max="1500" data-label="Pro Storefront ($500–$1,500)">
+          <div class="pkg-top">
+            <span class="pkg-name">Pro Storefront</span>
+            <span class="pkg-price">$500 – $1,500</span>
+          </div>
+          <div class="pkg-fit">Emerging &amp; growing brands</div>
+          <ul class="pkg-list">
+            <li>Deep theme customization &amp; Liquid/CSS edits</li>
+            <li>UX optimization &amp; custom landing pages</li>
+            <li>Reviews, email &amp; abandoned cart apps</li>
+            <li>SEO, speed tuning, RTL/Arabic &amp; currencies</li>
+          </ul>
           <span class="pkg-pill">Selected</span>
-        </article>
+        </button>
 
-        <article class="pkg-card" data-pkg="pro" data-label="Pro Storefront" data-min="500" data-max="1500">
-          <h3>Pro Storefront</h3>
-          <div class="pkg-price">$500–$1,500</div>
-          <p class="section-sub" style="margin:0;">Custom visual hierarchy, motion choreography, and conversion sections.</p>
-          <span class="pkg-pill">Select Pro</span>
-        </article>
-
-        <article class="pkg-card" data-pkg="custom" data-label="Custom Flagship" data-min="2000" data-max="10000">
-          <h3>Custom Flagship</h3>
-          <div class="pkg-price">$2,000–$10,000+</div>
-          <p class="section-sub" style="margin:0;">Bespoke interactive systems, multi-view architecture, and priority support.</p>
+        <button type="button" class="pkg-card" data-pkg="custom" data-min="2000" data-max="10000" data-label="Custom Flagship ($2,000–$10,000+)">
+          <div class="pkg-top">
+            <span class="pkg-name">Custom Flagship</span>
+            <span class="pkg-price">$2,000 – $10,000+</span>
+          </div>
+          <div class="pkg-fit">Enterprise &amp; complex operations</div>
+          <ul class="pkg-list">
+            <li>Ground-up UI/UX &amp; custom theme build</li>
+            <li>ERP, inventory &amp; accounting integrations</li>
+            <li>Phased rollout &amp; dedicated QA</li>
+          </ul>
           <span class="pkg-pill">Select Flagship</span>
-        </article>
+        </button>
       </div>
-    </section>
 
-    <section class="section" id="configurator">
-      <h2 class="section-title">Interactive Brief &amp; Configurator</h2>
-      <p class="section-sub">Add scope items, enter your brand details, then copy or email the brief.</p>
-
-      <div class="config-layout" id="brief">
-        <div class="panel">
-          <div class="addons">
+      <div class="config-panel">
+        <div class="panel-box">
+          <div class="panel-title">Optional Add-Ons &amp; Care</div>
+          <div class="addon-list">
             <label class="addon-item">
-              <span><input type="checkbox" class="addon-cb" data-label="Motion System" data-price="150" /> Motion System</span>
-              <span>+$150</span>
+              <span class="addon-left">
+                <input type="checkbox" class="addon-cb" data-min="49" data-max="49" data-suffix="/mo" data-label="Care Retainer ($49/mo)" />
+                <span>Monthly Care Retainer (capped swaps)</span>
+              </span>
+              <span class="addon-cost">$49/mo</span>
             </label>
             <label class="addon-item">
-              <span><input type="checkbox" class="addon-cb" data-label="Custom Product Configurator" data-price="350" /> Custom Product Configurator</span>
-              <span>+$350</span>
+              <span class="addon-left">
+                <input type="checkbox" class="addon-cb" data-min="150" data-max="350" data-suffix="" data-label="Paid Theme ($150–$350)" />
+                <span>Optional Paid Shopify Theme</span>
+              </span>
+              <span class="addon-cost">$150–$350</span>
             </label>
             <label class="addon-item">
-              <span><input type="checkbox" class="addon-cb" data-label="Conversion Audit &amp; Copy" data-price="200" /> Conversion Audit &amp; Copy</span>
-              <span>+$200</span>
+              <span class="addon-left">
+                <input type="checkbox" class="addon-cb" data-min="5" data-max="50" data-suffix="/mo" data-label="Paid Apps ($5–$50/mo)" />
+                <span>Paid Apps Stack</span>
+              </span>
+              <span class="addon-cost">$5–$50/mo</span>
             </label>
-          </div>
-
-          <div class="field">
-            <label for="brandName">Brand / Studio Name</label>
-            <input id="brandName" type="text" placeholder="e.g. Pearlbrush Client" />
-          </div>
-
-          <div class="field">
-            <label for="platformInput">Platform / Stack</label>
-            <input id="platformInput" type="text" placeholder="e.g. Shopify, Custom HTML/JS" />
-          </div>
-
-          <div class="field">
-            <label for="notesInput">Project Notes</label>
-            <textarea id="notesInput" rows="3" placeholder="Timeline, references, key goals..."></textarea>
           </div>
         </div>
 
-        <div class="panel">
-          <h3>Brief Summary</h3>
-          <div class="summary-box" id="summaryBox"></div>
-          <div class="hero-actions">
-            <a class="btn-primary" id="sendEmailBrief" href="mailto:hello@pearlbrush.studio">Open Email Brief</a>
-            <a class="btn-ghost" id="mailtoDirect" href="mailto:hello@pearlbrush.studio">Direct Mailto ↗</a>
-            <button type="button" class="btn-ghost" id="copyBriefBtn">Copy Summary</button>
+        <div class="panel-box">
+          <div class="panel-title">Additional Provider Costs (Not in Studio Fee)</div>
+          <ul class="provider-notes">
+            <li><strong>Shopify Plan:</strong> ~$29–$39/mo (occasional promo offers vary).</li>
+            <li><strong>Domain Name:</strong> ~$10–$15/year.</li>
+            <li><strong>Paid Theme (Optional):</strong> ~$150–$350 one-time.</li>
+            <li><strong>Paid Apps:</strong> ~$5–$50/mo depending on features.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="brief-box" id="email-brief">
+        <div class="brief-meta">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.35rem;"><span class="eyebrow__dot"></span>Direct Email Brief</div>
+            <a href="mailto:pearlbrush4230@gmail.com" class="brief-email" id="mailtoDirect">pearlbrush4230@gmail.com ↗</a>
           </div>
-          <div class="status-text" id="copyStatus"></div>
+          <div class="brief-estimate" id="estimateReadout">Selected: Pro Storefront ($500–$1,500)</div>
+        </div>
+
+        <div class="brief-fields">
+          <input type="text" class="field" id="brandName" placeholder="Your brand / store name" />
+          <input type="text" class="field" id="platformInput" placeholder="Platform (Shopify, Salla, Zid)" />
+          <input type="text" class="field" id="notesInput" placeholder="Languages (AR/EN RTL), launch timeline..." />
+        </div>
+
+        <div class="brief-actions">
+          <a href="#" class="btn-primary" id="sendEmailBrief">Send Email Brief ↗</a>
+          <button type="button" class="btn-ghost" id="copyBriefBtn">Copy Summary</button>
+          <span class="copy-status" id="copyStatus"></span>
         </div>
       </div>
     </section>
   </main>
 
+  <footer class="site-footer">
+    <div class="footer-brand">PEARLBRUSH STUDIO</div>
+    <div>© 2026 PEARLBRUSH STUDIO • pearlbrush4230@gmail.com</div>
+  </footer>
+
   <script type="module">
     import Lenis from "lenis";
-
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
+  </script>
 
+  <script>
+    // Preloader
+    const preloader = document.getElementById("preloader");
+    const countEl = document.getElementById("preloaderCount");
+    let current = 0;
+    const timer = setInterval(() => {
+      current += Math.ceil((100 - current) * 0.25);
+      if (current >= 100) {
+        current = 100;
+        clearInterval(timer);
+        setTimeout(() => preloader.classList.add("is-fading"), 120);
+        setTimeout(() => preloader.classList.add("is-wiping"), 320);
+        setTimeout(() => preloader.classList.add("is-done"), 950);
+      }
+      countEl.textContent = current;
+    }, 45);
+
+    // Interactive package + add-on configurator
     const pkgCards = document.querySelectorAll(".pkg-card");
     const addonCbs = document.querySelectorAll(".addon-cb");
-    const brandName = document.getElementById("brandName");
-    const platformInput = document.getElementById("platformInput");
-    const notesInput = document.getElementById("notesInput");
-    const summaryBox = document.getElementById("summaryBox");
+    const estimateReadout = document.getElementById("estimateReadout");
     const sendEmailBrief = document.getElementById("sendEmailBrief");
     const mailtoDirect = document.getElementById("mailtoDirect");
     const copyBriefBtn = document.getElementById("copyBriefBtn");
     const copyStatus = document.getElementById("copyStatus");
+    const brandName = document.getElementById("brandName");
+    const platformInput = document.getElementById("platformInput");
+    const notesInput = document.getElementById("notesInput");
 
     let selectedPkg = {
-      label: "Founding Launch",
-      min: 249,
-      max: 249
+      label: "Pro Storefront ($500–$1,500)",
+      min: 500,
+      max: 1500
     };
 
+    function formatUsd(n) {
+      return "$" + Number(n).toLocaleString("en-US");
+    }
+
     function buildSummary() {
-      const selectedAddons = [...addonCbs].filter((cb) => cb.checked);
-      const addonTotal = selectedAddons.reduce((sum, cb) => sum + Number(cb.dataset.price), 0);
-      const minTotal = selectedPkg.min + addonTotal;
-      const maxTotal = selectedPkg.max + addonTotal;
-      const estimate = minTotal === maxTotal
-        ? `$${minTotal.toLocaleString()}`
-        : `$${minTotal.toLocaleString()}–$${maxTotal.toLocaleString()}${selectedPkg.pkg === "custom" ? "+" : ""}`;
+      const activeAddons = [...addonCbs].filter((cb) => cb.checked);
+      const addonLabels = activeAddons.map((cb) => cb.dataset.label);
 
-      const addonNames = selectedAddons.length
-        ? selectedAddons.map((cb) => cb.dataset.label).join(", ")
-        : "None";
+      const oneTimeMin = selectedPkg.min + activeAddons
+        .filter((cb) => cb.dataset.suffix !== "/mo")
+        .reduce((sum, cb) => sum + Number(cb.dataset.min), 0);
 
-      const body = [
-        "PEARLBRUSH STUDIO — PROJECT BRIEF",
-        `Brand: ${brandName.value.trim() || "Not specified"}`,
-        `Platform: ${platformInput.value.trim() || "Not specified"}`,
+      const oneTimeMax = selectedPkg.max + activeAddons
+        .filter((cb) => cb.dataset.suffix !== "/mo")
+        .reduce((sum, cb) => sum + Number(cb.dataset.max), 0);
+
+      const monthlyMin = activeAddons
+        .filter((cb) => cb.dataset.suffix === "/mo")
+        .reduce((sum, cb) => sum + Number(cb.dataset.min), 0);
+
+      const monthlyMax = activeAddons
+        .filter((cb) => cb.dataset.suffix === "/mo")
+        .reduce((sum, cb) => sum + Number(cb.dataset.max), 0);
+
+      const estText = oneTimeMin === oneTimeMax
+        ? formatUsd(oneTimeMin)
+        : `${formatUsd(oneTimeMin)}–${formatUsd(oneTimeMax)}${selectedPkg.max >= 10000 ? "+" : ""}`;
+
+      const monthlyText = monthlyMin > 0
+        ? ` + ${monthlyMin === monthlyMax ? formatUsd(monthlyMin) : `${formatUsd(monthlyMin)}–${formatUsd(monthlyMax)}`}/mo`
+        : "";
+
+      estimateReadout.textContent = `Selected: ${selectedPkg.label} • Est: ${estText}${monthlyText}`;
+
+      const lines = [
+        "PEARLBRUSH STUDIO — Project Brief",
         `Package: ${selectedPkg.label}`,
-        `Add-ons: ${addonNames}`,
-        `Estimated Range: ${estimate}`,
-        `Notes: ${notesInput.value.trim() || "None"}`
-      ].join("\n");
+        `Add-ons: ${addonLabels.length ? addonLabels.join(", ") : "None"}`,
+        `Estimated Total: ${estText}${monthlyText}`,
+        `Brand: ${brandName.value.trim() || "—"}`,
+        `Platform: ${platformInput.value.trim() || "—"}`,
+        `Notes: ${notesInput.value.trim() || "—"}`
+      ];
 
-      summaryBox.textContent = body;
-
-      const subject = encodeURIComponent(`Brief — ${brandName.value.trim() || selectedPkg.label}`);
-      const href = `mailto:hello@pearlbrush.studio?subject=${subject}&body=${encodeURIComponent(body)}`;
+      const body = lines.join("\n");
+      const subject = `PEARLBRUSH STUDIO Brief — ${selectedPkg.label}`;
+      const href = `mailto:pearlbrush4230@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       sendEmailBrief.href = href;
       mailtoDirect.href = href;
       return body;
@@ -547,7 +764,6 @@
         card.classList.add("is-selected");
         card.querySelector(".pkg-pill").textContent = "Selected";
         selectedPkg = {
-          pkg: card.dataset.pkg,
           label: card.dataset.label,
           min: Number(card.dataset.min),
           max: Number(card.dataset.max)
