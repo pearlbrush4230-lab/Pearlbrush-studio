@@ -70,21 +70,12 @@
             0% { transform: translateX(0%); }
             100% { transform: translateX(50%); }
         }
-        @keyframes marquee-scroll-reverse {
-            0% { transform: translateX(50%); }
-            100% { transform: translateX(0%); }
-        }
         .animate-marquee {
             display: flex;
             width: max-content;
             animation: marquee-scroll 22s linear infinite;
         }
-        .animate-marquee-fast {
-            display: flex;
-            width: max-content;
-            animation: marquee-scroll-reverse 18s linear infinite;
-        }
-        .animate-marquee:hover, .animate-marquee-fast:hover { animation-play-state: paused; }
+        .animate-marquee:hover { animation-play-state: paused; }
 
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
@@ -98,7 +89,7 @@
     <!-- ==================== شريط معاينة استوديو ==================== -->
     <div class="bg-[#211815] border-b border-blossom/30 text-xs text-inkSoft">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
-            <span class="truncate">معاينة مبدئية مصممة لـ <strong class="text-blossom">كوب وكنبة</strong> بواسطة <strong class="text-ink">Pearlbrush Studio</strong> — الطلب يُحوّل مباشرة إلى مسودة واتساب.</span>
+            <span class="truncate">معاينة مبدئية مصممة لـ <strong class="text-blossom">كوب وكنبة</strong> بواسطة <strong class="text-ink">Pearlbrush Studio</strong> — الطلب يُحوّل مباشرة إلى مسودة واتساب أو بريد.</span>
             <button onclick="openWhatsAppBrief()" class="shrink-0 underline underline-offset-4 text-blossom hover:text-white">
                 تخصيص الصفحة ←
             </button>
@@ -156,7 +147,7 @@
                     <div class="pt-2 space-y-3 border-r-4 border-blossom pr-5">
                         <h2 id="hero-title" class="font-cairo font-bold text-2xl sm:text-3xl text-ink">V60 إثيوبي مقطر</h2>
                         <p id="hero-desc" class="text-inkSoft text-base leading-relaxed max-w-md">
-                            إيحاءات زهرية وحمضية متوازنة تُحضّر عند الطلب، مع إمكانية تجميع طلبك وإرساله مباشرة للبار عبر واتساب.
+                            إيحاءات زهرية وحمضية متوازنة تُحضّر عند الطلب، مع إمكانية تجميع طلبك وإرساله مباشرة للبار عبر واتساب أو البريد.
                         </p>
                         <div class="flex items-center gap-4 text-xs font-bold text-ink pt-1">
                             <span id="hero-cal" class="px-3 py-1 rounded-full bg-[#211815] border border-carrot/40 text-blossom">☕ تحضير يدوي</span>
@@ -282,7 +273,7 @@
                 <div class="space-y-2 text-center sm:text-right">
                     <span class="text-xs font-extrabold text-blossom">الفرع الرئيسي — جدة</span>
                     <h3 class="font-cairo font-black text-3xl text-white">حي السلامة — شارع اليمامة</h3>
-                    <p class="text-sm text-white/85">مفتوح يومياً • استلام سريع عبر تنسيق واتساب</p>
+                    <p class="text-sm text-white/85">مفتوح يومياً • استلام سريع عبر تنسيق واتساب أو البريد</p>
                 </div>
                 <button onclick="openWhatsAppBrief()" class="px-7 py-3.5 rounded-full bg-blossom text-lavender font-cairo font-extrabold text-sm hover:bg-white transition-colors shrink-0">
                     إرسال طلب مسبق
@@ -295,8 +286,8 @@
     <footer class="bg-sunset-footer text-white py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <span class="font-cairo font-black text-xl">كوب وكنبة</span>
-            <span class="text-white/85">معاينة تجريبية من Pearlbrush Studio • تُحدّث بيانات التواصل حسب اعتماد المقهى</span>
-            <button onclick="openWhatsAppBrief()" class="px-4 py-2 rounded-full bg-lavender/80 border border-blossom/40 font-bold hover:bg-lavender">تواصل واتساب</button>
+            <span class="text-white/85">معاينة تجريبية من Pearlbrush Studio • pearlbrush4230@gmail.com</span>
+            <button onclick="openWhatsAppBrief()" class="px-4 py-2 rounded-full bg-lavender/80 border border-blossom/40 font-bold hover:bg-lavender">تواصل واتساب / بريد</button>
         </div>
     </footer>
 
@@ -304,7 +295,7 @@
     <div id="draft-backdrop" onclick="toggleDraft(false)" class="fixed inset-0 bg-black/65 z-50 hidden"></div>
     <aside id="draft-drawer" class="fixed top-0 left-0 h-full w-full max-w-sm bg-[#211815] border-r border-blossom/40 z-50 -translate-x-full transition-transform duration-300 flex flex-col">
         <div class="p-6 border-b border-carrot/35 flex items-center justify-between bg-lavender">
-            <h3 class="font-cairo font-black text-xl">مسودة الطلب (واتساب)</h3>
+            <h3 class="font-cairo font-black text-xl">مسودة الطلب</h3>
             <button onclick="toggleDraft(false)" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div id="draft-items" class="flex-1 overflow-y-auto p-6 space-y-3 text-sm"></div>
@@ -313,35 +304,93 @@
                 <span>الإجمالي التقديري</span>
                 <span id="draft-total" class="text-blossom">0 SAR</span>
             </div>
-            <button onclick="sendDraftToWhatsApp()" class="w-full py-3.5 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-extrabold text-sm transition-colors">
-                إرسال المسودة عبر واتساب
+            <textarea id="draft-preview-text" rows="3" readonly class="w-full px-3 py-2 rounded-xl bg-[#211815] border border-carrot/35 text-xs text-inkSoft focus:outline-none"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="sendDraftToWhatsApp()" class="py-3 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-extrabold text-xs transition-colors">
+                    فتح واتساب
+                </button>
+                <button onclick="copyDraftText()" class="py-3 rounded-full bg-[#211815] border border-blossom text-blossom hover:bg-blossom hover:text-lavender font-cairo font-extrabold text-xs transition-colors">
+                    نسخ المسودة
+                </button>
+            </div>
+            <button onclick="sendDraftByEmail()" class="w-full py-2.5 rounded-full bg-transparent border border-carrot/60 text-ink hover:bg-carrot/20 font-cairo font-bold text-xs transition-colors">
+                إرسال بالبريد إلى pearlbrush4230@gmail.com
             </button>
         </div>
     </aside>
 
-    <!-- ==================== نافذة ملخص واتساب ==================== -->
+    <!-- ==================== نافذة ملخص واتساب / بريد ==================== -->
     <div id="wa-backdrop" onclick="closeWhatsAppBrief()" class="fixed inset-0 bg-black/65 z-50 hidden"></div>
     <div id="wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
         <div class="w-full max-w-md bg-[#211815] rounded-[2rem] border border-blossom/50 overflow-hidden" onclick="event.stopPropagation()">
             <div class="p-5 bg-lavender border-b border-carrot/35 flex items-center justify-between">
-                <h3 class="font-cairo font-black text-lg">إرسال طلب أو ملاحظة لواتساب</h3>
+                <h3 class="font-cairo font-black text-lg">إرسال طلب أو ملاحظة</h3>
                 <button onclick="closeWhatsAppBrief()" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="submitWhatsAppBrief(event)" class="p-6 space-y-4">
                 <textarea id="wa-brief" rows="4" required placeholder="اكتب طلبك أو ملاحظتك لفريق كوب وكنبة..." class="w-full px-4 py-3 rounded-xl bg-lavender border border-carrot/40 text-sm text-ink focus:outline-none"></textarea>
-                <button type="submit" class="w-full py-3 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-extrabold text-sm transition-colors">فتح واتساب</button>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="submit" class="py-3 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-extrabold text-xs transition-colors">
+                        فتح واتساب
+                    </button>
+                    <button type="button" onclick="copyBriefText()" class="py-3 rounded-full bg-lavender border border-blossom text-blossom hover:bg-blossom hover:text-lavender font-cairo font-extrabold text-xs transition-colors">
+                        نسخ المسودة
+                    </button>
+                </div>
+                <button type="button" onclick="sendBriefByEmail()" class="w-full py-2.5 rounded-full bg-transparent border border-carrot/60 text-ink hover:bg-carrot/20 font-cairo font-bold text-xs transition-colors">
+                    إرسال بالبريد إلى pearlbrush4230@gmail.com
+                </button>
             </form>
         </div>
     </div>
 
+    <!-- ==================== تنبيه نسخ / إرسال ==================== -->
+    <div id="status-toast" class="fixed bottom-5 right-5 z-50 bg-lavender text-ink border border-blossom px-4 py-2.5 rounded-full text-xs font-cairo font-bold shadow-xl hidden"></div>
+
     <script>
         lucide.createIcons();
 
-        // استبدل هذا الرقم برقم التجربة الخاص بـ Pearlbrush Studio قبل الإرسال
-        const WA_PHONE = '966551199205';
+        const WA_PHONE = '';
+        const STUDIO_EMAIL = 'pearlbrush4230@gmail.com';
+
+        function openWhatsAppUrl(msg) {
+            const url = WA_PHONE
+                ? `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`
+                : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openEmailUrl(subject, body) {
+            const mailto = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailto;
+        }
+
+        function showStatus(text) {
+            const el = document.getElementById('status-toast');
+            el.textContent = text;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+
+        async function copyText(text) {
+            if (!text.trim()) return showStatus('لا توجد مسودة لنسخها بعد.');
+            try {
+                await navigator.clipboard.writeText(text);
+                showStatus('تم نسخ المسودة بنجاح.');
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showStatus('تم نسخ المسودة بنجاح.');
+            }
+        }
 
         const heroItems = [
-            { title: 'V60 إثيوبي مقطر', price: 26, cal: '☕ تحضير يدوي', rating: '★ تقييم مرتفع', desc: 'إيحاءات زهرية وحمضية متوازنة تُحضّر عند الطلب، مع إمكانية تجميع طلبك وإرساله مباشرة للبار عبر واتساب.', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85' },
+            { title: 'V60 إثيوبي مقطر', price: 26, cal: '☕ تحضير يدوي', rating: '★ تقييم مرتفع', desc: 'إيحاءات زهرية وحمضية متوازنة تُحضّر عند الطلب، مع إمكانية تجميع طلبك وإرساله مباشرة للبار عبر واتساب أو البريد.', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85' },
             { title: 'إسبريسو مزدوج', price: 18, cal: '☕ استخلاص سريع', rating: '★ الأكثر طلباً', desc: 'قوام غني مع لمسة كاكاو محمّص.', img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85' },
             { title: 'محصول البيت 250 جم', price: 64, cal: '🫘 تحميص محلي', rating: '★ مناسب للتقطير', desc: 'عبوة منزلية لتحضير القهوة المختصة في أي وقت.', img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=85' }
         ];
@@ -421,12 +470,20 @@
             renderDraft();
             toggleDraft(true);
         }
+        function buildDraftMessage() {
+            if (!draft.length) return '';
+            const lines = draft.map(i => `- ${i.qty}× ${i.name} (${i.qty * i.price} SAR)`).join('\n');
+            const total = draft.reduce((s, i) => s + i.qty * i.price, 0);
+            return `مسودة طلب — كوب وكنبة (جدة)\n${lines}\nالإجمالي التقديري: ${total} SAR`;
+        }
         function renderDraft() {
             document.getElementById('draft-badge').textContent = draft.reduce((s, i) => s + i.qty, 0);
             document.getElementById('draft-total').textContent = draft.reduce((s, i) => s + i.price * i.qty, 0) + ' SAR';
             const box = document.getElementById('draft-items');
+            const preview = document.getElementById('draft-preview-text');
             if (!draft.length) {
                 box.innerHTML = '<p class="text-inkSoft/60 text-center py-10">أضف أصنافاً لتجهيز مسودة طلب واتساب.</p>';
+                preview.value = '';
                 return;
             }
             box.innerHTML = draft.map((item, idx) => `
@@ -438,17 +495,24 @@
                     <button onclick="draft.splice(${idx},1);renderDraft();" class="text-xs font-bold text-carrot">حذف</button>
                 </div>
             `).join('');
+            preview.value = buildDraftMessage();
         }
         function toggleDraft(open) {
             document.getElementById('draft-backdrop').classList.toggle('hidden', !open);
             document.getElementById('draft-drawer').classList.toggle('-translate-x-full', !open);
         }
         function sendDraftToWhatsApp() {
-            if (!draft.length) return openWhatsAppBrief();
-            const lines = draft.map(i => `- ${i.qty}× ${i.name} (${i.qty * i.price} SAR)`).join('\n');
-            const total = draft.reduce((s, i) => s + i.qty * i.price, 0);
-            const msg = `مسودة طلب — كوب وكنبة (جدة)\n${lines}\nالإجمالي التقديري: ${total} SAR`;
-            window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+            const msg = buildDraftMessage();
+            if (!msg) return openWhatsAppBrief();
+            openWhatsAppUrl(msg);
+        }
+        function copyDraftText() {
+            copyText(buildDraftMessage() || document.getElementById('draft-preview-text').value);
+        }
+        function sendDraftByEmail() {
+            const msg = buildDraftMessage();
+            if (!msg) return showStatus('أضف أصنافاً أولاً لإرسال المسودة.');
+            openEmailUrl('مسودة طلب — كوب وكنبة (جدة)', msg);
         }
         function openWhatsAppBrief() {
             document.getElementById('wa-backdrop').classList.remove('hidden');
@@ -465,8 +529,18 @@
         function submitWhatsAppBrief(e) {
             e.preventDefault();
             const text = document.getElementById('wa-brief').value.trim();
-            window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent('كوب وكنبة — ' + text)}`, '_blank', 'noopener,noreferrer');
+            if (!text) return;
+            openWhatsAppUrl('كوب وكنبة — ' + text);
             closeWhatsAppBrief();
+        }
+        function copyBriefText() {
+            const text = document.getElementById('wa-brief').value.trim();
+            copyText(text ? 'كوب وكنبة — ' + text : '');
+        }
+        function sendBriefByEmail() {
+            const text = document.getElementById('wa-brief').value.trim();
+            if (!text) return showStatus('اكتب نص الطلب أو الملاحظة أولاً.');
+            openEmailUrl('طلب / ملاحظة — كوب وكنبة (جدة)', text);
         }
 
         renderHeroThumbs();
