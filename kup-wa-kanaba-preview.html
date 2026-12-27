@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كوب وكنبة | مقهى ومحمصة قهوة مختصة — جدة</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        carrot: '#C85A32',      // كهرماني التحميص
+                        blossom: '#E3A83B',     // شامبانيا / كريما
+                        lavender: '#140F0D',    // إسبريسو داكن
+                        ink: '#F8EFE8',         // كريمي دافئ
+                        inkSoft: '#D5C3B6',     // رمادي دافئ
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #140F0D;
+            color: #F8EFE8;
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display { font-family: 'Cairo', sans-serif; }
+
+        .bg-sunset-hero {
+            background: linear-gradient(135deg, #C85A32 0%, #4A2113 58%, #140F0D 100%);
+        }
+        .bg-sunset-soft {
+            background: radial-gradient(circle at 25% 20%, rgba(200, 90, 50, 0.28), transparent 45%),
+                        linear-gradient(180deg, #140F0D 0%, #1D1512 55%, #140F0D 100%);
+        }
+        .bg-sunset-marquee {
+            background: linear-gradient(90deg, #C85A32 0%, #E3A83B 50%, #C85A32 100%);
+        }
+        .bg-sunset-footer {
+            background: linear-gradient(160deg, #2A1610 0%, #C85A32 55%, #4A2113 100%);
+        }
+
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .text-outline-white {
+            -webkit-text-stroke: 2px rgba(248, 239, 232, 0.65);
+            color: transparent;
+        }
+
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+        @keyframes marquee-scroll-reverse {
+            0% { transform: translateX(50%); }
+            100% { transform: translateX(0%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 22s linear infinite;
+        }
+        .animate-marquee-fast {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll-reverse 18s linear infinite;
+        }
+        .animate-marquee:hover, .animate-marquee-fast:hover { animation-play-state: paused; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-lavender text-ink antialiased selection:bg-carrot selection:text-white">
+
+    <!-- ==================== شريط معاينة استوديو ==================== -->
+    <div class="bg-[#211815] border-b border-blossom/30 text-xs text-inkSoft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+            <span class="truncate">معاينة مبدئية مصممة لـ <strong class="text-blossom">كوب وكنبة</strong> بواسطة <strong class="text-ink">Pearlbrush Studio</strong> — الطلب يُحوّل مباشرة إلى مسودة واتساب.</span>
+            <button onclick="openWhatsAppBrief()" class="shrink-0 underline underline-offset-4 text-blossom hover:text-white">
+                تخصيص الصفحة ←
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 1. الشريط العلوي ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-lavender/90 backdrop-blur-md border-b border-carrot/35">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-carrot to-blossom flex items-center justify-center shadow-lg shadow-carrot/30 group-hover:scale-105 transition-transform">
+                    <i data-lucide="coffee" class="w-6 h-6 text-lavender"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-cairo font-black text-xl tracking-wide text-ink">كوب وكنبة</span>
+                    <span class="text-[10px] tracking-[0.14em] text-blossom font-bold">مقهى ومحمصة • جدة</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center bg-[#211815] rounded-full p-1.5 shadow-lg border border-carrot/30">
+                <a href="#hero" class="px-5 py-2 rounded-full text-sm font-bold bg-carrot text-white">الرئيسية</a>
+                <a href="#menu" class="px-5 py-2 rounded-full text-sm font-bold text-inkSoft hover:text-blossom">المنيو</a>
+                <a href="#popular" class="px-5 py-2 rounded-full text-sm font-bold text-inkSoft hover:text-blossom">الأكثر طلباً</a>
+                <a href="#branches" class="px-5 py-2 rounded-full text-sm font-bold text-inkSoft hover:text-blossom">الفرع</a>
+            </nav>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="openWhatsAppBrief()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#211815] border border-blossom/50 hover:border-carrot text-ink hover:text-blossom transition-colors text-xs font-cairo font-bold">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-blossom"></i>
+                    طلب عبر واتساب
+                </button>
+                <button onclick="toggleDraft(true)" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-carrot hover:bg-blossom text-white hover:text-lavender font-cairo font-extrabold text-xs shadow-lg transition-all">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span>مسودة الطلب</span>
+                    <span id="draft-badge" class="min-w-[20px] h-5 px-1 rounded-full bg-blossom text-lavender text-xs font-black flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. الواجهة الرئيسية ==================== -->
+    <section id="hero" class="relative overflow-hidden pt-8 pb-16 lg:pt-12 lg:pb-24 bg-sunset-soft">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6 z-10">
+                    <p class="text-blossom font-bold text-sm sm:text-base flex items-center gap-2">
+                        <span class="w-6 h-[2.5px] bg-carrot inline-block rounded-full"></span>
+                        تحميص دفعات صغيرة • جلسة هادئة في السلامة
+                    </p>
+
+                    <h1 class="font-cairo font-black text-5xl sm:text-6xl lg:text-7xl leading-tight text-ink">
+                        قهوة مختصة <span class="text-carrot">بإيقاع</span> يليق بيومك
+                    </h1>
+
+                    <div class="pt-2 space-y-3 border-r-4 border-blossom pr-5">
+                        <h2 id="hero-title" class="font-cairo font-bold text-2xl sm:text-3xl text-ink">V60 إثيوبي مقطر</h2>
+                        <p id="hero-desc" class="text-inkSoft text-base leading-relaxed max-w-md">
+                            إيحاءات زهرية وحمضية متوازنة تُحضّر عند الطلب، مع إمكانية تجميع طلبك وإرساله مباشرة للبار عبر واتساب.
+                        </p>
+                        <div class="flex items-center gap-4 text-xs font-bold text-ink pt-1">
+                            <span id="hero-cal" class="px-3 py-1 rounded-full bg-[#211815] border border-carrot/40 text-blossom">☕ تحضير يدوي</span>
+                            <span id="hero-rating" class="px-3 py-1 rounded-full bg-[#211815] border border-carrot/40 text-ink">★ تقييم مرتفع</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-6 pt-2">
+                        <div>
+                            <span class="block text-xs text-inkSoft font-bold mb-0.5">السعر</span>
+                            <span id="hero-price" class="font-cairo font-black text-3xl text-blossom">26 SAR</span>
+                        </div>
+                        <button onclick="addHeroItemToDraft()" class="px-8 py-3.5 rounded-full bg-carrot text-white font-cairo font-extrabold text-sm sm:text-base hover:bg-blossom hover:text-lavender transition-all shadow-xl flex items-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            إضافة لمسودة الواتساب
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-carrot/25 text-xs">
+                        <div><span class="font-extrabold text-blossom">#01</span><p class="font-bold text-ink mt-0.5">تحميص طازج</p></div>
+                        <div><span class="font-extrabold text-blossom">#02</span><p class="font-bold text-ink mt-0.5">محاصيل مختارة</p></div>
+                        <div><span class="font-extrabold text-blossom">#03</span><p class="font-bold text-ink mt-0.5">تقطير V60</p></div>
+                        <div><span class="font-extrabold text-blossom">#04</span><p class="font-bold text-ink mt-0.5">حجز مسبق واتساب</p></div>
+                    </div>
+
+                    <div class="pt-3">
+                        <div class="inline-flex items-center gap-4 bg-sunset-hero border border-blossom/40 rounded-full p-2.5 px-5 shadow-2xl">
+                            <span class="text-xs font-bold text-ink hidden sm:inline">اختر المحصول:</span>
+                            <div class="flex items-center gap-3" id="hero-thumbnails"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 relative flex justify-center lg:justify-start">
+                    <div class="relative w-full max-w-[440px] h-[500px] sm:h-[580px] rounded-[3rem] bg-sunset-hero border border-blossom/30 shadow-2xl flex items-center justify-end overflow-visible">
+                        <div class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 flex gap-2 select-none pointer-events-none z-10">
+                            <span class="vertical-text font-cairo font-black text-6xl sm:text-7xl text-ink/90 tracking-widest">تحميص</span>
+                            <span class="vertical-text font-cairo font-black text-6xl sm:text-7xl text-outline-white tracking-widest">جدة</span>
+                        </div>
+
+                        <div class="absolute -right-4 sm:-right-16 top-1/2 -translate-y-1/2 w-[270px] h-[360px] sm:w-[320px] sm:h-[430px] z-20 float-slow">
+                            <div class="w-full h-full rounded-[2.5rem] overflow-hidden border-4 border-blossom/80 shadow-2xl bg-[#211815]">
+                                <img id="hero-img"
+                                     src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85"
+                                     alt="تحضير قهوة مختصة"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <div class="absolute -bottom-4 right-6 bg-[#211815] text-blossom px-4 py-2 rounded-full shadow-xl border border-blossom/50 font-cairo font-bold text-xs flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-carrot animate-pulse"></span>
+                                جاهز للطلب المسبق
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. المنيو ==================== -->
+    <section id="menu" class="py-16 lg:py-24 bg-[#191210] border-y border-carrot/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center mb-14">
+                <div class="flex flex-wrap justify-center items-center gap-2 bg-sunset-hero border border-blossom/30 p-2 rounded-full shadow-2xl">
+                    <button onclick="switchCategory('coffee')" data-cat="coffee" class="cat-tab px-6 py-2.5 rounded-full text-sm font-cairo font-extrabold bg-blossom text-lavender">القهوة والمحاصيل</button>
+                    <button onclick="switchCategory('bowls')" data-cat="bowls" class="cat-tab px-6 py-2.5 rounded-full text-sm font-cairo font-bold text-ink hover:bg-white/10">أطباق خفيفة</button>
+                    <button onclick="switchCategory('drinks')" data-cat="drinks" class="cat-tab px-6 py-2.5 rounded-full text-sm font-cairo font-bold text-ink hover:bg-white/10">مشروبات باردة</button>
+                </div>
+            </div>
+
+            <div class="relative flex items-center">
+                <button onclick="shiftCarousel(-1)" class="hidden sm:flex shrink-0 w-12 h-12 rounded-full bg-[#211815] text-ink border border-blossom/40 hover:bg-carrot items-center justify-center ml-4" aria-label="السابق">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+                <div id="carousel-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-center w-full min-h-[420px]"></div>
+                <button onclick="shiftCarousel(1)" class="hidden sm:flex shrink-0 w-12 h-12 rounded-full bg-[#211815] text-ink border border-blossom/40 hover:bg-carrot items-center justify-center mr-4" aria-label="التالي">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== شريط متحرك ==================== -->
+    <div class="w-full bg-sunset-marquee border-y-2 border-blossom/50 py-3.5 overflow-hidden">
+        <div class="animate-marquee font-cairo font-black text-xl sm:text-2xl text-lavender whitespace-nowrap flex gap-10">
+            <span>كوب وكنبة</span><span>•</span><span>مقهى ومحمصة</span><span>•</span><span>حي السلامة — جدة</span><span>•</span>
+            <span>كوب وكنبة</span><span>•</span><span>مقهى ومحمصة</span><span>•</span><span>حي السلامة — جدة</span><span>•</span>
+        </div>
+    </div>
+
+    <!-- ==================== 4. الأكثر طلباً ==================== -->
+    <section id="popular" class="py-16 lg:py-24 bg-lavender">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center mb-14">
+                <span class="bg-carrot text-white font-cairo font-black text-2xl sm:text-3xl px-10 py-3 rounded-full shadow-xl">الأكثر طلباً</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-[#211815] rounded-[2rem] p-6 border border-carrot/40 text-center space-y-4">
+                    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=85" alt="إسبريسو مزدوج" class="w-full h-44 object-cover rounded-2xl">
+                    <h3 class="font-cairo font-black text-xl">إسبريسو مزدوج</h3>
+                    <p class="text-blossom font-extrabold">18 SAR</p>
+                    <button onclick="addToDraft('إسبريسو مزدوج', 18)" class="w-full py-2.5 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-bold text-sm transition-colors">إضافة للمسودة</button>
+                </div>
+                <div class="bg-[#211815] rounded-[2rem] p-6 border border-carrot/40 text-center space-y-4">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=700&q=85" alt="محصول البيت 250 جم" class="w-full h-44 object-cover rounded-2xl">
+                    <h3 class="font-cairo font-black text-xl">محصول البيت 250 جم</h3>
+                    <p class="text-blossom font-extrabold">64 SAR</p>
+                    <button onclick="addToDraft('محصول البيت 250 جم', 64)" class="w-full py-2.5 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-bold text-sm transition-colors">إضافة للمسودة</button>
+                </div>
+                <div class="bg-[#211815] rounded-[2rem] p-6 border border-carrot/40 text-center space-y-4">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85" alt="صحن فطور خفيف" class="w-full h-44 object-cover rounded-2xl">
+                    <h3 class="font-cairo font-black text-xl">صحن فطور خفيف</h3>
+                    <p class="text-blossom font-extrabold">42 SAR</p>
+                    <button onclick="addToDraft('صحن فطور خفيف', 42)" class="w-full py-2.5 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-bold text-sm transition-colors">إضافة للمسودة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. الفرع ==================== -->
+    <section id="branches" class="py-16 bg-[#191210] border-t border-carrot/30">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-sunset-hero border border-blossom/35 rounded-[2rem] p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center sm:text-right">
+                    <span class="text-xs font-extrabold text-blossom">الفرع الرئيسي — جدة</span>
+                    <h3 class="font-cairo font-black text-3xl text-white">حي السلامة — شارع اليمامة</h3>
+                    <p class="text-sm text-white/85">مفتوح يومياً • استلام سريع عبر تنسيق واتساب</p>
+                </div>
+                <button onclick="openWhatsAppBrief()" class="px-7 py-3.5 rounded-full bg-blossom text-lavender font-cairo font-extrabold text-sm hover:bg-white transition-colors shrink-0">
+                    إرسال طلب مسبق
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== الفوتر ==================== -->
+    <footer class="bg-sunset-footer text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <span class="font-cairo font-black text-xl">كوب وكنبة</span>
+            <span class="text-white/85">معاينة تجريبية من Pearlbrush Studio • تُحدّث بيانات التواصل حسب اعتماد المقهى</span>
+            <button onclick="openWhatsAppBrief()" class="px-4 py-2 rounded-full bg-lavender/80 border border-blossom/40 font-bold hover:bg-lavender">تواصل واتساب</button>
+        </div>
+    </footer>
+
+    <!-- ==================== درج مسودة الطلب (بديل السلة الوهمية) ==================== -->
+    <div id="draft-backdrop" onclick="toggleDraft(false)" class="fixed inset-0 bg-black/65 z-50 hidden"></div>
+    <aside id="draft-drawer" class="fixed top-0 left-0 h-full w-full max-w-sm bg-[#211815] border-r border-blossom/40 z-50 -translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-carrot/35 flex items-center justify-between bg-lavender">
+            <h3 class="font-cairo font-black text-xl">مسودة الطلب (واتساب)</h3>
+            <button onclick="toggleDraft(false)" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="draft-items" class="flex-1 overflow-y-auto p-6 space-y-3 text-sm"></div>
+        <div class="p-6 border-t border-carrot/35 bg-lavender space-y-3">
+            <div class="flex justify-between font-cairo font-bold text-lg">
+                <span>الإجمالي التقديري</span>
+                <span id="draft-total" class="text-blossom">0 SAR</span>
+            </div>
+            <button onclick="sendDraftToWhatsApp()" class="w-full py-3.5 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-extrabold text-sm transition-colors">
+                إرسال المسودة عبر واتساب
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== نافذة ملخص واتساب ==================== -->
+    <div id="wa-backdrop" onclick="closeWhatsAppBrief()" class="fixed inset-0 bg-black/65 z-50 hidden"></div>
+    <div id="wa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="w-full max-w-md bg-[#211815] rounded-[2rem] border border-blossom/50 overflow-hidden" onclick="event.stopPropagation()">
+            <div class="p-5 bg-lavender border-b border-carrot/35 flex items-center justify-between">
+                <h3 class="font-cairo font-black text-lg">إرسال طلب أو ملاحظة لواتساب</h3>
+                <button onclick="closeWhatsAppBrief()" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="submitWhatsAppBrief(event)" class="p-6 space-y-4">
+                <textarea id="wa-brief" rows="4" required placeholder="اكتب طلبك أو ملاحظتك لفريق كوب وكنبة..." class="w-full px-4 py-3 rounded-xl bg-lavender border border-carrot/40 text-sm text-ink focus:outline-none"></textarea>
+                <button type="submit" class="w-full py-3 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-extrabold text-sm transition-colors">فتح واتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // استبدل هذا الرقم برقم التجربة الخاص بـ Pearlbrush Studio قبل الإرسال
+        const WA_PHONE = '966551199205';
+
+        const heroItems = [
+            { title: 'V60 إثيوبي مقطر', price: 26, cal: '☕ تحضير يدوي', rating: '★ تقييم مرتفع', desc: 'إيحاءات زهرية وحمضية متوازنة تُحضّر عند الطلب، مع إمكانية تجميع طلبك وإرساله مباشرة للبار عبر واتساب.', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85' },
+            { title: 'إسبريسو مزدوج', price: 18, cal: '☕ استخلاص سريع', rating: '★ الأكثر طلباً', desc: 'قوام غني مع لمسة كاكاو محمّص.', img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85' },
+            { title: 'محصول البيت 250 جم', price: 64, cal: '🫘 تحميص محلي', rating: '★ مناسب للتقطير', desc: 'عبوة منزلية لتحضير القهوة المختصة في أي وقت.', img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=85' }
+        ];
+        let heroIdx = 0;
+
+        function renderHeroThumbs() {
+            document.getElementById('hero-thumbnails').innerHTML = heroItems.map((d, i) => `
+                <button onclick="selectHero(${i})" class="w-12 h-12 rounded-full overflow-hidden border-2 ${i === heroIdx ? 'border-blossom scale-110' : 'border-transparent opacity-75'}">
+                    <img src="${d.img}" alt="${d.title}" class="w-full h-full object-cover">
+                </button>
+            `).join('');
+        }
+        function selectHero(i) {
+            heroIdx = i;
+            const d = heroItems[i];
+            document.getElementById('hero-title').textContent = d.title;
+            document.getElementById('hero-desc').textContent = d.desc;
+            document.getElementById('hero-price').textContent = d.price + ' SAR';
+            document.getElementById('hero-cal').textContent = d.cal;
+            document.getElementById('hero-rating').textContent = d.rating;
+            document.getElementById('hero-img').src = d.img;
+            renderHeroThumbs();
+        }
+        function addHeroItemToDraft() { addToDraft(heroItems[heroIdx].title, heroItems[heroIdx].price); }
+
+        const menuData = {
+            coffee: [
+                { name: 'V60 إثيوبي مقطر', price: 26, img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80' },
+                { name: 'إسبريسو مزدوج', price: 18, img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80' },
+                { name: 'محصول البيت 250 جم', price: 64, img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80' },
+                { name: 'كورتادو مختص', price: 22, img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80' }
+            ],
+            bowls: [
+                { name: 'صحن فطور خفيف', price: 42, img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80' },
+                { name: 'سلطة موسمية', price: 36, img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80' },
+                { name: 'وعاء شوفان وتوت', price: 34, img: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=600&q=80' },
+                { name: 'وجبة دجاج مشوي', price: 44, img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80' }
+            ],
+            drinks: [
+                { name: 'آيس ماتشا لاتيه', price: 26, img: 'https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=600&q=80' },
+                { name: 'عصير برتقال طازج', price: 22, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80' },
+                { name: 'كولد برو', price: 25, img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80' },
+                { name: 'مشروب كركديه بارد', price: 23, img: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80' }
+            ]
+        };
+        let currentCat = 'coffee';
+
+        function switchCategory(cat) {
+            currentCat = cat;
+            document.querySelectorAll('.cat-tab').forEach(b => {
+                b.className = b.dataset.cat === cat
+                    ? 'cat-tab px-6 py-2.5 rounded-full text-sm font-cairo font-extrabold bg-blossom text-lavender'
+                    : 'cat-tab px-6 py-2.5 rounded-full text-sm font-cairo font-bold text-ink hover:bg-white/10';
+            });
+            renderMenu();
+        }
+        function shiftCarousel(d) {
+            const keys = Object.keys(menuData);
+            switchCategory(keys[(keys.indexOf(currentCat) + d + keys.length) % keys.length]);
+        }
+        function renderMenu() {
+            document.getElementById('carousel-grid').innerHTML = menuData[currentCat].map(item => `
+                <div class="bg-[#211815] rounded-[2rem] p-5 border border-carrot/35 text-center flex flex-col items-center">
+                    <img src="${item.img}" alt="${item.name}" class="w-28 h-28 rounded-2xl object-cover border-2 border-blossom mb-4">
+                    <h3 class="font-cairo font-black text-lg">${item.name}</h3>
+                    <p class="text-blossom font-extrabold text-sm my-2">${item.price} SAR</p>
+                    <button onclick="addToDraft('${item.name}', ${item.price})" class="w-full py-2.5 rounded-full bg-carrot hover:bg-blossom hover:text-lavender text-white font-cairo font-bold text-sm transition-colors">إضافة للمسودة</button>
+                </div>
+            `).join('');
+        }
+
+        let draft = [];
+        function addToDraft(name, price) {
+            const found = draft.find(i => i.name === name);
+            if (found) found.qty += 1;
+            else draft.push({ name, price, qty: 1 });
+            renderDraft();
+            toggleDraft(true);
+        }
+        function renderDraft() {
+            document.getElementById('draft-badge').textContent = draft.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('draft-total').textContent = draft.reduce((s, i) => s + i.price * i.qty, 0) + ' SAR';
+            const box = document.getElementById('draft-items');
+            if (!draft.length) {
+                box.innerHTML = '<p class="text-inkSoft/60 text-center py-10">أضف أصنافاً لتجهيز مسودة طلب واتساب.</p>';
+                return;
+            }
+            box.innerHTML = draft.map((item, idx) => `
+                <div class="p-3 rounded-xl bg-lavender border border-carrot/30 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="font-bold">${item.name}</p>
+                        <p class="text-xs text-inkSoft">${item.qty} × ${item.price} SAR</p>
+                    </div>
+                    <button onclick="draft.splice(${idx},1);renderDraft();" class="text-xs font-bold text-carrot">حذف</button>
+                </div>
+            `).join('');
+        }
+        function toggleDraft(open) {
+            document.getElementById('draft-backdrop').classList.toggle('hidden', !open);
+            document.getElementById('draft-drawer').classList.toggle('-translate-x-full', !open);
+        }
+        function sendDraftToWhatsApp() {
+            if (!draft.length) return openWhatsAppBrief();
+            const lines = draft.map(i => `- ${i.qty}× ${i.name} (${i.qty * i.price} SAR)`).join('\n');
+            const total = draft.reduce((s, i) => s + i.qty * i.price, 0);
+            const msg = `مسودة طلب — كوب وكنبة (جدة)\n${lines}\nالإجمالي التقديري: ${total} SAR`;
+            window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+        function openWhatsAppBrief() {
+            document.getElementById('wa-backdrop').classList.remove('hidden');
+            const m = document.getElementById('wa-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeWhatsAppBrief() {
+            document.getElementById('wa-backdrop').classList.add('hidden');
+            const m = document.getElementById('wa-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function submitWhatsAppBrief(e) {
+            e.preventDefault();
+            const text = document.getElementById('wa-brief').value.trim();
+            window.open(`https://wa.me/${WA_PHONE}?text=${encodeURIComponent('كوب وكنبة — ' + text)}`, '_blank', 'noopener,noreferrer');
+            closeWhatsAppBrief();
+        }
+
+        renderHeroThumbs();
+        renderMenu();
+        renderDraft();
+    </script>
+</body>
+</html>
