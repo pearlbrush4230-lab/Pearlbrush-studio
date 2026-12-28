@@ -12,7 +12,8 @@
   <script type="importmap">
   {
     "imports": {
-      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs"
+      "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs",
+      "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
     }
   }
   </script>
@@ -25,11 +26,11 @@
     }
 
     :root {
-      --background: #08080a;
+      --background: #060509;
       --foreground: #f3f1ea;
-      --surface: #111114;
-      --surface-2: #17171b;
-      --muted: #9a9890;
+      --surface: #111115;
+      --surface-2: #17171d;
+      --muted: #9f9ca8;
       --line: rgba(243, 241, 234, 0.12);
       --line-strong: rgba(243, 241, 234, 0.24);
 
@@ -40,16 +41,17 @@
       --pearl-gold: #ffe3a3;
       --accent: #ff3b1d;
       --pearl-gradient: linear-gradient(125deg, #ff9ad5 0%, #c7b8ff 32%, #9bd8ff 64%, #7ef2d6 86%, #ffe3a3 100%);
+      --chrome-text: linear-gradient(180deg, #ffffff 0%, #d8d2f0 48%, #7b68ee 72%, #f3f1ea 100%);
 
       --font-display: "Anton", sans-serif;
       --font-sans: "Onest", sans-serif;
-
       --gutter: 2.5rem;
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html {
       font-size: 16px;
-      background: #08080a;
+      background: var(--background);
       color: var(--foreground);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -65,7 +67,7 @@
     }
 
     body {
-      background: #08080a;
+      background: var(--background);
       color: var(--foreground);
       font-family: var(--font-sans);
       overflow-x: hidden;
@@ -73,11 +75,7 @@
       line-height: 1.6;
     }
 
-    ::selection {
-      background: #ff3b1d;
-      color: #08080a;
-    }
-
+    ::selection { background: #ff3b1d; color: #08080a; }
     a { color: inherit; text-decoration: none; }
     button, input, textarea { font-family: inherit; color: inherit; background: transparent; border: 0; }
     button { cursor: pointer; }
@@ -89,6 +87,33 @@
       color: transparent;
     }
 
+    .chrome-text {
+      background: var(--chrome-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(155, 92, 255, 0.25));
+    }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 80;
+      pointer-events: none;
+      background: rgba(243, 241, 234, 0.06);
+    }
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: var(--pearl-gradient);
+    }
+
     /* Preloader */
     .preloader {
       position: fixed;
@@ -98,8 +123,8 @@
       align-items: flex-end;
       justify-content: space-between;
       padding: var(--gutter);
-      background: #08080a;
-      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      background: #060509;
+      transition: transform 650ms var(--ease-out-expo);
     }
     .preloader.is-fading .preloader__brand,
     .preloader.is-fading .preloader__counter { opacity: 0; transition: opacity 300ms ease; }
@@ -115,9 +140,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.25rem var(--gutter);
-      background: linear-gradient(to bottom, rgba(8, 8, 10, 0.9), rgba(8, 8, 10, 0));
-      backdrop-filter: blur(8px);
+      padding: 1.15rem var(--gutter);
+      background: rgba(8, 7, 13, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(243, 241, 234, 0.08);
     }
     .site-logo { display: inline-flex; align-items: center; gap: 0.75rem; }
     .site-logo__badge {
@@ -129,14 +156,9 @@
       border: 1px solid var(--line-strong);
       background: var(--surface-2);
       overflow: hidden;
-      padding: 0;
       flex-shrink: 0;
     }
-    .site-logo__badge svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .site-logo__badge svg { width: 100%; height: 100%; display: block; }
     .site-logo__text {
       font-size: 0.8125rem;
       font-weight: 600;
@@ -144,15 +166,24 @@
       letter-spacing: 0.2em;
       color: var(--muted);
     }
-    .nav-links { display: none; gap: 2rem; }
+    .nav-links { display: none; gap: 1.25rem; }
     @media (min-width: 768px) { .nav-links { display: flex; } }
     .nav-links a {
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
       color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(243, 241, 234, 0.1);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(8px);
+      transition: color 200ms ease, border-color 200ms ease;
     }
-    .nav-links a:hover { color: var(--foreground); }
+    .nav-links a:hover, .nav-links a.is-active {
+      color: var(--foreground);
+      border-color: rgba(199, 184, 255, 0.45);
+    }
     .nav-cta {
       padding: 0.65rem 1.25rem;
       border-radius: 999px;
@@ -162,22 +193,73 @@
       font-size: 0.85rem;
     }
 
-    /* Hero */
+    /* Hero + Chrome Layers */
     .hero-section {
-      min-height: 92svh;
+      position: relative;
+      min-height: 94svh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 7.5rem var(--gutter) 3rem;
+      overflow: hidden;
       background:
-        radial-gradient(ellipse 65% 45% at 50% 55%, rgba(199, 184, 255, 0.15), transparent 70%),
-        #08080a;
+        radial-gradient(ellipse 68% 52% at 68% 36%, rgba(155, 92, 255, 0.28), transparent 65%),
+        radial-gradient(ellipse 52% 45% at 18% 82%, rgba(255, 154, 213, 0.14), transparent 60%),
+        var(--background);
+    }
+
+    .hero-grid-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to right, rgba(243, 241, 234, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 241, 234, 0.06) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(circle at 55% 45%, #000 15%, transparent 80%);
+    }
+
+    .chrome-layer {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--rot, 0deg));
+    }
+    .chrome-layer--tl {
+      top: -6%;
+      left: -4%;
+      width: clamp(220px, 28vw, 430px);
+      filter: drop-shadow(0 18px 42px rgba(155, 92, 255, 0.28));
+    }
+    .chrome-layer--star {
+      top: 12%;
+      right: 5%;
+      width: clamp(190px, 24vw, 350px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      z-index: 1;
+      filter: drop-shadow(0 0 38px rgba(199, 184, 255, 0.45));
+    }
+    .chrome-layer--br {
+      right: -6%;
+      bottom: -14%;
+      width: clamp(280px, 38vw, 580px);
+      filter: drop-shadow(0 -12px 54px rgba(126, 242, 214, 0.16));
+    }
+
+    .hero-top, .hero-center, .hero-bottom {
+      position: relative;
+      z-index: 2;
+      will-change: transform;
     }
     .hero-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 1.5rem;
+      transform: translate3d(0, var(--hero-top-y, 0px), 0);
     }
     .hero-roles {
       font-family: var(--font-display);
@@ -189,23 +271,30 @@
       max-width: 28rem;
       color: var(--muted);
       font-size: clamp(0.95rem, 1.1vw, 1.125rem);
+      padding: 0.9rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(17, 17, 21, 0.55);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
     .hero-center {
       text-align: center;
       margin-block: 2rem;
+      transform: translate3d(0, var(--hero-title-y, 0px), 0);
     }
     .hero-title {
       font-family: var(--font-display);
       text-transform: uppercase;
-      font-size: clamp(3rem, 13vw, 15rem);
+      font-size: clamp(3rem, 12.5vw, 14.5rem);
       line-height: 0.84;
     }
     .hero-sub {
       font-family: var(--font-display);
       text-transform: uppercase;
-      font-size: clamp(2.6rem, 11vw, 13rem);
+      font-size: clamp(2.6rem, 10.5vw, 12.5rem);
       line-height: 0.86;
-      margin-top: 0.15em;
+      margin-top: 0.14em;
     }
     .hero-actions {
       display: flex;
@@ -214,6 +303,27 @@
       gap: 0.85rem;
       margin-top: 2rem;
     }
+    .hero-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hud-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      background: rgba(17, 17, 21, 0.65);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
 
     /* Marquee */
     .marquee-section {
@@ -221,14 +331,15 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
       padding-block: 1.5rem;
-      background: rgba(17, 17, 20, 0.55);
+      background: rgba(17, 17, 20, 0.6);
+      backdrop-filter: blur(8px);
     }
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: pearlMarquee 22s linear infinite;
+      transform: translate3d(var(--marquee-shift, 0px), 0, 0);
     }
-    .marquee-group { display: flex; align-items: center; }
+    .marquee-group { display: flex; align-items: center; animation: pearlMarquee 22s linear infinite; }
     .marquee-word {
       font-family: var(--font-display);
       font-size: clamp(1.4rem, 2.8vw, 2.8rem);
@@ -238,15 +349,18 @@
     }
     @keyframes pearlMarquee {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      100% { transform: translateX(-100%); }
     }
 
-    /* Packages Configurator */
-    .section {
-      padding: 5.5rem var(--gutter);
-      max-width: 1120px;
-      margin: 0 auto;
+    /* Sections & Configurator */
+    .section { padding: 5.5rem var(--gutter); max-width: 1120px; margin: 0 auto; }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 680ms var(--ease-out-expo), transform 680ms var(--ease-out-expo);
     }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -257,58 +371,34 @@
       color: var(--muted);
       margin-bottom: 1rem;
     }
-    .eyebrow__dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 999px;
-      background: var(--pearl-gradient);
-    }
-    .section-title {
-      font-family: var(--font-display);
-      text-transform: uppercase;
-      font-size: clamp(2.4rem, 5.5vw, 5rem);
-      line-height: 0.95;
-      margin-bottom: 0.75rem;
-    }
-    .section-lead {
-      color: var(--muted);
-      max-width: 44rem;
-      margin-bottom: 2.25rem;
-    }
+    .eyebrow__dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--pearl-gradient); }
+    .section-title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.4rem, 5.5vw, 5rem); line-height: 0.95; margin-bottom: 0.75rem; }
+    .section-lead { color: var(--muted); max-width: 44rem; margin-bottom: 2.25rem; }
 
-    .packages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2rem;
-    }
+    .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
     .pkg-card {
       text-align: left;
-      background: var(--surface);
+      background: rgba(17, 17, 21, 0.78);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 1.5rem;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 260ms var(--ease-out-expo), border-color 220ms ease;
       display: flex;
       flex-direction: column;
       gap: 0.85rem;
     }
-    .pkg-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+    .pkg-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
     .pkg-card.is-selected {
       border-color: var(--pearl-lilac);
       box-shadow: 0 0 0 1px rgba(199, 184, 255, 0.45), 0 18px 40px rgba(0, 0, 0, 0.45);
-      background: linear-gradient(180deg, rgba(199, 184, 255, 0.09), var(--surface-2));
+      background: linear-gradient(180deg, rgba(199, 184, 255, 0.1), var(--surface-2));
     }
-    .pkg-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
+    .pkg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; }
     .pkg-name { font-size: 1.2rem; font-weight: 700; }
     .pkg-price { color: var(--pearl-mint); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
     .pkg-fit { font-size: 0.82rem; color: var(--pearl-lilac); text-transform: uppercase; letter-spacing: 0.1em; }
-    .pkg-list { display: grid; gap: 0.45rem; color: var(--muted); font-size: 0.9rem; }
+    .pkg-list { display: grid; gap: 0.45rem; color: var(--muted); font-size: 0.9rem; list-style: none; }
     .pkg-list li::before { content: "✓ "; color: var(--pearl-mint); }
     .pkg-pill {
       margin-top: auto;
@@ -319,21 +409,12 @@
       font-weight: 700;
       border: 1px solid var(--line-strong);
     }
-    .pkg-card.is-selected .pkg-pill {
-      background: var(--pearl-gradient);
-      color: #08080a;
-      border-color: transparent;
-    }
+    .pkg-card.is-selected .pkg-pill { background: var(--pearl-gradient); color: #08080a; border-color: transparent; }
 
-    /* Add-ons + Provider Costs */
-    .config-panel {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
-    }
+    .config-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
     .panel-box {
-      background: var(--surface);
+      background: rgba(17, 17, 21, 0.78);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 1.5rem;
@@ -341,117 +422,46 @@
     .panel-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem; }
     .addon-list { display: grid; gap: 0.65rem; }
     .addon-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.75rem 0.9rem;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      cursor: pointer;
-      font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.75rem 0.9rem; border-radius: 14px; border: 1px solid var(--line);
+      background: var(--surface-2); cursor: pointer; font-size: 0.9rem;
     }
     .addon-item input { accent-color: #c7b8ff; width: 1.05rem; height: 1.05rem; }
     .addon-left { display: flex; align-items: center; gap: 0.65rem; }
     .addon-cost { color: var(--pearl-sky); font-weight: 700; font-size: 0.84rem; white-space: nowrap; }
+    .provider-notes { display: grid; gap: 0.6rem; color: var(--muted); font-size: 0.9rem; list-style: none; }
+    .provider-notes li { padding: 0.65rem 0.85rem; border-radius: 12px; background: rgba(255, 255, 255, 0.02); border: 1px dashed var(--line); }
 
-    .provider-notes {
-      display: grid;
-      gap: 0.6rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .provider-notes li {
-      padding: 0.65rem 0.85rem;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px dashed var(--line);
-    }
-
-    /* Email Brief Section (replaces old contact/footer block) */
     .brief-box {
-      background: linear-gradient(145deg, rgba(199, 184, 255, 0.12), rgba(17, 17, 20, 0.95) 55%);
+      background: linear-gradient(145deg, rgba(199, 184, 255, 0.14), rgba(17, 17, 20, 0.92) 58%);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line-strong);
       border-radius: 26px;
       padding: 2rem;
       display: grid;
       gap: 1.25rem;
+      transform: translate3d(0, var(--brief-y, 0px), 0);
     }
-    .brief-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      align-items: center;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .brief-email {
-      font-size: clamp(1.2rem, 2.5vw, 2rem);
-      font-weight: 800;
-      color: var(--foreground);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .brief-estimate {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--pearl-mint);
-    }
-    .brief-fields {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.85rem;
-    }
-    .field {
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 14px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
+    .brief-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+    .brief-email { font-size: clamp(1.2rem, 2.5vw, 2rem); font-weight: 800; }
+    .brief-estimate { font-size: 1rem; font-weight: 700; color: var(--pearl-mint); }
+    .brief-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; }
+    .field { width: 100%; padding: 0.85rem 1rem; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); font-size: 0.92rem; }
     .field:focus { outline: 1px solid var(--pearl-lilac); }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.95rem 1.6rem;
-      border-radius: 999px;
-      background: var(--pearl-gradient);
-      color: #08080a;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.95rem 1.4rem;
-      border-radius: 999px;
-      border: 1px solid var(--line-strong);
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.6rem; border-radius: 999px; background: var(--pearl-gradient); color: #08080a; font-weight: 800; font-size: 0.95rem; }
+    .btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 0.95rem 1.4rem; border-radius: 999px; border: 1px solid var(--line-strong); font-weight: 700; font-size: 0.92rem; backdrop-filter: blur(8px); }
     .brief-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
     .copy-status { font-size: 0.85rem; color: var(--pearl-mint); min-height: 1.2em; }
 
-    .site-footer {
-      border-top: 1px solid var(--line);
-      padding: 2rem var(--gutter);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .site-footer { border-top: 1px solid var(--line); padding: 2rem var(--gutter); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.85rem; }
     .footer-brand { font-family: var(--font-display); font-size: 1.4rem; color: var(--foreground); text-transform: uppercase; }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
   <div class="preloader" id="preloader">
     <div class="preloader__brand">PEARLBRUSH STUDIO</div>
     <div class="preloader__counter"><span id="preloaderCount">0</span><span class="pearl-text">%</span></div>
@@ -461,7 +471,7 @@
     <nav class="site-nav">
       <a href="#top" class="site-logo">
         <span class="site-logo__badge" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 64 64" fill="none">
             <defs>
               <linearGradient id="pbSaturnBrush" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#ff9ad5" />
@@ -470,36 +480,59 @@
               </linearGradient>
             </defs>
             <circle cx="32" cy="33" r="13" fill="url(#pbSaturnBrush)" opacity="0.92" />
-            <ellipse
-              cx="32"
-              cy="33"
-              rx="25"
-              ry="7.5"
-              transform="rotate(-22 32 33)"
-              stroke="#f3f1ea"
-              stroke-width="2.4"
-            />
+            <ellipse cx="32" cy="33" rx="25" ry="7.5" transform="rotate(-22 32 33)" stroke="#f3f1ea" stroke-width="2.4" />
             <path d="M15 49L44 20" stroke="#08080a" stroke-width="6.5" stroke-linecap="round" />
             <path d="M15 49L44 20" stroke="url(#pbSaturnBrush)" stroke-width="3.6" stroke-linecap="round" />
-            <path
-              d="M42 15C46.5 13.5 51.5 14.5 53 19C50.5 23.5 46.5 25.5 42.5 23.5L40 21L42 15Z"
-              fill="#f3f1ea"
-            />
+            <path d="M42 15C46.5 13.5 51.5 14.5 53 19C50.5 23.5 46.5 25.5 42.5 23.5L40 21L42 15Z" fill="#f3f1ea" />
           </svg>
         </span>
         <span class="site-logo__text">PEARLBRUSH STUDIO</span>
       </a>
       <div class="nav-links">
-        <a href="#packages">Packages</a>
-        <a href="#email-brief">Email Brief</a>
+        <a href="#packages" data-nav-section="packages">Packages</a>
+        <a href="#email-brief" data-nav-section="email-brief">Email Brief</a>
       </div>
       <a href="#email-brief" class="nav-cta">Email Brief</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero-section">
-      <div class="hero-top">
+    <section class="hero-section" id="heroSection">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <!-- Top-left liquid chrome SVG ribbon -->
+      <svg class="chrome-layer chrome-layer--tl" id="chromeTL" viewBox="0 0 420 260" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="liqGradA" x1="0" y1="0" x2="420" y2="260" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="35%" stop-color="#c7b8ff" stop-opacity="0.9" />
+            <stop offset="72%" stop-color="#6e56cf" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#ff9ad5" stop-opacity="0.7" />
+          </linearGradient>
+        </defs>
+        <path d="M-30 220C55 185 88 95 170 62C250 30 330 48 440 -20" stroke="url(#liqGradA)" stroke-width="34" stroke-linecap="round" opacity="0.55" />
+        <path d="M-20 155C65 120 115 25 220 12" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+      </svg>
+
+      <!-- Upper-right 3D metallic chrome star canvas -->
+      <canvas id="chromeStarCanvas" class="chrome-layer chrome-layer--star" aria-hidden="true"></canvas>
+
+      <!-- Bottom-right liquid chrome arc -->
+      <svg class="chrome-layer chrome-layer--br" id="chromeBR" viewBox="0 0 560 420" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="liqGradB" x1="80" y1="380" x2="520" y2="30" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2c1d5e" stop-opacity="0.85" />
+            <stop offset="42%" stop-color="#c7b8ff" stop-opacity="0.92" />
+            <stop offset="72%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#7ef2d6" stop-opacity="0.65" />
+          </linearGradient>
+        </defs>
+        <path d="M90 440C115 240 250 110 560 55" stroke="url(#liqGradB)" stroke-width="76" stroke-linecap="round" opacity="0.62" />
+        <path d="M165 445C205 295 320 185 570 135" stroke="#060509" stroke-width="26" stroke-linecap="round" opacity="0.72" />
+        <path d="M135 430C165 268 282 146 562 92" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.75" />
+      </svg>
+
+      <div class="hero-top" id="heroTop">
         <div class="hero-roles">
           <div>E-Commerce Storefronts</div>
           <div class="pearl-text">Custom Liquid &amp; UX</div>
@@ -509,8 +542,8 @@
         </p>
       </div>
 
-      <div class="hero-center">
-        <h1 class="hero-title pearl-text">PEARLBRUSH</h1>
+      <div class="hero-center" id="heroCenter">
+        <h1 class="hero-title chrome-text">PEARLBRUSH</h1>
         <div class="hero-sub">STUDIO</div>
         <div class="hero-actions">
           <a href="#packages" class="btn-primary">Choose Package</a>
@@ -518,11 +551,14 @@
         </div>
       </div>
 
-      <div class="eyebrow"><span class="eyebrow__dot"></span>Scroll to configure</div>
+      <div class="hero-bottom">
+        <div class="eyebrow" style="margin-bottom:0;"><span class="eyebrow__dot"></span>Scroll to configure</div>
+        <div class="hud-chip">3D Chrome Star + SVG/CSS Parallax</div>
+      </div>
     </section>
 
     <div class="marquee-section">
-      <div class="marquee-track">
+      <div class="marquee-track" id="marqueeTrack">
         <div class="marquee-group">
           <span class="marquee-word">Founding $249</span>
           <span class="marquee-word pearl-text">Pro $500–$1,500</span>
@@ -539,18 +575,17 @@
     </div>
 
     <section class="section" id="packages">
-      <div class="eyebrow"><span class="eyebrow__dot"></span>Interactive Package Selector</div>
-      <h2 class="section-title">Choose Your <span class="pearl-text">Build Tier</span></h2>
-      <p class="section-lead">
-        Click any package below to select it. Studio fees exclude third-party platform subscriptions, domains, optional paid themes, and paid apps.
-      </p>
+      <div class="reveal">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>Interactive Package Selector</div>
+        <h2 class="section-title">Choose Your <span class="pearl-text">Build Tier</span></h2>
+        <p class="section-lead">
+          Click any package below to select it. Studio fees exclude third-party platform subscriptions, domains, optional paid themes, and paid apps.
+        </p>
+      </div>
 
       <div class="packages-grid" id="packagesGrid">
-        <button type="button" class="pkg-card" data-pkg="launch" data-min="249" data-max="249" data-label="Founding Launch ($249)">
-          <div class="pkg-top">
-            <span class="pkg-name">Founding Launch</span>
-            <span class="pkg-price">$249</span>
-          </div>
+        <button type="button" class="pkg-card reveal" data-pkg="launch" data-min="249" data-max="249" data-label="Founding Launch ($249)">
+          <div class="pkg-top"><span class="pkg-name">Founding Launch</span><span class="pkg-price">$249</span></div>
           <div class="pkg-fit">Limited starter slot • Core setup</div>
           <ul class="pkg-list">
             <li>Mobile-first storefront foundation</li>
@@ -560,11 +595,8 @@
           <span class="pkg-pill">Select Launch</span>
         </button>
 
-        <button type="button" class="pkg-card is-selected" data-pkg="pro" data-min="500" data-max="1500" data-label="Pro Storefront ($500–$1,500)">
-          <div class="pkg-top">
-            <span class="pkg-name">Pro Storefront</span>
-            <span class="pkg-price">$500 – $1,500</span>
-          </div>
+        <button type="button" class="pkg-card is-selected reveal" data-pkg="pro" data-min="500" data-max="1500" data-label="Pro Storefront ($500–$1,500)">
+          <div class="pkg-top"><span class="pkg-name">Pro Storefront</span><span class="pkg-price">$500 – $1,500</span></div>
           <div class="pkg-fit">Emerging &amp; growing brands</div>
           <ul class="pkg-list">
             <li>Deep theme customization &amp; Liquid/CSS edits</li>
@@ -575,11 +607,8 @@
           <span class="pkg-pill">Selected</span>
         </button>
 
-        <button type="button" class="pkg-card" data-pkg="custom" data-min="2000" data-max="10000" data-label="Custom Flagship ($2,000–$10,000+)">
-          <div class="pkg-top">
-            <span class="pkg-name">Custom Flagship</span>
-            <span class="pkg-price">$2,000 – $10,000+</span>
-          </div>
+        <button type="button" class="pkg-card reveal" data-pkg="custom" data-min="2000" data-max="10000" data-label="Custom Flagship ($2,000–$10,000+)">
+          <div class="pkg-top"><span class="pkg-name">Custom Flagship</span><span class="pkg-price">$2,000 – $10,000+</span></div>
           <div class="pkg-fit">Enterprise &amp; complex operations</div>
           <ul class="pkg-list">
             <li>Ground-up UI/UX &amp; custom theme build</li>
@@ -591,7 +620,7 @@
       </div>
 
       <div class="config-panel">
-        <div class="panel-box">
+        <div class="panel-box reveal">
           <div class="panel-title">Optional Add-Ons &amp; Care</div>
           <div class="addon-list">
             <label class="addon-item">
@@ -618,7 +647,7 @@
           </div>
         </div>
 
-        <div class="panel-box">
+        <div class="panel-box reveal">
           <div class="panel-title">Additional Provider Costs (Not in Studio Fee)</div>
           <ul class="provider-notes">
             <li><strong>Shopify Plan:</strong> ~$29–$39/mo (occasional promo offers vary).</li>
@@ -629,7 +658,7 @@
         </div>
       </div>
 
-      <div class="brief-box" id="email-brief">
+      <div class="brief-box reveal" id="email-brief">
         <div class="brief-meta">
           <div>
             <div class="eyebrow" style="margin-bottom:0.35rem;"><span class="eyebrow__dot"></span>Direct Email Brief</div>
@@ -660,13 +689,146 @@
 
   <script type="module">
     import Lenis from "lenis";
+    import * as THREE from "three";
+
     const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    const chromeTL = document.getElementById("chromeTL");
+    const chromeStar = document.getElementById("chromeStarCanvas");
+    const chromeBR = document.getElementById("chromeBR");
+    const heroTop = document.getElementById("heroTop");
+    const heroCenter = document.getElementById("heroCenter");
+    const briefBox = document.getElementById("email-brief");
+    const marqueeTrack = document.getElementById("marqueeTrack");
+    const progressBar = document.getElementById("scrollProgressBar");
+
+    let pointerX = 0, pointerY = 0;
+
+    function syncMotion() {
+      const y = window.scrollY;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+
+      if (heroTop) heroTop.style.setProperty("--hero-top-y", `${(-y * 0.08).toFixed(1)}px`);
+      if (heroCenter) heroCenter.style.setProperty("--hero-title-y", `${(y * 0.1).toFixed(1)}px`);
+      if (briefBox) briefBox.style.setProperty("--brief-y", `${(-Math.min(24, y * 0.02)).toFixed(1)}px`);
+      if (marqueeTrack) marqueeTrack.style.setProperty("--marquee-shift", `${(-Math.min(160, y * 0.14)).toFixed(1)}px`);
+
+      if (chromeTL) {
+        chromeTL.style.setProperty("--px", `${(pointerX * -18).toFixed(1)}px`);
+        chromeTL.style.setProperty("--py", `${(y * 0.14 + pointerY * -12).toFixed(1)}px`);
+        chromeTL.style.setProperty("--rot", `${(-y * 0.02).toFixed(2)}deg`);
+      }
+      if (chromeStar) {
+        chromeStar.style.setProperty("--px", `${(pointerX * 18).toFixed(1)}px`);
+        chromeStar.style.setProperty("--py", `${(y * 0.18 + pointerY * 14).toFixed(1)}px`);
+        chromeStar.style.setProperty("--rot", "0deg");
+      }
+      if (chromeBR) {
+        chromeBR.style.setProperty("--px", `${(pointerX * -24).toFixed(1)}px`);
+        chromeBR.style.setProperty("--py", `${(-y * 0.16 + pointerY * 18).toFixed(1)}px`);
+        chromeBR.style.setProperty("--rot", `${(y * 0.03).toFixed(2)}deg`);
+      }
+    }
+
+    // 3D metallic chrome star
+    let starMesh = null;
+    if (chromeStar && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const renderer = new THREE.WebGLRenderer({ canvas: chromeStar, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.35;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
+      camera.position.set(0, 0, 5.2);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x090612);
+      const lights = [
+        [0xffffff, 4, 4, 5, 6, 6],
+        [0xc7b8ff, -5, 2, 4, 7, 5],
+        [0x9b5cff, 2, -4, 4, 8, 4],
+        [0xff9ad5, -2, -3, 3, 5, 4]
+      ];
+      for (const [color, x, y, z, w, h] of lights) {
+        const panel = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+        );
+        panel.position.set(x, y, z);
+        panel.lookAt(0, 0, 0);
+        envScene.add(panel);
+      }
+      scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+
+      const baseGeo = new THREE.IcosahedronGeometry(1.15, 1);
+      const geo = baseGeo.toNonIndexed();
+      const pos = geo.attributes.position;
+      const v = new THREE.Vector3();
+      for (let i = 0; i < pos.count; i += 3) {
+        const spike = (i / 3) % 2 === 0 ? 1.72 : 0.72;
+        for (let k = 0; k < 3; k++) {
+          v.fromBufferAttribute(pos, i + k).multiplyScalar(spike);
+          pos.setXYZ(i + k, v.x, v.y, v.z);
+        }
+      }
+      geo.computeVertexNormals();
+
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: 0xe8e2ff,
+        metalness: 1,
+        roughness: 0.08,
+        clearcoat: 1,
+        clearcoatRoughness: 0.05,
+        iridescence: 0.9
+      });
+
+      starMesh = new THREE.Mesh(geo, mat);
+      scene.add(starMesh);
+
+      const resizeStar = () => {
+        const size = chromeStar.clientWidth || 280;
+        renderer.setSize(size, size, false);
+        camera.aspect = 1;
+        camera.updateProjectionMatrix();
+      };
+      resizeStar();
+      window.addEventListener("resize", resizeStar);
+
+      const clock = new THREE.Clock();
+      let smx = 0, smy = 0;
+      const renderStar = () => {
+        const t = clock.getElapsedTime();
+        const scrollFactor = Math.min(1.5, window.scrollY / 600);
+        smx += (pointerX * 2 - smx) * 0.06;
+        smy += (-pointerY * 2 - smy) * 0.06;
+
+        starMesh.rotation.y = t * 0.45 + smx * 0.9 + scrollFactor;
+        starMesh.rotation.x = Math.sin(t * 0.5) * 0.35 + smy * 0.7 + scrollFactor * 0.6;
+        starMesh.rotation.z = t * 0.15;
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(renderStar);
+      };
+      renderStar();
+    }
+
+    window.addEventListener("pointermove", (e) => {
+      pointerX = e.clientX / window.innerWidth - 0.5;
+      pointerY = e.clientY / window.innerHeight - 0.5;
+      syncMotion();
+    }, { passive: true });
+
+    lenis.on("scroll", syncMotion);
+    window.addEventListener("scroll", syncMotion, { passive: true });
+    syncMotion();
+
     function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
   </script>
 
   <script>
-    // Preloader
     const preloader = document.getElementById("preloader");
     const countEl = document.getElementById("preloaderCount");
     let current = 0;
@@ -682,7 +844,16 @@
       countEl.textContent = current;
     }, 45);
 
-    // Interactive package + add-on configurator
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
     const pkgCards = document.querySelectorAll(".pkg-card");
     const addonCbs = document.querySelectorAll(".addon-cb");
     const estimateReadout = document.getElementById("estimateReadout");
@@ -694,47 +865,22 @@
     const platformInput = document.getElementById("platformInput");
     const notesInput = document.getElementById("notesInput");
 
-    let selectedPkg = {
-      label: "Pro Storefront ($500–$1,500)",
-      min: 500,
-      max: 1500
-    };
-
-    function formatUsd(n) {
-      return "$" + Number(n).toLocaleString("en-US");
-    }
+    let selectedPkg = { label: "Pro Storefront ($500–$1,500)", min: 500, max: 1500 };
+    const formatUsd = (n) => "$" + Number(n).toLocaleString("en-US");
 
     function buildSummary() {
       const activeAddons = [...addonCbs].filter((cb) => cb.checked);
       const addonLabels = activeAddons.map((cb) => cb.dataset.label);
+      const oneTimeMin = selectedPkg.min + activeAddons.filter((cb) => cb.dataset.suffix !== "/mo").reduce((s, cb) => s + Number(cb.dataset.min), 0);
+      const oneTimeMax = selectedPkg.max + activeAddons.filter((cb) => cb.dataset.suffix !== "/mo").reduce((s, cb) => s + Number(cb.dataset.max), 0);
+      const monthlyMin = activeAddons.filter((cb) => cb.dataset.suffix === "/mo").reduce((s, cb) => s + Number(cb.dataset.min), 0);
+      const monthlyMax = activeAddons.filter((cb) => cb.dataset.suffix === "/mo").reduce((s, cb) => s + Number(cb.dataset.max), 0);
 
-      const oneTimeMin = selectedPkg.min + activeAddons
-        .filter((cb) => cb.dataset.suffix !== "/mo")
-        .reduce((sum, cb) => sum + Number(cb.dataset.min), 0);
-
-      const oneTimeMax = selectedPkg.max + activeAddons
-        .filter((cb) => cb.dataset.suffix !== "/mo")
-        .reduce((sum, cb) => sum + Number(cb.dataset.max), 0);
-
-      const monthlyMin = activeAddons
-        .filter((cb) => cb.dataset.suffix === "/mo")
-        .reduce((sum, cb) => sum + Number(cb.dataset.min), 0);
-
-      const monthlyMax = activeAddons
-        .filter((cb) => cb.dataset.suffix === "/mo")
-        .reduce((sum, cb) => sum + Number(cb.dataset.max), 0);
-
-      const estText = oneTimeMin === oneTimeMax
-        ? formatUsd(oneTimeMin)
-        : `${formatUsd(oneTimeMin)}–${formatUsd(oneTimeMax)}${selectedPkg.max >= 10000 ? "+" : ""}`;
-
-      const monthlyText = monthlyMin > 0
-        ? ` + ${monthlyMin === monthlyMax ? formatUsd(monthlyMin) : `${formatUsd(monthlyMin)}–${formatUsd(monthlyMax)}`}/mo`
-        : "";
-
+      const estText = oneTimeMin === oneTimeMax ? formatUsd(oneTimeMin) : `${formatUsd(oneTimeMin)}–${formatUsd(oneTimeMax)}${selectedPkg.max >= 10000 ? "+" : ""}`;
+      const monthlyText = monthlyMin > 0 ? ` + ${monthlyMin === monthlyMax ? formatUsd(monthlyMin) : `${formatUsd(monthlyMin)}–${formatUsd(monthlyMax)}`}/mo` : "";
       estimateReadout.textContent = `Selected: ${selectedPkg.label} • Est: ${estText}${monthlyText}`;
 
-      const lines = [
+      const body = [
         "PEARLBRUSH STUDIO — Project Brief",
         `Package: ${selectedPkg.label}`,
         `Add-ons: ${addonLabels.length ? addonLabels.join(", ") : "None"}`,
@@ -742,11 +888,9 @@
         `Brand: ${brandName.value.trim() || "—"}`,
         `Platform: ${platformInput.value.trim() || "—"}`,
         `Notes: ${notesInput.value.trim() || "—"}`
-      ];
+      ].join("\n");
 
-      const body = lines.join("\n");
-      const subject = `PEARLBRUSH STUDIO Brief — ${selectedPkg.label}`;
-      const href = `mailto:pearlbrush4230@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const href = `mailto:pearlbrush4230@gmail.com?subject=${encodeURIComponent(`PEARLBRUSH STUDIO Brief — ${selectedPkg.label}`)}&body=${encodeURIComponent(body)}`;
       sendEmailBrief.href = href;
       mailtoDirect.href = href;
       return body;
@@ -763,11 +907,7 @@
         });
         card.classList.add("is-selected");
         card.querySelector(".pkg-pill").textContent = "Selected";
-        selectedPkg = {
-          label: card.dataset.label,
-          min: Number(card.dataset.min),
-          max: Number(card.dataset.max)
-        };
+        selectedPkg = { label: card.dataset.label, min: Number(card.dataset.min), max: Number(card.dataset.max) };
         buildSummary();
       });
     });
