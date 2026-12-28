@@ -166,7 +166,7 @@
       letter-spacing: 0.2em;
       color: var(--muted);
     }
-    .nav-links { display: none; gap: 1.25rem; }
+    .nav-links { display: none; gap: 0.85rem; }
     @media (min-width: 768px) { .nav-links { display: flex; } }
     .nav-links a {
       font-size: 0.78rem;
@@ -375,6 +375,88 @@
     .section-title { font-family: var(--font-display); text-transform: uppercase; font-size: clamp(2.4rem, 5.5vw, 5rem); line-height: 0.95; margin-bottom: 0.75rem; }
     .section-lead { color: var(--muted); max-width: 44rem; margin-bottom: 2.25rem; }
 
+    /* Work Section */
+    .work-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+    .filter-btn {
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(17, 17, 21, 0.72);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 220ms var(--ease-out-expo), border-color 220ms ease, color 220ms ease;
+    }
+    .filter-btn:hover { transform: translateY(-2px); color: var(--foreground); }
+    .filter-btn.is-active {
+      background: var(--pearl-gradient);
+      color: #08080a;
+      border-color: transparent;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .work-card {
+      background: rgba(17, 17, 21, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 280ms var(--ease-out-expo), border-color 240ms ease;
+    }
+    .work-card:hover { transform: translateY(-5px); border-color: rgba(199, 184, 255, 0.45); }
+    .work-card.is-hidden { display: none; }
+    .work-thumb {
+      height: 185px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 82% 24%, rgba(199, 184, 255, 0.35), transparent 55%),
+        linear-gradient(155deg, #161326 0%, #0b0a10 100%);
+    }
+    .work-badge {
+      align-self: flex-start;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(8, 8, 10, 0.72);
+      border: 1px solid var(--line-strong);
+      color: var(--pearl-mint);
+    }
+    .work-metric { font-family: var(--font-display); font-size: 2rem; line-height: 1; letter-spacing: 0.03em; }
+    .work-body { padding: 1.35rem; display: flex; flex-direction: column; gap: 0.65rem; flex: 1; }
+    .work-title { font-size: 1.15rem; font-weight: 800; }
+    .work-desc { color: var(--muted); font-size: 0.9rem; }
+    .work-use-btn {
+      margin-top: auto;
+      align-self: flex-start;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pearl-sky);
+      transition: background 200ms ease, color 200ms ease;
+    }
+    .work-use-btn:hover { background: var(--pearl-gradient); color: #08080a; border-color: transparent; }
+
     .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
     .pkg-card {
       text-align: left;
@@ -489,6 +571,7 @@
         <span class="site-logo__text">PEARLBRUSH STUDIO</span>
       </a>
       <div class="nav-links">
+        <a href="#work" data-nav-section="work">Work</a>
         <a href="#packages" data-nav-section="packages">Packages</a>
         <a href="#email-brief" data-nav-section="email-brief">Email Brief</a>
       </div>
@@ -573,6 +656,61 @@
         </div>
       </div>
     </div>
+
+    <section class="section" id="work">
+      <div class="reveal">
+        <div class="eyebrow"><span class="eyebrow__dot"></span>Selected Case Studies</div>
+        <h2 class="section-title">Featured <span class="pearl-text">Work</span></h2>
+        <p class="section-lead">
+          Storefronts engineered for speed, RTL clarity, and higher checkout conversion. Click "Reference in Brief" to attach a similar build to your email draft.
+        </p>
+      </div>
+
+      <div class="work-filters" role="tablist" aria-label="Filter projects">
+        <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+        <button type="button" class="filter-btn" data-filter="shopify">Shopify</button>
+        <button type="button" class="filter-btn" data-filter="rtl">Salla / Zid &amp; RTL</button>
+        <button type="button" class="filter-btn" data-filter="custom">Custom UX</button>
+      </div>
+
+      <div class="work-grid" id="workGrid">
+        <article class="work-card reveal" data-category="shopify" data-ref="Shopify Custom Liquid — Aura Botanics">
+          <div class="work-thumb">
+            <span class="work-badge">Shopify • Liquid</span>
+            <div class="work-metric chrome-text">+38% CVR</div>
+          </div>
+          <div class="work-body">
+            <h3 class="work-title">Aura Botanics</h3>
+            <p class="work-desc">Editorial PDP architecture, bundle drawer, and sub-1.6s mobile LCP.</p>
+            <button type="button" class="work-use-btn">Reference in Brief ↗</button>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-category="rtl" data-ref="Salla RTL Storefront — Qamar Oud">
+          <div class="work-thumb">
+            <span class="work-badge">Salla • AR/EN RTL</span>
+            <div class="work-metric pearl-text">2.1x AOV</div>
+          </div>
+          <div class="work-body">
+            <h3 class="work-title">Qamar Oud</h3>
+            <p class="work-desc">Bilingual RTL storefront with gift-tier upsells and GCC currency switching.</p>
+            <button type="button" class="work-use-btn">Reference in Brief ↗</button>
+          </div>
+        </article>
+
+        <article class="work-card reveal" data-category="custom" data-ref="Custom Flagship UX — Veloce Lab">
+          <div class="work-thumb">
+            <span class="work-badge">Custom • Headless UX</span>
+            <div class="work-metric chrome-text">99 Speed</div>
+          </div>
+          <div class="work-body">
+            <h3 class="work-title">Veloce Lab</h3>
+            <p class="work-desc">Interactive configurator flow, motion transitions, and ERP-ready catalog sync.</p>
+            <button type="button" class="work-use-btn">Reference in Brief ↗</button>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section class="section" id="packages">
       <div class="reveal">
@@ -701,12 +839,29 @@
     const marqueeTrack = document.getElementById("marqueeTrack");
     const progressBar = document.getElementById("scrollProgressBar");
 
+    const navSections = [
+      { id: "work", link: document.querySelector('[data-nav-section="work"]') },
+      { id: "packages", link: document.querySelector('[data-nav-section="packages"]') },
+      { id: "email-brief", link: document.querySelector('[data-nav-section="email-brief"]') }
+    ];
+
     let pointerX = 0, pointerY = 0;
 
     function syncMotion() {
       const y = window.scrollY;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       if (progressBar) progressBar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+
+      let activeId = "";
+      for (const s of navSections) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+          activeId = s.id;
+        }
+      }
+      for (const s of navSections) {
+        if (s.link) s.link.classList.toggle("is-active", s.id === activeId);
+      }
 
       if (heroTop) heroTop.style.setProperty("--hero-top-y", `${(-y * 0.08).toFixed(1)}px`);
       if (heroCenter) heroCenter.style.setProperty("--hero-title-y", `${(y * 0.1).toFixed(1)}px`);
@@ -730,7 +885,6 @@
       }
     }
 
-    // 3D metallic chrome star
     let starMesh = null;
     if (chromeStar && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const renderer = new THREE.WebGLRenderer({ canvas: chromeStar, antialias: true, alpha: true });
@@ -895,6 +1049,33 @@
       mailtoDirect.href = href;
       return body;
     }
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const workCards = document.querySelectorAll(".work-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        workCards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !match);
+        });
+      });
+    });
+
+    document.querySelectorAll(".work-use-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".work-card");
+        const ref = card?.dataset.ref || "";
+        const existing = notesInput.value.trim();
+        if (ref && !existing.includes(ref)) {
+          notesInput.value = existing ? `${existing} | Ref: ${ref}` : `Ref: ${ref}`;
+          buildSummary();
+        }
+        document.getElementById("email-brief")?.scrollIntoView({ behavior: "smooth" });
+      });
+    });
 
     pkgCards.forEach((card) => {
       card.addEventListener("click", () => {
