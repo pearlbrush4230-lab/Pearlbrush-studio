@@ -193,7 +193,7 @@
       font-size: 0.85rem;
     }
 
-    /* Hero + Chrome Layers */
+    /* Hero + Video + Chrome Layers */
     .hero-section {
       position: relative;
       min-height: 94svh;
@@ -211,37 +211,44 @@
     .hero-grid-overlay {
       position: absolute;
       inset: 0;
+      z-index: 1;
       pointer-events: none;
-      opacity: 0.22;
+      opacity: 0.2;
       background-image:
         linear-gradient(to right, rgba(243, 241, 234, 0.06) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 241, 234, 0.06) 1px, transparent 1px);
       background-size: 72px 72px;
       mask-image: radial-gradient(circle at 55% 45%, #000 15%, transparent 80%);
     }
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.45;
-}
 
-.hero-video-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(circle at 50% 45%, rgba(6, 5, 9, 0.25), rgba(6, 5, 9, 0.78));
-}
-.chrome-layer--star { z-index: 2; }
-.hero-top, .hero-center, .hero-bottom { position: relative; z-index: 3; }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.85;
+      filter: brightness(1.05) contrast(1.05);
+    }
+
+    .hero-video-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at 50% 45%,
+        rgba(6, 5, 9, 0.12),
+        rgba(6, 5, 9, 0.55)
+      );
+    }
+
     .chrome-layer {
       position: absolute;
       pointer-events: none;
+      z-index: 2;
       will-change: transform;
       transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--rot, 0deg));
     }
@@ -257,7 +264,7 @@
       width: clamp(190px, 24vw, 350px);
       aspect-ratio: 1 / 1;
       height: auto;
-      z-index: 1;
+      z-index: 2;
       filter: drop-shadow(0 0 38px rgba(199, 184, 255, 0.45));
     }
     .chrome-layer--br {
@@ -269,7 +276,7 @@
 
     .hero-top, .hero-center, .hero-bottom {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       will-change: transform;
     }
     .hero-top {
@@ -285,6 +292,7 @@
       text-transform: uppercase;
       font-size: clamp(1.35rem, 2.4vw, 3rem);
       line-height: 1.05;
+      text-shadow: 0 6px 28px rgba(6, 5, 9, 0.85);
     }
     .hero-desc {
       max-width: 28rem;
@@ -307,6 +315,7 @@
       text-transform: uppercase;
       font-size: clamp(3rem, 12.5vw, 14.5rem);
       line-height: 0.84;
+      text-shadow: 0 8px 32px rgba(6, 5, 9, 0.85);
     }
     .hero-sub {
       font-family: var(--font-display);
@@ -314,6 +323,7 @@
       font-size: clamp(2.6rem, 10.5vw, 12.5rem);
       line-height: 0.86;
       margin-top: 0.14em;
+      text-shadow: 0 8px 32px rgba(6, 5, 9, 0.85);
     }
     .hero-actions {
       display: flex;
@@ -600,12 +610,12 @@
 
   <main id="top">
     <section class="hero-section" id="heroSection">
-      <div class="hero-grid-overlay" aria-hidden="true"></div
-    <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
         <source src="hero-bg.mp4" type="video/mp4" />
-
       </video>
       <div class="hero-video-overlay" aria-hidden="true"></div>
+
       <!-- Top-left liquid chrome SVG ribbon -->
       <svg class="chrome-layer chrome-layer--tl" id="chromeTL" viewBox="0 0 420 260" fill="none" aria-hidden="true">
         <defs>
